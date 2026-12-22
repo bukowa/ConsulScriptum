@@ -3,7 +3,7 @@
 With an api dir, <output_md> is a short overview and the reference goes next to it, one page per mode
 (<game>-campaign-api.md, <game>-battle-api.md): an index of interfaces, then each interface with its methods.
 UIComponent, which works in every mode, has a page of its own (<game>-uicomponent.md), grouped by topic.
-Interfaces annotated in api/<game>/<mode>/<INTERFACE>.json (docs/plans/engine-api.md) get arguments,
+Interfaces annotated in api/<game>/<mode>/<INTERFACE>.json get arguments,
 return values, pitfalls and their evidence; the others list the method names from the engine dump. Without an api dir, writes the single names-only page.
 
 Usage: python generate_api_reference.py <input_log> <game_name> <output_md> [<api_dir> <output_stubs>]

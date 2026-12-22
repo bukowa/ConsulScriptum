@@ -3,7 +3,7 @@
 Reads the engine's Lua registration tables in the Attila Linux binary (which carries DWARF names) and writes one
 JSON packet per script interface: every registered Lua method with its C++ name, address and decompiled
 pseudocode, plus the pseudocode of the scripting helpers those methods call. A model annotates a packet into
-api/<game>/<mode>/<INTERFACE>.json (see docs/plans/engine-api.md).
+api/<game>/<mode>/<INTERFACE>.json.
 
 Usage: python scripts/extract_engine_api.py <attila_linux_64.sqlite> <out_dir> [campaign|battle]
 """

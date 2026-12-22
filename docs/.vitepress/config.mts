@@ -34,7 +34,7 @@ export default withMermaid(defineConfig({
         hostname: `${SITE}/`,
         transformItems: (items) => items.filter(({url}) => !HOME_ALIASES.includes(url))
     },
-    srcExclude: ['**/parts/**', 'plans/**', 'todo.md'],
+    srcExclude: ['**/parts/**', 'todo.md'],
 
     transformPageData(pageData, {siteConfig}) {
         const path = pageData.relativePath.replace(/(^|index)\.md$|\.md$/, '')
