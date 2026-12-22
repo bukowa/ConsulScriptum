@@ -499,7 +499,7 @@ setup-rpfm_cli:
 		mkdir -p $(RPFM_CLI_DIR) && \
 		curl -sL $(RPFM_CLI_DOWNLOAD_URL) -o $(RPFM_CLI_DIR)/rpfm_cli.zip && \
 		echo "unzipping rpfm_cli..." && \
-		unzip -q $(RPFM_CLI_DIR)/rpfm_cli.zip -d $(RPFM_CLI_DIR) && \
+		powershell -Command "Expand-Archive -Path '$(RPFM_CLI_DIR)/rpfm_cli.zip' -DestinationPath '$(RPFM_CLI_DIR)' -Force" && \
 		rm $(RPFM_CLI_DIR)/rpfm_cli.zip && \
 		echo "rpfm_cli has been downloaded and extracted."; \
 	fi
