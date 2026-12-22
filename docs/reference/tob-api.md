@@ -1,36 +1,41 @@
+---
+title: "Thrones of Britannia Campaign Lua API"
+description: "List of the Lua methods available to campaign scripts in Total War Saga: Thrones of Britannia, by interface."
+---
+
 # Thrones of Britannia Scripting API Reference
 
 This is an automated API reference generated from the engine dump logs for Thrones of Britannia.
 
 ## Table of Contents
 
-- [BUILDING_LIST_SCRIPT_INTERFACE](#building_list_script_interface)
-- [BUILDING_SCRIPT_INTERFACE](#building_script_interface)
-- [CAMPAIGN_AI_SCRIPT_INTERFACE](#campaign_ai_script_interface)
-- [CAMPAIGN_MISSION_SCRIPT_INTERFACE](#campaign_mission_script_interface)
-- [CHARACTER_LIST_SCRIPT_INTERFACE](#character_list_script_interface)
-- [CHARACTER_SCRIPT_INTERFACE](#character_script_interface)
-- [ESTATE_SCRIPT_INTERFACE](#estate_script_interface)
-- [FACTION_LIST_SCRIPT_INTERFACE](#faction_list_script_interface)
-- [FACTION_SCRIPT_INTERFACE](#faction_script_interface)
-- [FAMILY_MEMBER_SCRIPT_INTERFACE](#family_member_script_interface)
+- [BUILDING_LIST_SCRIPT_INTERFACE](#building-list-script-interface)
+- [BUILDING_SCRIPT_INTERFACE](#building-script-interface)
+- [CAMPAIGN_AI_SCRIPT_INTERFACE](#campaign-ai-script-interface)
+- [CAMPAIGN_MISSION_SCRIPT_INTERFACE](#campaign-mission-script-interface)
+- [CHARACTER_LIST_SCRIPT_INTERFACE](#character-list-script-interface)
+- [CHARACTER_SCRIPT_INTERFACE](#character-script-interface)
+- [ESTATE_SCRIPT_INTERFACE](#estate-script-interface)
+- [FACTION_LIST_SCRIPT_INTERFACE](#faction-list-script-interface)
+- [FACTION_SCRIPT_INTERFACE](#faction-script-interface)
+- [FAMILY_MEMBER_SCRIPT_INTERFACE](#family-member-script-interface)
 - [GAME](#game)
-- [GARRISON_RESIDENCE_SCRIPT_INTERFACE](#garrison_residence_script_interface)
-- [MILITARY_FORCE_LIST_SCRIPT_INTERFACE](#military_force_list_script_interface)
-- [MILITARY_FORCE_SCRIPT_INTERFACE](#military_force_script_interface)
-- [MODEL_SCRIPT_INTERFACE](#model_script_interface)
-- [NULL_SCRIPT_INTERFACE](#null_script_interface)
-- [PENDING_BATTLE_SCRIPT_INTERFACE](#pending_battle_script_interface)
-- [REGION_LIST_SCRIPT_INTERFACE](#region_list_script_interface)
-- [REGION_MANAGER_SCRIPT_INTERFACE](#region_manager_script_interface)
-- [REGION_SCRIPT_INTERFACE](#region_script_interface)
-- [SETTLEMENT_SCRIPT_INTERFACE](#settlement_script_interface)
-- [SLOT_LIST_SCRIPT_INTERFACE](#slot_list_script_interface)
-- [SLOT_SCRIPT_INTERFACE](#slot_script_interface)
+- [GARRISON_RESIDENCE_SCRIPT_INTERFACE](#garrison-residence-script-interface)
+- [MILITARY_FORCE_LIST_SCRIPT_INTERFACE](#military-force-list-script-interface)
+- [MILITARY_FORCE_SCRIPT_INTERFACE](#military-force-script-interface)
+- [MODEL_SCRIPT_INTERFACE](#model-script-interface)
+- [NULL_SCRIPT_INTERFACE](#null-script-interface)
+- [PENDING_BATTLE_SCRIPT_INTERFACE](#pending-battle-script-interface)
+- [REGION_LIST_SCRIPT_INTERFACE](#region-list-script-interface)
+- [REGION_MANAGER_SCRIPT_INTERFACE](#region-manager-script-interface)
+- [REGION_SCRIPT_INTERFACE](#region-script-interface)
+- [SETTLEMENT_SCRIPT_INTERFACE](#settlement-script-interface)
+- [SLOT_LIST_SCRIPT_INTERFACE](#slot-list-script-interface)
+- [SLOT_SCRIPT_INTERFACE](#slot-script-interface)
 - [UIComponent](#uicomponent)
-- [UNIT_LIST_SCRIPT_INTERFACE](#unit_list_script_interface)
-- [UNIT_SCRIPT_INTERFACE](#unit_script_interface)
-- [WORLD_SCRIPT_INTERFACE](#world_script_interface)
+- [UNIT_LIST_SCRIPT_INTERFACE](#unit-list-script-interface)
+- [UNIT_SCRIPT_INTERFACE](#unit-script-interface)
+- [WORLD_SCRIPT_INTERFACE](#world-script-interface)
 
 ---
 

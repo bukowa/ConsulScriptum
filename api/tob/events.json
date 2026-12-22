@@ -1,0 +1,2784 @@
+{
+  "game": "tob",
+  "events": [
+    {
+      "name": "AdviceCleared",
+      "group": "Interface",
+      "summary": "",
+      "context": []
+    },
+    {
+      "name": "AdviceDismissed",
+      "group": "Interface",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The advice key."
+        }
+      ]
+    },
+    {
+      "name": "AdviceFinishedTrigger",
+      "group": "Interface",
+      "summary": "Notify scripters when current advice has finished playing.",
+      "context": []
+    },
+    {
+      "name": "AdviceIssued",
+      "group": "Interface",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The advice key."
+        }
+      ]
+    },
+    {
+      "name": "AdviceSuperseded",
+      "group": "Interface",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The advice key."
+        }
+      ]
+    },
+    {
+      "name": "AreaCameraEntered",
+      "group": "Armies and units",
+      "summary": "Fired when the camera enters an area trigger.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the area."
+        }
+      ]
+    },
+    {
+      "name": "AreaEntered",
+      "group": "Armies and units",
+      "summary": "Fired when a piece enters an area trigger.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the area."
+        }
+      ]
+    },
+    {
+      "name": "AreaExited",
+      "group": "Armies and units",
+      "summary": "Fired when a piece exits an area trigger.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the area."
+        }
+      ]
+    },
+    {
+      "name": "battle_commanding_ship_routs",
+      "group": "Battle",
+      "summary": "The ship containing the fleet admiral has just routed.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "battle_ship_sunk",
+      "group": "Battle",
+      "summary": "Fired off when a ship has sunk.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleBoardingActionCommenced",
+      "group": "Battle",
+      "summary": "Fired each time a ship commences the boarding of an enemy vessel.",
+      "context": []
+    },
+    {
+      "name": "BattleBoardingShip",
+      "group": "Battle",
+      "summary": "Gets triggered when the order to board a ship is issued.",
+      "context": []
+    },
+    {
+      "name": "BattleCommandingUnitRouts",
+      "group": "Battle",
+      "summary": "Fires off an event for when a unit that has a commanding general attached to it routs.",
+      "context": []
+    },
+    {
+      "name": "BattleCompleted",
+      "group": "Battle",
+      "summary": "A battle has been completed on the campaign map.",
+      "context": []
+    },
+    {
+      "name": "BattleConflictPhaseCommenced",
+      "group": "Battle",
+      "summary": "Fired once at the start of conflict.",
+      "context": []
+    },
+    {
+      "name": "BattleDeploymentPhaseCommenced",
+      "group": "Battle",
+      "summary": "Fired once at the start of deployment.",
+      "context": []
+    },
+    {
+      "name": "BattleFortPlazaCaptureCommenced",
+      "group": "Battle",
+      "summary": "Fired each time an attacking unit starts capturing the capture location inside a fort.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleShipAttacksEnemyShip",
+      "group": "Battle",
+      "summary": "Gets fired off for every attack order executed by a ship.",
+      "context": []
+    },
+    {
+      "name": "BattleShipCaughtFire",
+      "group": "Battle",
+      "summary": "A ship just caught fire.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleShipMagazineExplosion",
+      "group": "Battle",
+      "summary": "Fired off when a ship explodes.",
+      "context": []
+    },
+    {
+      "name": "BattleShipRouts",
+      "group": "Battle",
+      "summary": "Fires off whenever a ship enters the rout state of morale.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleShipRunAground",
+      "group": "Battle",
+      "summary": "Fired off when a ship collides with the terrain.",
+      "context": []
+    },
+    {
+      "name": "BattleShipSailingIntoWind",
+      "group": "Battle",
+      "summary": "Fired off when a ship is sailing approximately into the wind.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleShipSurrendered",
+      "group": "Battle",
+      "summary": "Fired off when a ship surrenders.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleUnitAttacksBuilding",
+      "group": "Battle",
+      "summary": "Gets fired off for every attack order executed by a unit.",
+      "context": []
+    },
+    {
+      "name": "BattleUnitAttacksEnemyUnit",
+      "group": "Battle",
+      "summary": "Gets fired off for every attack order executed by a unit.",
+      "context": []
+    },
+    {
+      "name": "BattleUnitAttacksWalls",
+      "group": "Battle",
+      "summary": "Gets fired off for every attack order executed by a unit when attacking a fort building.",
+      "context": []
+    },
+    {
+      "name": "BattleUnitCapturesBuilding",
+      "group": "Battle",
+      "summary": "Gets fired each time a building has a new alliance as an owner, initiated by a unit.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "BattleUnitDestroysBuilding",
+      "group": "Battle",
+      "summary": "Gets fired each time a building gets destroyed by a unit.",
+      "context": []
+    },
+    {
+      "name": "BattleUnitRouts",
+      "group": "Battle",
+      "summary": "Fires off an event for when a unit enters rout.",
+      "context": []
+    },
+    {
+      "name": "BattleUnitUsingWall",
+      "group": "Battle",
+      "summary": "Fires off when a unit attaches itself to a wall.",
+      "context": []
+    },
+    {
+      "name": "BuildingCardSelected",
+      "group": "Interface",
+      "summary": "Fires when a building card is clicked on the HUD.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The building key."
+        }
+      ]
+    },
+    {
+      "name": "BuildingCompleted",
+      "group": "Regions and buildings",
+      "summary": "A building has been completed.",
+      "context": [
+        {
+          "name": "building",
+          "type": "BUILDING_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "BuildingConstructionIssuedByPlayer",
+      "group": "Regions and buildings",
+      "summary": "Fired when the player adds a building to the queue.",
+      "context": [
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "BuildingInfoPanelOpenedCampaign",
+      "group": "Interface",
+      "summary": "Triggers when the building info panel is opened by the user in the campaign game.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CameraMoverCancelled",
+      "group": "Interface",
+      "summary": "When the camera controller is cancelled before completion.",
+      "context": []
+    },
+    {
+      "name": "CameraMoverFinished",
+      "group": "Interface",
+      "summary": "When the camera reaches the end of its path, or when another camera transition cuts in.",
+      "context": []
+    },
+    {
+      "name": "CampaignArmiesMerge",
+      "group": "Armies and units",
+      "summary": "Two campaign armies merge.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "target_character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CampaignBuildingDamaged",
+      "group": "Regions and buildings",
+      "summary": "A building is damaged.",
+      "context": [
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CampaignCoastalAssaultOnCharacter",
+      "group": "Armies and units",
+      "summary": "Fired when a character initiates a coastal assault on a character.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CampaignCoastalAssaultOnGarrison",
+      "group": "Armies and units",
+      "summary": "Fired when a character initiates a coastal assault on a garrison.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CampaignEffectsBundleAwarded",
+      "group": "Campaign and turns",
+      "summary": "A faction has gained an effect bundle.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "CharacterAssignedEstate",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "estate",
+          "type": "ESTATE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterAttacksAlly",
+      "group": "Characters",
+      "summary": "A character has attacked an ally.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "target_faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterBecomesFactionLeader",
+      "group": "Characters",
+      "summary": "A character has become faction leader.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterBesiegesSettlement",
+      "group": "Characters",
+      "summary": "Fired when a character besieges a settlement.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterBlockadedPort",
+      "group": "Characters",
+      "summary": "A character successfully blockades a port.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterBrokePortBlockade",
+      "group": "Characters",
+      "summary": "A character successfully broke a port blockade.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterBuildingCompleted",
+      "group": "Characters",
+      "summary": "A building has been completed.",
+      "context": [
+        {
+          "name": "building",
+          "type": "BUILDING_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterCandidateBecomesMinister",
+      "group": "Characters",
+      "summary": "Fired when a candidate becomes a minister.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CharacterCanLiberate",
+      "group": "Characters",
+      "summary": "A character was given the opportunity to liberate a region.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterCharacterTargetAction",
+      "group": "Characters",
+      "summary": "A character has performed an agent action against a character.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "target_character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "ability",
+          "type": "string",
+          "doc": "The ability key."
+        },
+        {
+          "name": "agent_action_key",
+          "type": "string",
+          "doc": "The agent action key."
+        },
+        {
+          "name": "attribute",
+          "type": "string",
+          "doc": "The attribute key."
+        },
+        {
+          "name": "mission_result_critial_failure",
+          "type": "boolean",
+          "doc": "The game spells it `critial`."
+        },
+        {
+          "name": "mission_result_critial_success",
+          "type": "boolean",
+          "doc": "The game spells it `critial`."
+        },
+        {
+          "name": "mission_result_failure",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "mission_result_opportune_failure",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "mission_result_success",
+          "type": "boolean",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterComesOfAge",
+      "group": "Characters",
+      "summary": "A character has come of age.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterCompletedBattle",
+      "group": "Characters",
+      "summary": "A character took part in a battle and didn't die.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "pending_battle",
+          "type": "PENDING_BATTLE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterCreated",
+      "group": "Characters",
+      "summary": "Fired when a character is created.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterDeselected",
+      "group": "Characters",
+      "summary": "Triggers when a character has been deselected on the campaign map.",
+      "context": []
+    },
+    {
+      "name": "CharacterDiscovered",
+      "group": "Characters",
+      "summary": "Fired when a character is discovered.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterDisembarksNavy",
+      "group": "Characters",
+      "summary": "A character disembarks a navy.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterEmbarksNavy",
+      "group": "Characters",
+      "summary": "A character embarks on a navy.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterEntersAttritionalArea",
+      "group": "Characters",
+      "summary": "Fired when a character ends its movement in a position where it will suffer attrition.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterEntersGarrison",
+      "group": "Characters",
+      "summary": "A character enters a garrison (settlement, slot or fort).",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterFactionCompletesResearch",
+      "group": "Characters",
+      "summary": "Research completed.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterFamilyRelationDied",
+      "group": "Characters",
+      "summary": "A character's immediate family member has died.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "relationship",
+          "type": "string",
+          "doc": "How the dead character was related."
+        }
+      ]
+    },
+    {
+      "name": "CharacterGarrisonTargetAction",
+      "group": "Characters",
+      "summary": "A character has performed an agent action against a garrison.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "ability",
+          "type": "string",
+          "doc": "The ability key."
+        },
+        {
+          "name": "attribute",
+          "type": "string",
+          "doc": "The attribute key."
+        },
+        {
+          "name": "mission_result_critial_failure",
+          "type": "boolean",
+          "doc": "The game spells it `critial`."
+        },
+        {
+          "name": "mission_result_critial_success",
+          "type": "boolean",
+          "doc": "The game spells it `critial`."
+        },
+        {
+          "name": "mission_result_failure",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "mission_result_opportune_failure",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "mission_result_success",
+          "type": "boolean",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterInfoPanelOpened",
+      "group": "Characters",
+      "summary": "Triggers when the character information panel has been opened.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CharacterLeavesGarrison",
+      "group": "Characters",
+      "summary": "A character leaves a garrison (settlement, slot or fort).",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterLootedSettlement",
+      "group": "Characters",
+      "summary": "A character loots a settlement.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterMarriage",
+      "group": "Characters",
+      "summary": "A character has married.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CharacterMilitaryForceTraditionPointAllocated",
+      "group": "Characters",
+      "summary": "Fired when a military force is assigned a tradition point.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "military_force",
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "tradition_point_spent_on",
+          "type": "string",
+          "doc": "The tradition."
+        }
+      ]
+    },
+    {
+      "name": "CharacterMilitaryForceTraditionPointAvailable",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "military_force",
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterParticipatedAsSecondaryGeneralInBattle",
+      "group": "Characters",
+      "summary": "A character took part in a battle as a secondary general and didn't die.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsActionAgainstFriendlyTarget",
+      "group": "Characters",
+      "summary": "Fired when an agent ends turn in a settlement or army.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionLiberate",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionLoot",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionMakeVassal",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionOccupy",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionRaze",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionResettle",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPerformsOccupationDecisionSack",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPostBattleEnslave",
+      "group": "Characters",
+      "summary": "Occurs when a user selects to enslave prisoners after a battle.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPostBattleRelease",
+      "group": "Characters",
+      "summary": "Occurs when a user selects to release prisoners after a battle.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPostBattleSlaughter",
+      "group": "Characters",
+      "summary": "Occurs when a user selects to slaughter prisoners after a battle.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterPromoted",
+      "group": "Characters",
+      "summary": "A character has been promoted.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterRankUp",
+      "group": "Characters",
+      "summary": "Fired when a character ranks up.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterRankUpNeedsAncillary",
+      "group": "Characters",
+      "summary": "Fired when a character ranks up and needs an ancillary generated.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CharacterRelativeKilled",
+      "group": "Characters",
+      "summary": "A character's relative has been killed.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "CharacterSelected",
+      "group": "Characters",
+      "summary": "Fired when a character is selected.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterSettlementBesieged",
+      "group": "Characters",
+      "summary": "Fired when a settlement garrisoned by a character is besieged.",
+      "context": [
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterSettlementBlockaded",
+      "group": "Characters",
+      "summary": "Fired when a settlement garrisoned by a character is blockaded.",
+      "context": [
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterSkillPointAllocated",
+      "group": "Characters",
+      "summary": "Fired when a character has a skill point allocated.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "skill_point_spent_on",
+          "type": "string",
+          "doc": "The skill."
+        }
+      ]
+    },
+    {
+      "name": "CharacterStrippedOfEstate",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "estate",
+          "type": "ESTATE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterTurnEnd",
+      "group": "Characters",
+      "summary": "Fired for every character at the end of their turn.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "CharacterTurnStart",
+      "group": "Characters",
+      "summary": "Fired for every character at the start of their turn.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ClanBecomesVassal",
+      "group": "Factions and diplomacy",
+      "summary": "A clan has become a vassal.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "ClimatePhaseChange",
+      "group": "Regions and buildings",
+      "summary": "",
+      "context": [
+        {
+          "name": "world",
+          "type": "WORLD_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ComponentCreated",
+      "group": "Interface",
+      "summary": "Fires when a Component is first created (at end of RunScript).",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "ComponentLClickUp",
+      "group": "Interface",
+      "summary": "Triggered when a user clicks on any component.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the UI component."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ComponentLinkClicked",
+      "group": "Interface",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The link that was clicked."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ComponentMouseOn",
+      "group": "Interface",
+      "summary": "Triggered when a user mouses over any component.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the UI component."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ComponentMoved",
+      "group": "Interface",
+      "summary": "Triggered when a user releases the left button after dragging an item.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the UI component."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "DilemmaChoiceMadeEvent",
+      "group": "Missions and dilemmas",
+      "summary": "",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "choice",
+          "type": "number",
+          "doc": "The choice that was made."
+        },
+        {
+          "name": "dilemma",
+          "type": "string",
+          "doc": "The dilemma key."
+        }
+      ]
+    },
+    {
+      "name": "DilemmaIssuedEvent",
+      "group": "Missions and dilemmas",
+      "summary": "",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "dilemma",
+          "type": "string",
+          "doc": "The dilemma key."
+        }
+      ]
+    },
+    {
+      "name": "DillemaOrIncidentStarted",
+      "group": "Missions and dilemmas",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The dilemma or incident."
+        }
+      ]
+    },
+    {
+      "name": "DiplomacyNegotiationStarted",
+      "group": "Interface",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The key of the other faction."
+        }
+      ]
+    },
+    {
+      "name": "DiplomaticOfferRejected",
+      "group": "Factions and diplomacy",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "proposer",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "recipient",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "EncylopediaEntryRequested",
+      "group": "Interface",
+      "summary": "Fired when an encyclopedia entry is requested.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The key of the entry."
+        }
+      ]
+    },
+    {
+      "name": "EventMessageOpenedBattle",
+      "group": "Interface",
+      "summary": "Triggers when a dropdown message is opened by the user.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "EventMessageOpenedCampaign",
+      "group": "Interface",
+      "summary": "Triggers when a dropdown message is opened by the user.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the message."
+        }
+      ]
+    },
+    {
+      "name": "FactionAboutToEndTurn",
+      "group": "Factions and diplomacy",
+      "summary": "Faction about to end its turn.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionBecomesLiberationVassal",
+      "group": "Factions and diplomacy",
+      "summary": "A faction has liberated another faction.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "liberating_character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionBecomesWorldLeader",
+      "group": "Factions and diplomacy",
+      "summary": "A faction has become world leader.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionBeginTurnPhaseNormal",
+      "group": "Factions and diplomacy",
+      "summary": "Faction begins its Normal turn phase.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionCapturesWorldCapital",
+      "group": "Factions and diplomacy",
+      "summary": "A faction has captured the world capital.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionDestroyed",
+      "group": "Factions and diplomacy",
+      "summary": "",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionDiplomacyPaymentReceived",
+      "group": "Factions and diplomacy",
+      "summary": "",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "proposer",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "amount",
+          "type": "number",
+          "doc": "The amount paid."
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionEncountersOtherFaction",
+      "group": "Factions and diplomacy",
+      "summary": "A faction encounters another faction.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "other_faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionFameLevelUp",
+      "group": "Factions and diplomacy",
+      "summary": "Faction fame has gone up a level.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionGovernmentTypeChanged",
+      "group": "Factions and diplomacy",
+      "summary": "The faction's government type has changed.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionHordeStatusChange",
+      "group": "Factions and diplomacy",
+      "summary": "",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionLeaderDeclaresWar",
+      "group": "Factions and diplomacy",
+      "summary": "War has been declared.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "target_character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "FactionLeaderSignsPeaceTreaty",
+      "group": "Factions and diplomacy",
+      "summary": "A peace treaty has been signed.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "FactionRoundStart",
+      "group": "Factions and diplomacy",
+      "summary": "Faction starts the round.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionSubjugatesOtherFaction",
+      "group": "Factions and diplomacy",
+      "summary": "A faction subjugates another faction.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "other_faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionTurnEnd",
+      "group": "Factions and diplomacy",
+      "summary": "Faction ends its turn.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FactionTurnStart",
+      "group": "Factions and diplomacy",
+      "summary": "Faction starts its turn.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "FirstTickAfterNewCampaignStarted",
+      "group": "Campaign and turns",
+      "summary": "A new campaign game is being started and the first tick is just being done - not triggered when processing startpos. Guarantees UI is open.",
+      "context": [
+        {
+          "name": "model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "FirstTickAfterWorldCreated",
+      "group": "Campaign and turns",
+      "summary": "First tick after a game was started or loaded.",
+      "context": [
+        {
+          "name": "world",
+          "type": "WORLD_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ForceAdoptsStance",
+      "group": "Armies and units",
+      "summary": "Fired when a character's military force changes stance.",
+      "context": [
+        {
+          "name": "military_force",
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "stance_adopted",
+          "type": "number",
+          "doc": "The stance."
+        }
+      ]
+    },
+    {
+      "name": "FrontendScreenTransition",
+      "group": "Interface",
+      "summary": "Triggers when we change screens in the frontend.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the screen."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "GarrisonAttackedEvent",
+      "group": "Regions and buildings",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "GarrisonOccupiedEvent",
+      "group": "Regions and buildings",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "GarrisonResidenceCaptured",
+      "group": "Regions and buildings",
+      "summary": "A garrison residence (settlement, fort, port etc.) has been captured.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "GovernorAssignedCharacterEvent",
+      "group": "Characters",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "province",
+          "type": "string",
+          "doc": "The province key."
+        }
+      ]
+    },
+    {
+      "name": "GovernorshipTaxRateChanged",
+      "group": "Characters",
+      "summary": "A tax rate in a governorship has changed.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "HistoricalCharacters",
+      "group": "Characters",
+      "summary": "",
+      "context": []
+    },
+    {
+      "name": "HistoricalEvents",
+      "group": "Missions and dilemmas",
+      "summary": "",
+      "context": []
+    },
+    {
+      "name": "HistoricBattleEvent",
+      "group": "Battle",
+      "summary": "Events fired from Historic battle, will send the name of next battle to be played.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the battle."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "HudRefresh",
+      "group": "Interface",
+      "summary": "Triggers when the HUD is reconstructed.",
+      "context": []
+    },
+    {
+      "name": "IncidentOccuredEvent",
+      "group": "Missions and dilemmas",
+      "summary": "",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "dilemma",
+          "type": "string",
+          "doc": "The incident key."
+        }
+      ]
+    },
+    {
+      "name": "IncomingMessage",
+      "group": "Interface",
+      "summary": "Triggers when a dropdown message first starts falling down the screen.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the message."
+        }
+      ]
+    },
+    {
+      "name": "LandTradeRouteRaided",
+      "group": "Factions and diplomacy",
+      "summary": "A character has raided a land trade route.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "LoadingGame",
+      "group": "Campaign and turns",
+      "summary": "A game is being loaded.",
+      "context": []
+    },
+    {
+      "name": "LoadingScreenDismissed",
+      "group": "Interface",
+      "summary": "Triggers when the loading screen is dismissed by the player.",
+      "context": []
+    },
+    {
+      "name": "LocationEntered",
+      "group": "Campaign and turns",
+      "summary": "When a piece enters a location trigger, fires only once per trigger.",
+      "context": []
+    },
+    {
+      "name": "LocationUnveiled",
+      "group": "Campaign and turns",
+      "summary": "When the location becomes visible for the first time.",
+      "context": []
+    },
+    {
+      "name": "MissionCancelled",
+      "group": "Missions and dilemmas",
+      "summary": "A mission has been cancelled - ie is no longer viable.",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "mission",
+          "type": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "MissionFailed",
+      "group": "Missions and dilemmas",
+      "summary": "The player has failed a mission.",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "mission",
+          "type": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "MissionIssued",
+      "group": "Missions and dilemmas",
+      "summary": "A mission has been issued to the player.",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "mission",
+          "type": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "MissionNearingExpiry",
+      "group": "Missions and dilemmas",
+      "summary": "A mission only has a quarter of its time left before it's too late to complete it.",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "mission",
+          "type": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "MissionSucceeded",
+      "group": "Missions and dilemmas",
+      "summary": "A mission has been successfully completed.",
+      "context": [
+        {
+          "name": "campaign_model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "mission",
+          "type": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ModelCreated",
+      "group": "Campaign and turns",
+      "summary": "A game is being started or loaded, at this point the most vital parts of the game are initialized.",
+      "context": []
+    },
+    {
+      "name": "MovementPointsExhausted",
+      "group": "Armies and units",
+      "summary": "A general can move no more.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "MultiTurnMove",
+      "group": "Armies and units",
+      "summary": "A character has been issued a movement that will take more than one turn.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "NegativeDiplomaticEvent",
+      "group": "Factions and diplomacy",
+      "summary": "",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "proposer",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "recipient",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "is_war",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "proposer_was_vassal",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_alliance",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_defensive_alliance",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_military_access",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_military_alliance",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_non_aggression_pact",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_trade_agreement",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "was_vassalage",
+          "type": "boolean",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "NewCampaignStarted",
+      "group": "Campaign and turns",
+      "summary": "A new campaign game is being started - called exactly once during a campaign, when it is created for the first time - NOT called when loading, NOT called when processing startpos.",
+      "context": [
+        {
+          "name": "model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "NewSession",
+      "group": "Campaign and turns",
+      "summary": "A game is being started, could be a new game or loading a save game.",
+      "context": []
+    },
+    {
+      "name": "PanelAdviceRequestedBattle",
+      "group": "Interface",
+      "summary": "Triggers when the user clicks on the request advice button on a panel in battle.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "A text from the game."
+        }
+      ]
+    },
+    {
+      "name": "PanelAdviceRequestedCampaign",
+      "group": "Interface",
+      "summary": "Triggers when the user clicks on the request advice button on a panel in the campaign game.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "A text from the game."
+        }
+      ]
+    },
+    {
+      "name": "PanelClosedBattle",
+      "group": "Interface",
+      "summary": "Triggers when a UI panel is closed by the user in battle.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the panel."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "PanelClosedCampaign",
+      "group": "Interface",
+      "summary": "Triggers when a UI panel is closed by the user in the campaign game.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the panel."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "PanelOpenedBattle",
+      "group": "Interface",
+      "summary": "Triggers when a UI panel is opened by the user in battle.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the panel."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "PanelOpenedCampaign",
+      "group": "Interface",
+      "summary": "Triggers when a UI panel is opened by the user in the campaign game.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the panel."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "PendingBankruptcy",
+      "group": "Factions and diplomacy",
+      "summary": "The faction is about to go bankrupt.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "PendingBattle",
+      "group": "Battle",
+      "summary": "A battle is about to occur.",
+      "context": [
+        {
+          "name": "model",
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "pending_battle",
+          "type": "PENDING_BATTLE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "PositiveDiplomaticEvent",
+      "group": "Factions and diplomacy",
+      "summary": "Fires when a user performs a positive diplomatic action.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "proposer",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "recipient",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "is_alliance",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_alliance_type_defensive_alliance",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_alliance_type_military_alliance",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_form_confederation",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_military_access",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_peace_treaty",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_trade_agreement",
+          "type": "boolean",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "RecruitmentItemIssuedByPlayer",
+      "group": "Regions and buildings",
+      "summary": "Fired when the player adds a unit to the queue.",
+      "context": []
+    },
+    {
+      "name": "RegionChangesOwnership",
+      "group": "Regions and buildings",
+      "summary": "",
+      "context": [
+        {
+          "name": "prev_faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "RegionGainedDevlopmentPoint",
+      "group": "Regions and buildings",
+      "summary": "Region gained a development point.",
+      "context": [
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "RegionIssuesDemands",
+      "group": "Regions and buildings",
+      "summary": "This region has issued demands.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "RegionRebels",
+      "group": "Regions and buildings",
+      "summary": "This region has started rebelling.",
+      "context": [
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "RegionRiots",
+      "group": "Regions and buildings",
+      "summary": "This region has started riots.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "RegionSelected",
+      "group": "Regions and buildings",
+      "summary": "Fired when a region is selected.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "RegionStrikes",
+      "group": "Regions and buildings",
+      "summary": "This region has started striking.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "RegionTurnEnd",
+      "group": "Regions and buildings",
+      "summary": "Region ends its turn.",
+      "context": [
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "RegionTurnStart",
+      "group": "Regions and buildings",
+      "summary": "Region starts its turn.",
+      "context": [
+        {
+          "name": "region",
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ResearchCompleted",
+      "group": "Factions and diplomacy",
+      "summary": "Research has been completed in this slot.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "ResearchStarted",
+      "group": "Factions and diplomacy",
+      "summary": "Research has been started.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "SavingGame",
+      "group": "Campaign and turns",
+      "summary": "A game is being saved.",
+      "context": []
+    },
+    {
+      "name": "ScriptedAgentCreated",
+      "group": "Characters",
+      "summary": "Fired when an agent is created through script.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The id from your script."
+        }
+      ]
+    },
+    {
+      "name": "ScriptedAgentCreationFailed",
+      "group": "Characters",
+      "summary": "Fired when an agent is unable to be created through script.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The id from your script."
+        }
+      ]
+    },
+    {
+      "name": "ScriptedCharacterUnhidden",
+      "group": "Characters",
+      "summary": "Fired when a character is successfully unhidden by script.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ScriptedCharacterUnhiddenFailed",
+      "group": "Characters",
+      "summary": "Fired when a character could not be unhidden by script.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ScriptedForceCreated",
+      "group": "Armies and units",
+      "summary": "Fired when a force is created through script.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The id from your script."
+        }
+      ]
+    },
+    {
+      "name": "SeaTradeRouteRaided",
+      "group": "Factions and diplomacy",
+      "summary": "A character has raided a sea trade route.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "SettlementDeselected",
+      "group": "Regions and buildings",
+      "summary": "Triggers when a settlement has been deselected on the campaign map.",
+      "context": []
+    },
+    {
+      "name": "SettlementSelected",
+      "group": "Regions and buildings",
+      "summary": "Fired when the player selects a settlement on the map.",
+      "context": [
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "ShortcutTriggered",
+      "group": "Interface",
+      "summary": "Fired when a keyboard shortcut is triggered.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the shortcut."
+        }
+      ]
+    },
+    {
+      "name": "SlotOpens",
+      "group": "Regions and buildings",
+      "summary": "A slot has just opened.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "SlotRoundStart",
+      "group": "Regions and buildings",
+      "summary": "The start of round for this slot.",
+      "context": [
+        {
+          "name": "region_slot",
+          "type": "SLOT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "SlotSelected",
+      "group": "Regions and buildings",
+      "summary": "Fired when the player selects a settlement slot on the map.",
+      "context": [
+        {
+          "name": "garrison_residence",
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "SlotTurnStart",
+      "group": "Regions and buildings",
+      "summary": "The start of turn for this slot.",
+      "context": [
+        {
+          "name": "region_slot",
+          "type": "SLOT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "TechnologiesPanelOpened",
+      "group": "Interface",
+      "summary": "Triggers when the technology info panel is opened by the user in the campaign game.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key."
+        }
+      ]
+    },
+    {
+      "name": "TechnologyInfoPanelOpenedCampaign",
+      "group": "Interface",
+      "summary": "Triggers when the technology info panel is opened by the user in the campaign game.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "TestEvent",
+      "group": "Campaign and turns",
+      "summary": "Test event.",
+      "context": []
+    },
+    {
+      "name": "TimeTrigger",
+      "group": "Campaign and turns",
+      "summary": "",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The id of the time trigger."
+        }
+      ]
+    },
+    {
+      "name": "TooltipAdvice",
+      "group": "Interface",
+      "summary": "Triggers when a tooltip cycles through all of its available lines (only happens at end of first sequence).",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "TouchUsed",
+      "group": "Interface",
+      "summary": "Trigger when touch controls have been used.",
+      "context": []
+    },
+    {
+      "name": "TradeNodeConnected",
+      "group": "Factions and diplomacy",
+      "summary": "Fired when a character enters a trade node and establishes a trade route.",
+      "context": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "TradeRouteEstablished",
+      "group": "Factions and diplomacy",
+      "summary": "A trade route has been established with this faction.",
+      "context": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The faction key (`rebels` for rebels)."
+        }
+      ]
+    },
+    {
+      "name": "UICreated",
+      "group": "Interface",
+      "summary": "Fires when the UI is first created.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the UI."
+        },
+        {
+          "name": "component",
+          "type": "UIComponent",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "UIDestroyed",
+      "group": "Interface",
+      "summary": "Fires when the UI is destroyed.",
+      "context": [
+        {
+          "name": "string",
+          "type": "string",
+          "doc": "The name of the UI."
+        }
+      ]
+    },
+    {
+      "name": "UnitCompletedBattle",
+      "group": "Armies and units",
+      "summary": "A unit has completed the battle.",
+      "context": [
+        {
+          "name": "unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "UnitCreated",
+      "group": "Armies and units",
+      "summary": "A unit has been created.",
+      "context": [
+        {
+          "name": "unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "UnitDisbanded",
+      "group": "Armies and units",
+      "summary": "",
+      "context": [
+        {
+          "name": "unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "UnitDisembarkCompleted",
+      "group": "Armies and units",
+      "summary": "",
+      "context": []
+    },
+    {
+      "name": "UnitMergedAndDestroyed",
+      "group": "Armies and units",
+      "summary": "",
+      "context": [
+        {
+          "name": "new_unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        },
+        {
+          "name": "unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "UnitSelectedCampaign",
+      "group": "Armies and units",
+      "summary": "Fires when a unit card is selected on the campaign map.",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "UnitTrained",
+      "group": "Armies and units",
+      "summary": "A unit is trained.",
+      "context": [
+        {
+          "name": "unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "UnitTurnEnd",
+      "group": "Armies and units",
+      "summary": "A unit has ended its turn.",
+      "context": [
+        {
+          "name": "unit",
+          "type": "UNIT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    },
+    {
+      "name": "VictoryConditionFailed",
+      "group": "Campaign and turns",
+      "summary": "",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "VictoryConditionMet",
+      "group": "Campaign and turns",
+      "summary": "",
+      "context": [],
+      "fires": false
+    },
+    {
+      "name": "WorldCreated",
+      "group": "Campaign and turns",
+      "summary": "A game is being started or loaded, at this point the most vital parts of the game are initialized.",
+      "context": [
+        {
+          "name": "world",
+          "type": "WORLD_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ]
+    }
+  ]
+}

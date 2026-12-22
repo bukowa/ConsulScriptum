@@ -1,3212 +1,2602 @@
-# Thrones of Britannia Events Reference
-
-This is an automated event reference generated from the engine dump for Thrones of Britannia.
-
-## Table of Contents
-
-- [AdviceCleared](#advicecleared)
-- [AdviceDismissed](#advicedismissed)
-- [AdviceFinishedTrigger](#advicefinishedtrigger)
-- [AdviceIssued](#adviceissued)
-- [AdviceSuperseded](#advicesuperseded)
-- [AreaCameraEntered](#areacameraentered)
-- [AreaEntered](#areaentered)
-- [AreaExited](#areaexited)
-- [ArmyBribeAttemptFailure](#armybribeattemptfailure)
-- [ArmySabotageAttemptFailure](#armysabotageattemptfailure)
-- [ArmySabotageAttemptSuccess](#armysabotageattemptsuccess)
-- [AssassinationAttemptCriticalSuccess](#assassinationattemptcriticalsuccess)
-- [AssassinationAttemptFailure](#assassinationattemptfailure)
-- [AssassinationAttemptSuccess](#assassinationattemptsuccess)
-- [BattleBoardingActionCommenced](#battleboardingactioncommenced)
-- [BattleCommandingShipRouts](#battlecommandingshiprouts)
-- [BattleCommandingUnitRouts](#battlecommandingunitrouts)
-- [BattleCompleted](#battlecompleted)
-- [BattleConflictPhaseCommenced](#battleconflictphasecommenced)
-- [BattleDeploymentPhaseCommenced](#battledeploymentphasecommenced)
-- [BattleFortPlazaCaptureCommenced](#battlefortplazacapturecommenced)
-- [BattleShipAttacksEnemyShip](#battleshipattacksenemyship)
-- [BattleShipCaughtFire](#battleshipcaughtfire)
-- [BattleShipMagazineExplosion](#battleshipmagazineexplosion)
-- [BattleShipRouts](#battleshiprouts)
-- [BattleShipRunAground](#battleshiprunaground)
-- [BattleShipSailingIntoWind](#battleshipsailingintowind)
-- [BattleShipSurrendered](#battleshipsurrendered)
-- [BattleUnitAttacksBuilding](#battleunitattacksbuilding)
-- [BattleUnitAttacksEnemyUnit](#battleunitattacksenemyunit)
-- [BattleUnitAttacksWalls](#battleunitattackswalls)
-- [BattleUnitCapturesBuilding](#battleunitcapturesbuilding)
-- [BattleUnitDestroysBuilding](#battleunitdestroysbuilding)
-- [BattleUnitRouts](#battleunitrouts)
-- [BattleUnitUsingBuilding](#battleunitusingbuilding)
-- [BattleUnitUsingWall](#battleunitusingwall)
-- [BuildingCardSelected](#buildingcardselected)
-- [BuildingCompleted](#buildingcompleted)
-- [BuildingConstructionIssuedByPlayer](#buildingconstructionissuedbyplayer)
-- [BuildingInfoPanelOpenedCampaign](#buildinginfopanelopenedcampaign)
-- [CameraMoverCancelled](#cameramovercancelled)
-- [CameraMoverFinished](#cameramoverfinished)
-- [CampaignArmiesMerge](#campaignarmiesmerge)
-- [CampaignBuildingDamaged](#campaignbuildingdamaged)
-- [CampaignCoastalAssaultOnCharacter](#campaigncoastalassaultoncharacter)
-- [CampaignCoastalAssaultOnGarrison](#campaigncoastalassaultongarrison)
-- [CampaignEffectsBundleAwarded](#campaigneffectsbundleawarded)
-- [CampaignSettlementAttacked](#campaignsettlementattacked)
-- [CharacterAssignedEstate](#characterassignedestate)
-- [CharacterAttacksAlly](#characterattacksally)
-- [CharacterBecomesFactionLeader](#characterbecomesfactionleader)
-- [CharacterBesiegesSettlement](#characterbesiegessettlement)
-- [CharacterBlockadedPort](#characterblockadedport)
-- [CharacterBrokePortBlockade](#characterbrokeportblockade)
-- [CharacterBuildingCompleted](#characterbuildingcompleted)
-- [CharacterCanLiberate](#charactercanliberate)
-- [CharacterCandidateBecomesMinister](#charactercandidatebecomesminister)
-- [CharacterCharacterTargetAction](#charactercharactertargetaction)
-- [CharacterComesOfAge](#charactercomesofage)
-- [CharacterCompletedBattle](#charactercompletedbattle)
-- [CharacterCreated](#charactercreated)
-- [CharacterDamagedByDisaster](#characterdamagedbydisaster)
-- [CharacterDeselected](#characterdeselected)
-- [CharacterDiscovered](#characterdiscovered)
-- [CharacterDisembarksNavy](#characterdisembarksnavy)
-- [CharacterEmbarksNavy](#characterembarksnavy)
-- [CharacterEntersAttritionalArea](#characterentersattritionalarea)
-- [CharacterEntersGarrison](#characterentersgarrison)
-- [CharacterFactionCompletesResearch](#characterfactioncompletesresearch)
-- [CharacterFamilyRelationDied](#characterfamilyrelationdied)
-- [CharacterGarrisonTargetAction](#charactergarrisontargetaction)
-- [CharacterInfoPanelOpened](#characterinfopanelopened)
-- [CharacterLeavesGarrison](#characterleavesgarrison)
-- [CharacterLootedSettlement](#characterlootedsettlement)
-- [CharacterMarriage](#charactermarriage)
-- [CharacterMilitaryForceTraditionPointAllocated](#charactermilitaryforcetraditionpointallocated)
-- [CharacterMilitaryForceTraditionPointAvailable](#charactermilitaryforcetraditionpointavailable)
-- [CharacterParticipatedAsSecondaryGeneralInBattle](#characterparticipatedassecondarygeneralinbattle)
-- [CharacterPerformsActionAgainstFriendlyTarget](#characterperformsactionagainstfriendlytarget)
-- [CharacterPerformsOccupationDecisionLiberate](#characterperformsoccupationdecisionliberate)
-- [CharacterPerformsOccupationDecisionLoot](#characterperformsoccupationdecisionloot)
-- [CharacterPerformsOccupationDecisionMakeVassal](#characterperformsoccupationdecisionmakevassal)
-- [CharacterPerformsOccupationDecisionOccupy](#characterperformsoccupationdecisionoccupy)
-- [CharacterPerformsOccupationDecisionRaze](#characterperformsoccupationdecisionraze)
-- [CharacterPerformsOccupationDecisionResettle](#characterperformsoccupationdecisionresettle)
-- [CharacterPerformsOccupationDecisionSack](#characterperformsoccupationdecisionsack)
-- [CharacterPostBattleEnslave](#characterpostbattleenslave)
-- [CharacterPostBattleRelease](#characterpostbattlerelease)
-- [CharacterPostBattleSlaughter](#characterpostbattleslaughter)
-- [CharacterPromoted](#characterpromoted)
-- [CharacterRankUp](#characterrankup)
-- [CharacterRankUpNeedsAncillary](#characterrankupneedsancillary)
-- [CharacterRelativeKilled](#characterrelativekilled)
-- [CharacterSelected](#characterselected)
-- [CharacterSettlementBesieged](#charactersettlementbesieged)
-- [CharacterSettlementBlockaded](#charactersettlementblockaded)
-- [CharacterSkillPointAllocated](#characterskillpointallocated)
-- [CharacterStrippedOfEstate](#characterstrippedofestate)
-- [CharacterSuccessfulArmyBribe](#charactersuccessfularmybribe)
-- [CharacterSuccessfulConvert](#charactersuccessfulconvert)
-- [CharacterSuccessfulDemoralise](#charactersuccessfuldemoralise)
-- [CharacterSuccessfulInciteRevolt](#charactersuccessfulinciterevolt)
-- [CharacterSurvivesAssassinationAttempt](#charactersurvivesassassinationattempt)
-- [CharacterTurnEnd](#characterturnend)
-- [CharacterTurnStart](#characterturnstart)
-- [CharacterWoundedInAssassinationAttempt](#characterwoundedinassassinationattempt)
-- [ClanBecomesVassal](#clanbecomesvassal)
-- [ClimatePhaseChange](#climatephasechange)
-- [ComponentCreated](#componentcreated)
-- [ComponentLClickUp](#componentlclickup)
-- [ComponentLinkClicked](#componentlinkclicked)
-- [ComponentMouseOn](#componentmouseon)
-- [ComponentMoved](#componentmoved)
-- [ConvertAttemptFailure](#convertattemptfailure)
-- [DemoraliseAttemptFailure](#demoraliseattemptfailure)
-- [DilemmaChoiceMadeEvent](#dilemmachoicemadeevent)
-- [DilemmaEvent](#dilemmaevent)
-- [DilemmaIssuedEvent](#dilemmaissuedevent)
-- [DillemaOrIncidentStarted](#dillemaorincidentstarted)
-- [DiplomacyNegotiationStarted](#diplomacynegotiationstarted)
-- [DiplomaticOfferRejected](#diplomaticofferrejected)
-- [DuelDemanded](#dueldemanded)
-- [DummyEvent](#dummyevent)
-- [EncylopediaEntryRequested](#encylopediaentryrequested)
-- [EventMessageOpenedBattle](#eventmessageopenedbattle)
-- [EventMessageOpenedCampaign](#eventmessageopenedcampaign)
-- [FactionAboutToEndTurn](#factionabouttoendturn)
-- [FactionBecomesLiberationProtectorate](#factionbecomesliberationprotectorate)
-- [FactionBecomesLiberationVassal](#factionbecomesliberationvassal)
-- [FactionBecomesShogun](#factionbecomesshogun)
-- [FactionBecomesWorldLeader](#factionbecomesworldleader)
-- [FactionBeginTurnPhaseNormal](#factionbeginturnphasenormal)
-- [FactionCapturesKyoto](#factioncaptureskyoto)
-- [FactionCapturesWorldCapital](#factioncapturesworldcapital)
-- [FactionDestroyed](#factiondestroyed)
-- [FactionDiplomacyPaymentReceived](#factiondiplomacypaymentreceived)
-- [FactionEncountersOtherFaction](#factionencountersotherfaction)
-- [FactionFameLevelUp](#factionfamelevelup)
-- [FactionGovernmentTypeChanged](#factiongovernmenttypechanged)
-- [FactionHordeStatusChange](#factionhordestatuschange)
-- [FactionLeaderDeclaresWar](#factionleaderdeclareswar)
-- [FactionLeaderSignsPeaceTreaty](#factionleadersignspeacetreaty)
-- [FactionRoundStart](#factionroundstart)
-- [FactionSubjugatesOtherFaction](#factionsubjugatesotherfaction)
-- [FactionTurnEnd](#factionturnend)
-- [FactionTurnStart](#factionturnstart)
-- [FirstTickAfterNewCampaignStarted](#firsttickafternewcampaignstarted)
-- [FirstTickAfterWorldCreated](#firsttickafterworldcreated)
-- [ForceAdoptsStance](#forceadoptsstance)
-- [FortSelected](#fortselected)
-- [FrontendScreenTransition](#frontendscreentransition)
-- [GarrisonAttackedEvent](#garrisonattackedevent)
-- [GarrisonOccupiedEvent](#garrisonoccupiedevent)
-- [GarrisonResidenceCaptured](#garrisonresidencecaptured)
-- [GovernorAssignedCharacterEvent](#governorassignedcharacterevent)
-- [GovernorshipTaxRateChanged](#governorshiptaxratechanged)
-- [HistoricBattleEvent](#historicbattleevent)
-- [HistoricalCharacters](#historicalcharacters)
-- [HistoricalEvents](#historicalevents)
-- [HudRefresh](#hudrefresh)
-- [IncidentOccuredEvent](#incidentoccuredevent)
-- [InciteRevoltAttemptFailure](#inciterevoltattemptfailure)
-- [IncomingMessage](#incomingmessage)
-- [LandTradeRouteRaided](#landtraderouteraided)
-- [LoadingGame](#loadinggame)
-- [LoadingScreenDismissed](#loadingscreendismissed)
-- [LocationEntered](#locationentered)
-- [LocationUnveiled](#locationunveiled)
-- [MPLobbyChatCreated](#mplobbychatcreated)
-- [MapIconMoved](#mapiconmoved)
-- [MissionCancelled](#missioncancelled)
-- [MissionCheckAssassination](#missioncheckassassination)
-- [MissionCheckBlockadePort](#missioncheckblockadeport)
-- [MissionCheckBuild](#missioncheckbuild)
-- [MissionCheckCaptureCity](#missioncheckcapturecity)
-- [MissionCheckDuel](#missioncheckduel)
-- [MissionCheckEngageCharacter](#missioncheckengagecharacter)
-- [MissionCheckEngageFaction](#missioncheckengagefaction)
-- [MissionCheckGainMilitaryAccess](#missioncheckgainmilitaryaccess)
-- [MissionCheckMakeAlliance](#missioncheckmakealliance)
-- [MissionCheckMakeTradeAgreement](#missioncheckmaketradeagreement)
-- [MissionCheckRecruit](#missioncheckrecruit)
-- [MissionCheckResearch](#missioncheckresearch)
-- [MissionCheckSpyOnCity](#missioncheckspyoncity)
-- [MissionEvaluateAssassination](#missionevaluateassassination)
-- [MissionEvaluateBlockadePort](#missionevaluateblockadeport)
-- [MissionEvaluateBuild](#missionevaluatebuild)
-- [MissionEvaluateCaptureCity](#missionevaluatecapturecity)
-- [MissionEvaluateDuel](#missionevaluateduel)
-- [MissionEvaluateEngageCharacter](#missionevaluateengagecharacter)
-- [MissionEvaluateEngageFaction](#missionevaluateengagefaction)
-- [MissionEvaluateGainMilitaryAccess](#missionevaluategainmilitaryaccess)
-- [MissionEvaluateMakeAlliance](#missionevaluatemakealliance)
-- [MissionEvaluateMakeTradeAgreement](#missionevaluatemaketradeagreement)
-- [MissionEvaluateRecruit](#missionevaluaterecruit)
-- [MissionEvaluateResearch](#missionevaluateresearch)
-- [MissionEvaluateSpyOnCity](#missionevaluatespyoncity)
-- [MissionFailed](#missionfailed)
-- [MissionIssued](#missionissued)
-- [MissionNearingExpiry](#missionnearingexpiry)
-- [MissionSucceeded](#missionsucceeded)
-- [ModelCreated](#modelcreated)
-- [MovementPointsExhausted](#movementpointsexhausted)
-- [MultiTurnMove](#multiturnmove)
-- [NegativeDiplomaticEvent](#negativediplomaticevent)
-- [NewCampaignStarted](#newcampaignstarted)
-- [NewSession](#newsession)
-- [PanelAdviceRequestedBattle](#paneladvicerequestedbattle)
-- [PanelAdviceRequestedCampaign](#paneladvicerequestedcampaign)
-- [PanelClosedBattle](#panelclosedbattle)
-- [PanelClosedCampaign](#panelclosedcampaign)
-- [PanelOpenedBattle](#panelopenedbattle)
-- [PanelOpenedCampaign](#panelopenedcampaign)
-- [PendingBankruptcy](#pendingbankruptcy)
-- [PendingBattle](#pendingbattle)
-- [PositiveDiplomaticEvent](#positivediplomaticevent)
-- [PreBattle](#prebattle)
-- [RecruitmentItemIssuedByPlayer](#recruitmentitemissuedbyplayer)
-- [RegionChangesOwnership](#regionchangesownership)
-- [RegionGainedDevlopmentPoint](#regiongaineddevlopmentpoint)
-- [RegionIssuesDemands](#regionissuesdemands)
-- [RegionRebels](#regionrebels)
-- [RegionRiots](#regionriots)
-- [RegionSelected](#regionselected)
-- [RegionStrikes](#regionstrikes)
-- [RegionTurnEnd](#regionturnend)
-- [RegionTurnStart](#regionturnstart)
-- [ResearchCompleted](#researchcompleted)
-- [ResearchStarted](#researchstarted)
-- [SabotageAttemptFailure](#sabotageattemptfailure)
-- [SabotageAttemptSuccess](#sabotageattemptsuccess)
-- [SavingGame](#savinggame)
-- [ScriptedAgentCreated](#scriptedagentcreated)
-- [ScriptedAgentCreationFailed](#scriptedagentcreationfailed)
-- [ScriptedCharacterUnhidden](#scriptedcharacterunhidden)
-- [ScriptedCharacterUnhiddenFailed](#scriptedcharacterunhiddenfailed)
-- [ScriptedForceCreated](#scriptedforcecreated)
-- [SeaTradeRouteRaided](#seatraderouteraided)
-- [SettlementDeselected](#settlementdeselected)
-- [SettlementOccupied](#settlementoccupied)
-- [SettlementSelected](#settlementselected)
-- [ShortcutTriggered](#shortcuttriggered)
-- [SiegeLifted](#siegelifted)
-- [SlotOpens](#slotopens)
-- [SlotRoundStart](#slotroundstart)
-- [SlotSelected](#slotselected)
-- [SlotTurnStart](#slotturnstart)
-- [StartRegionPopupVisible](#startregionpopupvisible)
-- [StartRegionSelected](#startregionselected)
-- [TechnologyInfoPanelOpenedCampaign](#technologyinfopanelopenedcampaign)
-- [TestEvent](#testevent)
-- [TimeTrigger](#timetrigger)
-- [TooltipAdvice](#tooltipadvice)
-- [TradeLinkEstablished](#tradelinkestablished)
-- [TradeNodeConnected](#tradenodeconnected)
-- [TradeRouteEstablished](#traderouteestablished)
-- [UICreated](#uicreated)
-- [UIDestroyed](#uidestroyed)
-- [UngarrisonedFort](#ungarrisonedfort)
-- [UnitCompletedBattle](#unitcompletedbattle)
-- [UnitCreated](#unitcreated)
-- [UnitDisbanded](#unitdisbanded)
-- [UnitDisembarkCompleted](#unitdisembarkcompleted)
-- [UnitMergedAndDestroyed](#unitmergedanddestroyed)
-- [UnitSelectedCampaign](#unitselectedcampaign)
-- [UnitTrained](#unittrained)
-- [UnitTurnEnd](#unitturnend)
-- [VictoryConditionFailed](#victoryconditionfailed)
-- [VictoryConditionMet](#victoryconditionmet)
-- [WorldCreated](#worldcreated)
-- [historical_events](#historical_events)
-
----
-
-## AdviceCleared
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AdviceDismissed
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AdviceFinishedTrigger
-
-Notify scripters when current advice has finished playing
-
-**Engine Code:** `ADVICE_FINISHED_EVENT`
-
-**Context Parameters:**
-
-- `Sound`
-
----
-
-## AdviceIssued
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AdviceSuperseded
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AreaCameraEntered
-
-Fired when the camera enters an area trigger
-
-**Engine Code:** `AREA_TRIGGER_CAMERA_ENTER_EVENT`
-
-**Context Parameters:**
-
-- `UniString trigger name`
-
----
-
-## AreaEntered
-
-Fired when a piece enters an area trigger
-
-**Engine Code:** `AREA_TRIGGER_ENTER_EVENT`
-
-**Context Parameters:**
-
-- `UniString trigger name`
-- `CHARACTER character who entered`
-
----
-
-## AreaExited
-
-Fired when a piece exits an area trigger
-
-**Engine Code:** `AREA_TRIGGER_EXIT_EVENT`
-
-**Context Parameters:**
-
-- `UniString trigger name`
-- `CHARACTER character who exited`
-
----
-
-## ArmyBribeAttemptFailure
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## ArmySabotageAttemptFailure
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## ArmySabotageAttemptSuccess
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AssassinationAttemptCriticalSuccess
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AssassinationAttemptFailure
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## AssassinationAttemptSuccess
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## BattleBoardingActionCommenced
-
-Fired each time a ship commences the boarding of an enemy vessel
-
-**Engine Code:** `BATTLE_BOARDING_ACTION_COMMENCED`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleCommandingShipRouts
-
-The ship containing the fleet admiral has just routed
-
-**Engine Code:** `BATTLE_COMMANDING_SHIP_ROUTS`
-
-**Context Parameters:**
-
-- `Naval Battle`
-
----
-
-## BattleCommandingUnitRouts
-
-Fires off an event for when a unit that has a commanding general attached to it routs
-
-**Engine Code:** `BATTLE_COMMANDING_UNIT_ROUTS`
-
-**Context Parameters:**
-
-- `Land Battle`
-
----
-
-## BattleCompleted
-
-A battle has been completed on the campaign map
-
-**Engine Code:** `BATTLE_COMPLETED`
-
-**Context Parameters:**
-
-- `Campaign model`
-
----
-
-## BattleConflictPhaseCommenced
-
-Fired once at the start of conflict
-
-**Engine Code:** `BATTLE_CONFLICT_PHASE_COMMENCED`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleDeploymentPhaseCommenced
-
-Fired once at the start of deployment
-
-**Engine Code:** `BATTLE_DEPLOYMENT_PHASE_COMMENCED`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleFortPlazaCaptureCommenced
-
-Fired each time an attacking unit starts capturing the capture location inside a fort
-
-**Engine Code:** `BATTLE_FORT_PLAZA_CAPTURE_COMMENCED`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleShipAttacksEnemyShip
-
-Gets fired off for every attack order executed by a ship
-
-**Engine Code:** `BATTLE_SHIP_ATTACKS_ENEMY_SHIP`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleShipCaughtFire
-
-A ship just caught fire
-
-**Engine Code:** `BATTLE_SHIP_CAUGHT_FIRE`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleShipMagazineExplosion
-
-Fired off when a ship explodes
-
-**Engine Code:** `BATTLE_SHIP_MAGAZINE_EXPLOSION`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleShipRouts
-
-Fires off whenever a ship enters the rout state of morale
-
-**Engine Code:** `BATTLE_SHIP_ROUTS`
-
-**Context Parameters:**
-
-- `Naval Battle`
-
----
-
-## BattleShipRunAground
-
-Fired off when a ship collides with the terrain
-
-**Engine Code:** `BATTLE_SHIP_RUN_AGROUND`
-
-**Context Parameters:**
-
-- `Naval Battle`
-
----
-
-## BattleShipSailingIntoWind
-
-Fired off when a ship is sailing approximately into the wind
-
-**Engine Code:** `BATTLE_SHIP_SAILING_INTO_WIND`
-
-**Context Parameters:**
-
-- `Naval Battle`
-
----
-
-## BattleShipSurrendered
-
-Fired off when a ship surrenders
-
-**Engine Code:** `BATTLE_SHIP_SURRENDERED`
-
-**Context Parameters:**
-
-- `Naval Battle`
-
----
-
-## BattleUnitAttacksBuilding
-
-Gets fired off for every attack order executed by a unit
-
-**Engine Code:** `BATTLE_UNIT_ATTACKS_BUILDING`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleUnitAttacksEnemyUnit
-
-Gets fired off for every attack order executed by a unit
-
-**Engine Code:** `BATTLE_UNIT_ATTACKS_ENEMY_UNIT`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleUnitAttacksWalls
-
-Gets fired off for every attack order executed by a unit when attacking a fort building
-
-**Engine Code:** `BATTLE_UNIT_ATTACKS_WALLS`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleUnitCapturesBuilding
-
-Gets fired each time a building has a new alliance as an owner, initiated by a unit
-
-**Engine Code:** `BATTLE_UNIT_CAPTURES_BUILDING`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleUnitDestroysBuilding
-
-Gets fired each time a building gets destroyed by a unit
-
-**Engine Code:** `BATTLE_UNIT_DESTROYS_BUILDING`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BattleUnitRouts
-
-Fires off an event for when a unit enters rout.
-
-**Engine Code:** `BATTLE_UNIT_ROUTS`
-
-**Context Parameters:**
-
-- `Land Battle`
-
----
-
-## BattleUnitUsingBuilding
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## BattleUnitUsingWall
-
-Fires off when a unit attaches itself to a wall
-
-**Engine Code:** `BATTLE_UNIT_USING_WALL`
-
-**Context Parameters:**
-
-- `Battle`
-
----
-
-## BuildingCardSelected
-
-Fires when a building card is clicked on on the hud
-
-**Engine Code:** `BUILDING_CARD_SELECTED`
-
-**Context Parameters:**
-
-- `String (building record key)`
-
----
-
-## BuildingCompleted
-
-A building has been completed
-
-**Engine Code:** `BUILDING_COMPLETED_EVENT`
-
-**Context Parameters:**
-
-- `building`
-- `garrison_residence`
-
----
-
-## BuildingConstructionIssuedByPlayer
-
-Fired when the player adds a building to the queue
-
-**Engine Code:** `BUILDING_CONSTRUCTION_ISSUED_BY_PLAYER`
-
-**Context Parameters:**
-
-- `garrison_residence`
-
----
-
-## BuildingInfoPanelOpenedCampaign
-
-triggers when the building info panel is opened by the user in the campaign game
-
-**Engine Code:** `BUILDING_INFO_PANEL_OPEN_EVENT_CAMPAIGN`
-
-**Context Parameters:**
-
-- `string`
-
----
-
-## CameraMoverCancelled
-
-When the camera controller is cancelled before completion
-
-**Engine Code:** `CAMERA_MOVER_CANCELLED`
-
-**Context Parameters:**
-
-- `MAP_LOCATION`
-
----
-
-## CameraMoverFinished
-
-When the camera reaches the end of its path, or when another camera transition cuts in
-
-**Engine Code:** `CAMERA_MOVER_FINISHED`
-
-**Context Parameters:**
-
-- `MAP_LOCATION`
-
----
-
-## CampaignArmiesMerge
-
-Two campaign armies merge
-
-**Engine Code:** `MILITARY_FORCE_MERGE_EVENT`
-
-**Context Parameters:**
-
-- `target_character`
-- `character`
-
----
-
-## CampaignBuildingDamaged
-
-A building is damaged
-
-**Engine Code:** `BUILDING_DAMAGED_EVENT`
-
-**Context Parameters:**
-
-- `garrison_residence`
-
----
-
-## CampaignCoastalAssaultOnCharacter
-
-Fired when a character initiates a coastal assault on a character
-
-**Engine Code:** `CHARACTER_COASTAL_CHARACTER_ASSAULT`
-
-**Context Parameters:**
-
-- `target_character`
-- `character`
-
----
-
-## CampaignCoastalAssaultOnGarrison
-
-Fired when a character initiates a coastal assault on a garrison
-
-**Engine Code:** `CHARACTER_COASTAL_GARRISON_ASSAULT`
-
-**Context Parameters:**
-
-- `garrison_residence`
-- `character`
-
----
-
-## CampaignEffectsBundleAwarded
-
-A faction has gained an effect bundle
-
-**Engine Code:** `FACTION_AWARDED_EFFECT_BUNDLE`
-
-**Context Parameters:**
-
-- `faction`
-
----
-
-## CampaignSettlementAttacked
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterAssignedEstate
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterAttacksAlly
-
-A character has attacked an ally
-
-**Engine Code:** `CHARACTER_ATTACKS_ALLY_EVENT`
-
-**Context Parameters:**
-
-- `target_faction`
-- `character`
-
----
-
-## CharacterBecomesFactionLeader
-
-A character has become faction leader
-
-**Engine Code:** `CHARACTER_BECOMES_FACTION_LEADER`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterBesiegesSettlement
-
-Fired when a character besieges a settlement
-
-**Engine Code:** `CHARACTER_BESIEGES_SETTLEMENT`
-
-**Context Parameters:**
-
-- `region`
-
----
-
-## CharacterBlockadedPort
-
-A character successfully blockades a port
-
-**Engine Code:** `CHARACTER_BLOCKADED_PORT_EVENT`
-
-**Context Parameters:**
-
-- `garrison_residence`
-- `character`
-
----
-
-## CharacterBrokePortBlockade
-
-A character successfully broke a port blockade
-
-**Engine Code:** `CHARACTER_BROKE_PORT_BLOCKADE_EVENT`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterBuildingCompleted
-
-A building has been completed
-
-**Engine Code:** `CHARACTER_BUILDING_COMPLETED_EVENT`
-
-**Context Parameters:**
-
-- `building`
-- `character`
-
----
-
-## CharacterCanLiberate
-
-A character was given the opportunity to liberate a region
-
-**Engine Code:** `CHARACTER_CAN_LIBERATE_EVENT`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterCandidateBecomesMinister
-
-Fired when a candidate becomes a minister
-
-**Engine Code:** `CHARACTER_CANDIDATE_BECOMES_MINISER`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterCharacterTargetAction
-
-A character has performed an agent action against a character
-
-**Engine Code:** `CHARACTER_CHARACTER_TARGET_ACTION_EVENT`
-
-**Context Parameters:**
-
-- `mission_result_critial_success`
-- `mission_result_success`
-- `mission_result_opportune_failure`
-- `mission_result_failure`
-- `mission_result_critial_failure`
-- `ability`
-- `attribute`
-- `agent_action_key`
-- `target_character`
-- `character`
-
----
-
-## CharacterComesOfAge
-
-An agent has failed to bribe an enemy army
-
-**Engine Code:** `CHARACTER_COMES_OF_AGE`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterCompletedBattle
-
-A character took part in a battle and didn\'t die
-
-**Engine Code:** `CHARACTER_COMPLETED_BATTLE`
-
-**Context Parameters:**
-
-- `pending_battle`
-- `character`
-
----
-
-## CharacterCreated
-
-Fired when a character is created
-
-**Engine Code:** `CHARACTER_CREATION`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterDamagedByDisaster
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterDeselected
-
-triggers when a character has been deselected on the campaign map
-
-**Engine Code:** `CHARACTER_DESELECTED_EVENT`
-
-**Context Parameters:**
-
-- `Empty string`
-
----
-
-## CharacterDiscovered
-
-Fired when an character is discovered
-
-**Engine Code:** `CHARACTER_DISCOVERED`
-
-**Context Parameters:**
-
-- `Character`
-
----
-
-## CharacterDisembarksNavy
-
-A character disembarks a navy
-
-**Engine Code:** `CHARACTER_DISEMBARKS_NAVY`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterEmbarksNavy
-
-A character embarks on a navy
-
-**Engine Code:** `CHARACTER_EMBARKS_NAVY`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterEntersAttritionalArea
-
-Fired when a characters ends its movement in a position where it will suffer attrition
-
-**Engine Code:** `CHARACTER_ENTERS_ATTRITIONAL_AREA`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterEntersGarrison
-
-A character enters a garrison (settlement, slot or fort)
-
-**Engine Code:** `CHARACTER_ENTERS_GARRISON`
-
-**Context Parameters:**
-
-- `garrison_residence`
-- `character`
-
----
-
-## CharacterFactionCompletesResearch
-
-research completed
-
-**Engine Code:** `CHARACTER_FACTION_COMPLETES_RESEARCH`
-
-**Context Parameters:**
-
-- `Characters faction has research a technology`
-
----
-
-## CharacterFamilyRelationDied
-
-A character\'s immediate family member has died
-
-**Engine Code:** `CHARACTER_FAMILY_RELATION_DIED_EVENT`
-
-**Context Parameters:**
-
-- `relationship`
-
----
-
-## CharacterGarrisonTargetAction
-
-A character has performed an agent action against a garrison
-
-**Engine Code:** `CHARACTER_GARRISON_TARGET_ACTION_EVENT`
-
-**Context Parameters:**
-
-- `mission_result_critial_success`
-- `mission_result_success`
-- `mission_result_opportune_failure`
-- `mission_result_failure`
-- `mission_result_critial_failure`
-- `ability`
-- `attribute`
-- `garrison_residence`
-- `character`
-
----
-
-## CharacterInfoPanelOpened
-
-triggers the character information panel has been opened
-
-**Engine Code:** `CHARACTER_INFO_PANEL_OPENED`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterLeavesGarrison
-
-A character leaves a garrison (settlement, slot or fort)
-
-**Engine Code:** `CHARACTER_LEAVES_GARRISON`
-
-**Context Parameters:**
-
-- `garrison_residence`
-- `character`
-
----
-
-## CharacterLootedSettlement
-
-A character loots a settlement
-
-**Engine Code:** `CHARACTER_LOOTS_SETTLEMENT`
-
-**Context Parameters:**
-
-- `garrison_residence`
-- `character`
-
----
-
-## CharacterMarriage
-
-A character has married
-
-**Engine Code:** `CHARACTER_MARRIES`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterMilitaryForceTraditionPointAllocated
-
-Fired when a military force is assigned a tradition point
-
-**Engine Code:** `CHARACTER_MILITARY_FORCE_TRADITION_POINT_ALLOCATED`
-
-**Context Parameters:**
-
-- `military_force`
-- `tradition_point_spent_on`
-
----
-
-## CharacterMilitaryForceTraditionPointAvailable
-
-**Context Parameters:**
-
-- `military_force`
-
----
-
-## CharacterParticipatedAsSecondaryGeneralInBattle
-
-A character took part in a battle as a secondary general and didn\'t die
-
-**Engine Code:** `CHARACTER_PARTICIPATED_AS_SECONDARY_GENERAL_IN_BATTLE`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPerformsActionAgainstFriendlyTarget
-
-Fired when an agent ends turn in a settlement or army
-
-**Engine Code:** `CHARACTER_PERFORMS_ACTION_AGAINST_FRIENDLY_TARGET`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPerformsOccupationDecisionLiberate
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterPerformsOccupationDecisionLoot
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPerformsOccupationDecisionMakeVassal
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterPerformsOccupationDecisionOccupy
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPerformsOccupationDecisionRaze
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPerformsOccupationDecisionResettle
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPerformsOccupationDecisionSack
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterPostBattleEnslave
-
-Occurs when a user selects to enslave prisoners after a battle
-
-**Engine Code:** `CHARACTER_POSTBATTLE_ENSLAVE_EVENT`
-
-**Context Parameters:**
-
-- `User is selecting fate of prisoners`
-
----
-
-## CharacterPostBattleRelease
-
-Occurs when a user selects to release prisoners after a battle
-
-**Engine Code:** `CHARACTER_POSTBATTLE_RELEASE_EVENT`
-
-**Context Parameters:**
-
-- `User is selecting fate of prisoners`
-
----
-
-## CharacterPostBattleSlaughter
-
-Occurs when a user selects to slaughter prisoners after a battle
-
-**Engine Code:** `CHARACTER_POSTBATTLE_SLAUGHTER_EVENT`
-
-**Context Parameters:**
-
-- `User is selecting fate of prisoners`
-
----
-
-## CharacterPromoted
-
-A character has been promoted
-
-**Engine Code:** `CHARACTER_PROMOTED_EVENT`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterRankUp
-
-Fired when a character ranks up
-
-**Engine Code:** `CHARACTER_RANK_UP`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterRankUpNeedsAncillary
-
-Fired when a character ranks up and needs an ancillary generated
-
-**Engine Code:** `CHARACTER_RANK_UP_NEEDS_ANCILLARY`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterRelativeKilled
-
-An agent has failed to bribe an enemy army
-
-**Engine Code:** `CHARACTER_RELATIVE_KILLED`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterSelected
-
-Fired when a character is selected
-
-**Engine Code:** `CHARACTER_SELECTED_EVENT`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterSettlementBesieged
-
-Fired when a settlement garrisoned by a character is besieged
-
-**Engine Code:** `SETTLEMENT_BESIEGED`
-
-**Context Parameters:**
-
-- `Garrison Residence`
-
----
-
-## CharacterSettlementBlockaded
-
-Fired when a settlement garrisoned by a character is besieged
-
-**Engine Code:** `SETTLEMENT_BLOCKADED`
-
-**Context Parameters:**
-
-- `Garrison Residence`
-
----
-
-## CharacterSkillPointAllocated
-
-Fired when an character has a skill point allocated
-
-**Engine Code:** `CHARACTER_SKILL_POINT_ALLOCATED`
-
-**Context Parameters:**
-
-- `skill_point_spent_on`
-
----
-
-## CharacterStrippedOfEstate
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterSuccessfulArmyBribe
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterSuccessfulConvert
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterSuccessfulDemoralise
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterSuccessfulInciteRevolt
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterSurvivesAssassinationAttempt
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## CharacterTurnEnd
-
-Fired for every character at the start of their turn
-
-**Engine Code:** `CHARACTER_END_TURN_EVENT`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterTurnStart
-
-Fired for every character at the start of their turn
-
-**Engine Code:** `CHARACTER_START_TURN_EVENT`
-
-**Context Parameters:**
-
-- `character`
-
----
-
-## CharacterWoundedInAssassinationAttempt
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## ClanBecomesVassal
-
-A clan has become a vassal
-
-**Engine Code:** `FACTION_BECOMES_VASSAL`
-
-**Context Parameters:**
-
-- `faction`
-
----
-
-## ClimatePhaseChange
-
-**Context Parameters:**
-
-- `world`
-
----
-
-## ComponentCreated
-
-Fires when a Component is first created (at end of RunScript)
-
-**Engine Code:** `COMPONENT_CREATED_EVENT`
-
-**Context Parameters:**
-
-- `String (name of the Component)`
-- `Component ( this )`
-
----
-
-## ComponentLClickUp
-
-Triggered when a user clicks on any component
-
-**Engine Code:** `COMPONENT_LCLICK_EVENT`
-
-**Context Parameters:**
-
-- `String (ComponentType condition)`
-- `Component`
-
----
-
-## ComponentLinkClicked
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## ComponentMouseOn
-
-Triggered when a user mouses over any component
-
-**Engine Code:** `COMPONENT_MOUSEON_EVENT`
-
-**Context Parameters:**
-
-- `String (ComponentType condition)`
-- `Component`
-
----
-
-## ComponentMoved
-
-Triggered when a user releases the left button after dragging an item
-
-**Engine Code:** `COMPONENT_MOVED_EVENT`
-
-**Context Parameters:**
-
-- `String (ComponentType condition)`
-- `Component`
-
----
-
-## ConvertAttemptFailure
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## DemoraliseAttemptFailure
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## DilemmaChoiceMadeEvent
-
-**Context Parameters:**
-
-- `choice`
-- `faction`
-- `campaign_model`
-- `dilemma`
-
----
-
-## DilemmaEvent
-
-**Context Parameters:**
-
-- `faction`
-- `campaign_model`
-- `dilemma`
-
----
-
-## DilemmaIssuedEvent
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## DillemaOrIncidentStarted
-
-**Context Parameters:**
-
-*No parameters documented.*
-
----
-
-## DiplomacyNegotiationStarted
-
-**Context Parameters:**
-
-*No parameters documented.*
-
 ---
-
-## DiplomaticOfferRejected
+title: "Thrones of Britannia Lua Events"
+description: "All script events of Total War Saga: Thrones of Britannia and the values each one passes to your Lua function."
+pageClass: engine-api
+outline: [2, 3]
+---
+
+# Thrones of Britannia Event Reference {#top}
+
+The events the game can report to your script, and what it hands to your function in `context`.
+
+::: warning Reverse-engineered, not official
+This list comes from reading the game's compiled code, not from Creative Assembly documentation. It can be wrong. Test anything you depend on in game.
+:::
+
+To react to an event, add a function to its table:
+
+```lua
+events.FactionTurnStart = events.FactionTurnStart or {}
+
+table.insert(events.FactionTurnStart, function(context)
+    local faction = context:faction()
+    consul.console.write(faction:name())
+end)
+```
+
+The first line creates the table if the game's scripts did not.
+
+`context.string` and `context.component` are plain values: read them with a dot and no brackets.
+
+Hover over an underlined type for a short explanation. Dimmed names below probably never fire.
+
+<p class="api-group">Campaign and turns</p>
+<div class="api-methods names">
+<a href="#campaigneffectsbundleawarded">Campaign<wbr>Effects<wbr>Bundle<wbr>Awarded</a>
+<a href="#firsttickafternewcampaignstarted">First<wbr>Tick<wbr>After<wbr>New<wbr>Campaign<wbr>Started</a>
+<a href="#firsttickafterworldcreated">First<wbr>Tick<wbr>After<wbr>World<wbr>Created</a>
+<a href="#loadinggame">Loading<wbr>Game</a>
+<a href="#locationentered">Location<wbr>Entered</a>
+<a href="#locationunveiled">Location<wbr>Unveiled</a>
+<a href="#modelcreated">Model<wbr>Created</a>
+<a href="#newcampaignstarted">New<wbr>Campaign<wbr>Started</a>
+<a href="#newsession">New<wbr>Session</a>
+<a href="#savinggame">Saving<wbr>Game</a>
+<a href="#testevent">Test<wbr>Event</a>
+<a href="#timetrigger">Time<wbr>Trigger</a>
+<a href="#victoryconditionfailed" class="dead">Victory<wbr>Condition<wbr>Failed</a>
+<a href="#victoryconditionmet" class="dead">Victory<wbr>Condition<wbr>Met</a>
+<a href="#worldcreated">World<wbr>Created</a>
+</div>
+
+<p class="api-group">Characters</p>
+<div class="api-methods names">
+<a href="#characterassignedestate">Character<wbr>Assigned<wbr>Estate</a>
+<a href="#characterattacksally">Character<wbr>Attacks<wbr>Ally</a>
+<a href="#characterbecomesfactionleader">Character<wbr>Becomes<wbr>Faction<wbr>Leader</a>
+<a href="#characterbesiegessettlement">Character<wbr>Besieges<wbr>Settlement</a>
+<a href="#characterblockadedport">Character<wbr>Blockaded<wbr>Port</a>
+<a href="#characterbrokeportblockade">Character<wbr>Broke<wbr>Port<wbr>Blockade</a>
+<a href="#characterbuildingcompleted">Character<wbr>Building<wbr>Completed</a>
+<a href="#charactercandidatebecomesminister" class="dead">Character<wbr>Candidate<wbr>Becomes<wbr>Minister</a>
+<a href="#charactercanliberate">Character<wbr>Can<wbr>Liberate</a>
+<a href="#charactercharactertargetaction">Character<wbr>Character<wbr>Target<wbr>Action</a>
+<a href="#charactercomesofage">Character<wbr>Comes<wbr>Of<wbr>Age</a>
+<a href="#charactercompletedbattle">Character<wbr>Completed<wbr>Battle</a>
+<a href="#charactercreated">Character<wbr>Created</a>
+<a href="#characterdeselected">Character<wbr>Deselected</a>
+<a href="#characterdiscovered">Character<wbr>Discovered</a>
+<a href="#characterdisembarksnavy">Character<wbr>Disembarks<wbr>Navy</a>
+<a href="#characterembarksnavy">Character<wbr>Embarks<wbr>Navy</a>
+<a href="#characterentersattritionalarea">Character<wbr>Enters<wbr>Attritional<wbr>Area</a>
+<a href="#characterentersgarrison">Character<wbr>Enters<wbr>Garrison</a>
+<a href="#characterfactioncompletesresearch">Character<wbr>Faction<wbr>Completes<wbr>Research</a>
+<a href="#characterfamilyrelationdied">Character<wbr>Family<wbr>Relation<wbr>Died</a>
+<a href="#charactergarrisontargetaction">Character<wbr>Garrison<wbr>Target<wbr>Action</a>
+<a href="#characterinfopanelopened" class="dead">Character<wbr>Info<wbr>Panel<wbr>Opened</a>
+<a href="#characterleavesgarrison">Character<wbr>Leaves<wbr>Garrison</a>
+<a href="#characterlootedsettlement">Character<wbr>Looted<wbr>Settlement</a>
+<a href="#charactermarriage" class="dead">Character<wbr>Marriage</a>
+<a href="#charactermilitaryforcetraditionpointallocated">Character<wbr>Military<wbr>Force<wbr>Tradition<wbr>Point<wbr>Allocated</a>
+<a href="#charactermilitaryforcetraditionpointavailable">Character<wbr>Military<wbr>Force<wbr>Tradition<wbr>Point<wbr>Available</a>
+<a href="#characterparticipatedassecondarygeneralinbattle">Character<wbr>Participated<wbr>As<wbr>Secondary<wbr>General<wbr>In<wbr>Battle</a>
+<a href="#characterperformsactionagainstfriendlytarget">Character<wbr>Performs<wbr>Action<wbr>Against<wbr>Friendly<wbr>Target</a>
+<a href="#characterperformsoccupationdecisionliberate">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Liberate</a>
+<a href="#characterperformsoccupationdecisionloot">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Loot</a>
+<a href="#characterperformsoccupationdecisionmakevassal">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Make<wbr>Vassal</a>
+<a href="#characterperformsoccupationdecisionoccupy">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Occupy</a>
+<a href="#characterperformsoccupationdecisionraze">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Raze</a>
+<a href="#characterperformsoccupationdecisionresettle">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Resettle</a>
+<a href="#characterperformsoccupationdecisionsack">Character<wbr>Performs<wbr>Occupation<wbr>Decision<wbr>Sack</a>
+<a href="#characterpostbattleenslave">Character<wbr>Post<wbr>Battle<wbr>Enslave</a>
+<a href="#characterpostbattlerelease">Character<wbr>Post<wbr>Battle<wbr>Release</a>
+<a href="#characterpostbattleslaughter">Character<wbr>Post<wbr>Battle<wbr>Slaughter</a>
+<a href="#characterpromoted">Character<wbr>Promoted</a>
+<a href="#characterrankup">Character<wbr>Rank<wbr>Up</a>
+<a href="#characterrankupneedsancillary" class="dead">Character<wbr>Rank<wbr>Up<wbr>Needs<wbr>Ancillary</a>
+<a href="#characterrelativekilled" class="dead">Character<wbr>Relative<wbr>Killed</a>
+<a href="#characterselected">Character<wbr>Selected</a>
+<a href="#charactersettlementbesieged">Character<wbr>Settlement<wbr>Besieged</a>
+<a href="#charactersettlementblockaded">Character<wbr>Settlement<wbr>Blockaded</a>
+<a href="#characterskillpointallocated">Character<wbr>Skill<wbr>Point<wbr>Allocated</a>
+<a href="#characterstrippedofestate">Character<wbr>Stripped<wbr>Of<wbr>Estate</a>
+<a href="#characterturnend">Character<wbr>Turn<wbr>End</a>
+<a href="#characterturnstart">Character<wbr>Turn<wbr>Start</a>
+<a href="#governorassignedcharacterevent">Governor<wbr>Assigned<wbr>Character<wbr>Event</a>
+<a href="#governorshiptaxratechanged">Governorship<wbr>Tax<wbr>Rate<wbr>Changed</a>
+<a href="#historicalcharacters">Historical<wbr>Characters</a>
+<a href="#scriptedagentcreated">Scripted<wbr>Agent<wbr>Created</a>
+<a href="#scriptedagentcreationfailed">Scripted<wbr>Agent<wbr>Creation<wbr>Failed</a>
+<a href="#scriptedcharacterunhidden">Scripted<wbr>Character<wbr>Unhidden</a>
+<a href="#scriptedcharacterunhiddenfailed">Scripted<wbr>Character<wbr>Unhidden<wbr>Failed</a>
+</div>
+
+<p class="api-group">Factions and diplomacy</p>
+<div class="api-methods names">
+<a href="#clanbecomesvassal">Clan<wbr>Becomes<wbr>Vassal</a>
+<a href="#diplomaticofferrejected">Diplomatic<wbr>Offer<wbr>Rejected</a>
+<a href="#factionabouttoendturn">Faction<wbr>About<wbr>To<wbr>End<wbr>Turn</a>
+<a href="#factionbecomesliberationvassal">Faction<wbr>Becomes<wbr>Liberation<wbr>Vassal</a>
+<a href="#factionbecomesworldleader">Faction<wbr>Becomes<wbr>World<wbr>Leader</a>
+<a href="#factionbeginturnphasenormal">Faction<wbr>Begin<wbr>Turn<wbr>Phase<wbr>Normal</a>
+<a href="#factioncapturesworldcapital">Faction<wbr>Captures<wbr>World<wbr>Capital</a>
+<a href="#factiondestroyed">Faction<wbr>Destroyed</a>
+<a href="#factiondiplomacypaymentreceived">Faction<wbr>Diplomacy<wbr>Payment<wbr>Received</a>
+<a href="#factionencountersotherfaction">Faction<wbr>Encounters<wbr>Other<wbr>Faction</a>
+<a href="#factionfamelevelup">Faction<wbr>Fame<wbr>Level<wbr>Up</a>
+<a href="#factiongovernmenttypechanged">Faction<wbr>Government<wbr>Type<wbr>Changed</a>
+<a href="#factionhordestatuschange">Faction<wbr>Horde<wbr>Status<wbr>Change</a>
+<a href="#factionleaderdeclareswar">Faction<wbr>Leader<wbr>Declares<wbr>War</a>
+<a href="#factionleadersignspeacetreaty">Faction<wbr>Leader<wbr>Signs<wbr>Peace<wbr>Treaty</a>
+<a href="#factionroundstart">Faction<wbr>Round<wbr>Start</a>
+<a href="#factionsubjugatesotherfaction">Faction<wbr>Subjugates<wbr>Other<wbr>Faction</a>
+<a href="#factionturnend">Faction<wbr>Turn<wbr>End</a>
+<a href="#factionturnstart">Faction<wbr>Turn<wbr>Start</a>
+<a href="#landtraderouteraided" class="dead">Land<wbr>Trade<wbr>Route<wbr>Raided</a>
+<a href="#negativediplomaticevent">Negative<wbr>Diplomatic<wbr>Event</a>
+<a href="#pendingbankruptcy" class="dead">Pending<wbr>Bankruptcy</a>
+<a href="#positivediplomaticevent">Positive<wbr>Diplomatic<wbr>Event</a>
+<a href="#researchcompleted">Research<wbr>Completed</a>
+<a href="#researchstarted">Research<wbr>Started</a>
+<a href="#seatraderouteraided">Sea<wbr>Trade<wbr>Route<wbr>Raided</a>
+<a href="#tradenodeconnected">Trade<wbr>Node<wbr>Connected</a>
+<a href="#traderouteestablished">Trade<wbr>Route<wbr>Established</a>
+</div>
+
+<p class="api-group">Regions and buildings</p>
+<div class="api-methods names">
+<a href="#buildingcompleted">Building<wbr>Completed</a>
+<a href="#buildingconstructionissuedbyplayer">Building<wbr>Construction<wbr>Issued<wbr>By<wbr>Player</a>
+<a href="#campaignbuildingdamaged">Campaign<wbr>Building<wbr>Damaged</a>
+<a href="#climatephasechange">Climate<wbr>Phase<wbr>Change</a>
+<a href="#garrisonattackedevent">Garrison<wbr>Attacked<wbr>Event</a>
+<a href="#garrisonoccupiedevent">Garrison<wbr>Occupied<wbr>Event</a>
+<a href="#garrisonresidencecaptured" class="dead">Garrison<wbr>Residence<wbr>Captured</a>
+<a href="#recruitmentitemissuedbyplayer">Recruitment<wbr>Item<wbr>Issued<wbr>By<wbr>Player</a>
+<a href="#regionchangesownership">Region<wbr>Changes<wbr>Ownership</a>
+<a href="#regiongaineddevlopmentpoint">Region<wbr>Gained<wbr>Devlopment<wbr>Point</a>
+<a href="#regionissuesdemands" class="dead">Region<wbr>Issues<wbr>Demands</a>
+<a href="#regionrebels">Region<wbr>Rebels</a>
+<a href="#regionriots" class="dead">Region<wbr>Riots</a>
+<a href="#regionselected" class="dead">Region<wbr>Selected</a>
+<a href="#regionstrikes" class="dead">Region<wbr>Strikes</a>
+<a href="#regionturnend">Region<wbr>Turn<wbr>End</a>
+<a href="#regionturnstart">Region<wbr>Turn<wbr>Start</a>
+<a href="#settlementdeselected">Settlement<wbr>Deselected</a>
+<a href="#settlementselected">Settlement<wbr>Selected</a>
+<a href="#slotopens" class="dead">Slot<wbr>Opens</a>
+<a href="#slotroundstart">Slot<wbr>Round<wbr>Start</a>
+<a href="#slotselected">Slot<wbr>Selected</a>
+<a href="#slotturnstart">Slot<wbr>Turn<wbr>Start</a>
+</div>
+
+<p class="api-group">Armies and units</p>
+<div class="api-methods names">
+<a href="#areacameraentered">Area<wbr>Camera<wbr>Entered</a>
+<a href="#areaentered">Area<wbr>Entered</a>
+<a href="#areaexited">Area<wbr>Exited</a>
+<a href="#campaignarmiesmerge">Campaign<wbr>Armies<wbr>Merge</a>
+<a href="#campaigncoastalassaultoncharacter" class="dead">Campaign<wbr>Coastal<wbr>Assault<wbr>On<wbr>Character</a>
+<a href="#campaigncoastalassaultongarrison" class="dead">Campaign<wbr>Coastal<wbr>Assault<wbr>On<wbr>Garrison</a>
+<a href="#forceadoptsstance">Force<wbr>Adopts<wbr>Stance</a>
+<a href="#movementpointsexhausted">Movement<wbr>Points<wbr>Exhausted</a>
+<a href="#multiturnmove">Multi<wbr>Turn<wbr>Move</a>
+<a href="#scriptedforcecreated">Scripted<wbr>Force<wbr>Created</a>
+<a href="#unitcompletedbattle">Unit<wbr>Completed<wbr>Battle</a>
+<a href="#unitcreated">Unit<wbr>Created</a>
+<a href="#unitdisbanded">Unit<wbr>Disbanded</a>
+<a href="#unitdisembarkcompleted">Unit<wbr>Disembark<wbr>Completed</a>
+<a href="#unitmergedanddestroyed">Unit<wbr>Merged<wbr>And<wbr>Destroyed</a>
+<a href="#unitselectedcampaign" class="dead">Unit<wbr>Selected<wbr>Campaign</a>
+<a href="#unittrained">Unit<wbr>Trained</a>
+<a href="#unitturnend">Unit<wbr>Turn<wbr>End</a>
+</div>
+
+<p class="api-group">Missions and dilemmas</p>
+<div class="api-methods names">
+<a href="#dilemmachoicemadeevent">Dilemma<wbr>Choice<wbr>Made<wbr>Event</a>
+<a href="#dilemmaissuedevent">Dilemma<wbr>Issued<wbr>Event</a>
+<a href="#dillemaorincidentstarted">Dillema<wbr>Or<wbr>Incident<wbr>Started</a>
+<a href="#historicalevents">Historical<wbr>Events</a>
+<a href="#incidentoccuredevent">Incident<wbr>Occured<wbr>Event</a>
+<a href="#missioncancelled">Mission<wbr>Cancelled</a>
+<a href="#missionfailed">Mission<wbr>Failed</a>
+<a href="#missionissued">Mission<wbr>Issued</a>
+<a href="#missionnearingexpiry">Mission<wbr>Nearing<wbr>Expiry</a>
+<a href="#missionsucceeded">Mission<wbr>Succeeded</a>
+</div>
+
+<p class="api-group">Battle</p>
+<div class="api-methods names">
+<a href="#battle-commanding-ship-routs" class="dead">battle_commanding_ship_routs</a>
+<a href="#battle-ship-sunk" class="dead">battle_ship_sunk</a>
+<a href="#battleboardingactioncommenced">Battle<wbr>Boarding<wbr>Action<wbr>Commenced</a>
+<a href="#battleboardingship">Battle<wbr>Boarding<wbr>Ship</a>
+<a href="#battlecommandingunitrouts">Battle<wbr>Commanding<wbr>Unit<wbr>Routs</a>
+<a href="#battlecompleted">Battle<wbr>Completed</a>
+<a href="#battleconflictphasecommenced">Battle<wbr>Conflict<wbr>Phase<wbr>Commenced</a>
+<a href="#battledeploymentphasecommenced">Battle<wbr>Deployment<wbr>Phase<wbr>Commenced</a>
+<a href="#battlefortplazacapturecommenced" class="dead">Battle<wbr>Fort<wbr>Plaza<wbr>Capture<wbr>Commenced</a>
+<a href="#battleshipattacksenemyship">Battle<wbr>Ship<wbr>Attacks<wbr>Enemy<wbr>Ship</a>
+<a href="#battleshipcaughtfire" class="dead">Battle<wbr>Ship<wbr>Caught<wbr>Fire</a>
+<a href="#battleshipmagazineexplosion">Battle<wbr>Ship<wbr>Magazine<wbr>Explosion</a>
+<a href="#battleshiprouts" class="dead">Battle<wbr>Ship<wbr>Routs</a>
+<a href="#battleshiprunaground">Battle<wbr>Ship<wbr>Run<wbr>Aground</a>
+<a href="#battleshipsailingintowind" class="dead">Battle<wbr>Ship<wbr>Sailing<wbr>Into<wbr>Wind</a>
+<a href="#battleshipsurrendered" class="dead">Battle<wbr>Ship<wbr>Surrendered</a>
+<a href="#battleunitattacksbuilding">Battle<wbr>Unit<wbr>Attacks<wbr>Building</a>
+<a href="#battleunitattacksenemyunit">Battle<wbr>Unit<wbr>Attacks<wbr>Enemy<wbr>Unit</a>
+<a href="#battleunitattackswalls">Battle<wbr>Unit<wbr>Attacks<wbr>Walls</a>
+<a href="#battleunitcapturesbuilding" class="dead">Battle<wbr>Unit<wbr>Captures<wbr>Building</a>
+<a href="#battleunitdestroysbuilding">Battle<wbr>Unit<wbr>Destroys<wbr>Building</a>
+<a href="#battleunitrouts">Battle<wbr>Unit<wbr>Routs</a>
+<a href="#battleunitusingwall">Battle<wbr>Unit<wbr>Using<wbr>Wall</a>
+<a href="#historicbattleevent">Historic<wbr>Battle<wbr>Event</a>
+<a href="#pendingbattle">Pending<wbr>Battle</a>
+</div>
+
+<p class="api-group">Interface</p>
+<div class="api-methods names">
+<a href="#advicecleared">Advice<wbr>Cleared</a>
+<a href="#advicedismissed">Advice<wbr>Dismissed</a>
+<a href="#advicefinishedtrigger">Advice<wbr>Finished<wbr>Trigger</a>
+<a href="#adviceissued">Advice<wbr>Issued</a>
+<a href="#advicesuperseded">Advice<wbr>Superseded</a>
+<a href="#buildingcardselected">Building<wbr>Card<wbr>Selected</a>
+<a href="#buildinginfopanelopenedcampaign" class="dead">Building<wbr>Info<wbr>Panel<wbr>Opened<wbr>Campaign</a>
+<a href="#cameramovercancelled">Camera<wbr>Mover<wbr>Cancelled</a>
+<a href="#cameramoverfinished">Camera<wbr>Mover<wbr>Finished</a>
+<a href="#componentcreated" class="dead">Component<wbr>Created</a>
+<a href="#componentlclickup">Component<wbr>LClick<wbr>Up</a>
+<a href="#componentlinkclicked">Component<wbr>Link<wbr>Clicked</a>
+<a href="#componentmouseon">Component<wbr>Mouse<wbr>On</a>
+<a href="#componentmoved">Component<wbr>Moved</a>
+<a href="#diplomacynegotiationstarted">Diplomacy<wbr>Negotiation<wbr>Started</a>
+<a href="#encylopediaentryrequested">Encylopedia<wbr>Entry<wbr>Requested</a>
+<a href="#eventmessageopenedbattle" class="dead">Event<wbr>Message<wbr>Opened<wbr>Battle</a>
+<a href="#eventmessageopenedcampaign">Event<wbr>Message<wbr>Opened<wbr>Campaign</a>
+<a href="#frontendscreentransition">Frontend<wbr>Screen<wbr>Transition</a>
+<a href="#hudrefresh">Hud<wbr>Refresh</a>
+<a href="#incomingmessage">Incoming<wbr>Message</a>
+<a href="#loadingscreendismissed">Loading<wbr>Screen<wbr>Dismissed</a>
+<a href="#paneladvicerequestedbattle">Panel<wbr>Advice<wbr>Requested<wbr>Battle</a>
+<a href="#paneladvicerequestedcampaign">Panel<wbr>Advice<wbr>Requested<wbr>Campaign</a>
+<a href="#panelclosedbattle">Panel<wbr>Closed<wbr>Battle</a>
+<a href="#panelclosedcampaign">Panel<wbr>Closed<wbr>Campaign</a>
+<a href="#panelopenedbattle">Panel<wbr>Opened<wbr>Battle</a>
+<a href="#panelopenedcampaign">Panel<wbr>Opened<wbr>Campaign</a>
+<a href="#shortcuttriggered">Shortcut<wbr>Triggered</a>
+<a href="#technologiespanelopened">Technologies<wbr>Panel<wbr>Opened</a>
+<a href="#technologyinfopanelopenedcampaign" class="dead">Technology<wbr>Info<wbr>Panel<wbr>Opened<wbr>Campaign</a>
+<a href="#tooltipadvice" class="dead">Tooltip<wbr>Advice</a>
+<a href="#touchused">Touch<wbr>Used</a>
+<a href="#uicreated">UICreated</a>
+<a href="#uidestroyed">UIDestroyed</a>
+</div>
+
+## Campaign and turns {#campaign-and-turns}
+
+<p class="api-meta">15 events · <a href="#top">back to index</a></p>
+
+<div class="api-method">
+
+### CampaignEffectsBundleAwarded {#campaigneffectsbundleawarded}
+
+<div class="api-body">
+<p>A faction has gained an effect bundle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### FirstTickAfterNewCampaignStarted {#firsttickafternewcampaignstarted}
+
+<div class="api-body">
+<p>A new campaign game is being started and the first tick is just being done - not triggered when processing startpos. Guarantees UI is open.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### FirstTickAfterWorldCreated {#firsttickafterworldcreated}
+
+<div class="api-body">
+<p>First tick after a game was started or loaded.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### LoadingGame {#loadinggame}
+
+<div class="api-body">
+<p>A game is being loaded.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### LocationEntered {#locationentered}
+
+<div class="api-body">
+<p>When a piece enters a location trigger, fires only once per trigger.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### LocationUnveiled {#locationunveiled}
+
+<div class="api-body">
+<p>When the location becomes visible for the first time.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### ModelCreated {#modelcreated}
+
+<div class="api-body">
+<p>A game is being started or loaded, at this point the most vital parts of the game are initialized.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### NewCampaignStarted {#newcampaignstarted}
+
+<div class="api-body">
+<p>A new campaign game is being started - called exactly once during a campaign, when it is created for the first time - NOT called when loading, NOT called when processing startpos.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### NewSession {#newsession}
+
+<div class="api-body">
+<p>A game is being started, could be a new game or loading a save game.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### SavingGame {#savinggame}
+
+<div class="api-body">
+<p>A game is being saved.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### TestEvent {#testevent}
+
+<div class="api-body">
+<p>Test event.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### TimeTrigger {#timetrigger}
+
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The id of the time trigger.</td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### VictoryConditionFailed {#victoryconditionfailed}
+
+<div class="api-body">
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### VictoryConditionMet {#victoryconditionmet}
+
+<div class="api-body">
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### WorldCreated {#worldcreated}
+
+<div class="api-body">
+<p>A game is being started or loaded, at this point the most vital parts of the game are initialized.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+## Characters {#characters}
+
+<p class="api-meta">58 events · <a href="#top">back to index</a></p>
+
+<div class="api-method">
+
+### CharacterAssignedEstate {#characterassignedestate}
+
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#estate-script-interface"><strong>context:estate()</strong> (<em>ESTATE</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### CharacterAttacksAlly {#characterattacksally}
+
+<div class="api-body">
+<p>A character has attacked an ally.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:target_faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
+
+### CharacterBecomesFactionLeader {#characterbecomesfactionleader}
+
+<div class="api-body">
+<p>A character has become faction leader.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
+
+</div>
+
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterBesiegesSettlement {#characterbesiegessettlement}
 
-- `proposer`
-- `recipient`
+<div class="api-body">
+<p>Fired when a character besieges a settlement.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## DuelDemanded
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterBlockadedPort {#characterblockadedport}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A character successfully blockades a port.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## DummyEvent
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterBrokePortBlockade {#characterbrokeportblockade}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A character successfully broke a port blockade.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## EncylopediaEntryRequested
+<div class="api-method">
 
-Fired when an advice button is pressed.
+### CharacterBuildingCompleted {#characterbuildingcompleted}
 
-**Engine Code:** `ENCYCLOPEDIA_ENTRY_REQUESTED`
+<div class="api-body">
+<p>A building has been completed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#building-script-interface"><strong>context:building()</strong> (<em>BUILDING</em>)</a><br><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `String`
+<div class="api-method">
 
----
+### CharacterCandidateBecomesMinister {#charactercandidatebecomesminister}
 
-## EventMessageOpenedBattle
+<div class="api-body">
+<p>Fired when a candidate becomes a minister.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-triggers when a dropdown message is opened by the user
+</div>
 
-**Engine Code:** `MESSAGE_OPENED_EVENT_BATTLE`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterCanLiberate {#charactercanliberate}
 
-- `string (event name)`
+<div class="api-body">
+<p>A character was given the opportunity to liberate a region.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## EventMessageOpenedCampaign
+<div class="api-method">
 
-triggers when a dropdown message is opened by the user
+### CharacterCharacterTargetAction {#charactercharactertargetaction}
 
-**Engine Code:** `MESSAGE_OPENED_EVENT_CAMPAIGN`
+<div class="api-body">
+<p>A character has performed an agent action against a character.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:ability()</strong> (<em>string</em>) – The ability key.<br><strong>context:agent_action_key()</strong> (<em>string</em>) – The agent action key.<br><strong>context:attribute()</strong> (<em>string</em>) – The attribute key.<br><strong>context:mission_result_critial_failure()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_critial_success()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_opportune_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_success()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `string (event name)`
+<div class="api-method">
 
----
+### CharacterComesOfAge {#charactercomesofage}
 
-## FactionAboutToEndTurn
+<div class="api-body">
+<p>A character has come of age.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-Faction about to end it\'s turn
+</div>
 
-**Engine Code:** `FACTION_ABOUT_TO_END_TURN`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterCompletedBattle {#charactercompletedbattle}
 
-- `faction`
+<div class="api-body">
+<p>A character took part in a battle and didn't die.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#pending-battle-script-interface"><strong>context:pending_battle()</strong> (<em>PENDING_BATTLE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionBecomesLiberationProtectorate
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterCreated {#charactercreated}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Fired when a character is created.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionBecomesLiberationVassal
+<div class="api-method">
 
-A faction has liberated another faction
+### CharacterDeselected {#characterdeselected}
 
-**Engine Code:** `FACTION_BECOMES_LIBERATION_VASSAL_EVENT`
+<div class="api-body">
+<p>Triggers when a character has been deselected on the campaign map.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `liberating_character`
-- `faction`
+<div class="api-method">
 
----
+### CharacterDiscovered {#characterdiscovered}
 
-## FactionBecomesShogun
+<div class="api-body">
+<p>Fired when a character is discovered.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### CharacterDisembarksNavy {#characterdisembarksnavy}
 
-## FactionBecomesWorldLeader
+<div class="api-body">
+<p>A character disembarks a navy.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-A faction has become world leader
+</div>
 
-**Engine Code:** `FACTION_BECOMES_WORLD_LEADER_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterEmbarksNavy {#characterembarksnavy}
 
-- `Faction`
+<div class="api-body">
+<p>A character embarks on a navy.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionBeginTurnPhaseNormal
+<div class="api-method">
 
-Faction begins its Normal turn phase
+### CharacterEntersAttritionalArea {#characterentersattritionalarea}
 
-**Engine Code:** `FACTION_BEGIN_TURN_PHASE_NORMAL`
+<div class="api-body">
+<p>Fired when a character ends its movement in a position where it will suffer attrition.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### CharacterEntersGarrison {#characterentersgarrison}
 
-## FactionCapturesKyoto
+<div class="api-body">
+<p>A character enters a garrison (settlement, slot or fort).</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### CharacterFactionCompletesResearch {#characterfactioncompletesresearch}
 
-## FactionCapturesWorldCapital
+<div class="api-body">
+<p>Research completed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-A faction has captured the world capital
+</div>
 
-**Engine Code:** `FACTION_CAPTURES_WORLD_CAPITAL_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterFamilyRelationDied {#characterfamilyrelationdied}
 
-- `Faction`
+<div class="api-body">
+<p>A character's immediate family member has died.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:relationship()</strong> (<em>string</em>) – How the dead character was related.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionDestroyed
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterGarrisonTargetAction {#charactergarrisontargetaction}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A character has performed an agent action against a garrison.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a><br><strong>context:ability()</strong> (<em>string</em>) – The ability key.<br><strong>context:attribute()</strong> (<em>string</em>) – The attribute key.<br><strong>context:mission_result_critial_failure()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_critial_success()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_opportune_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_success()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionDiplomacyPaymentReceived
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterInfoPanelOpened {#characterinfopanelopened}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Triggers when the character information panel has been opened.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## FactionEncountersOtherFaction
+<div class="api-method">
 
-A faction encounters another faction
+### CharacterLeavesGarrison {#characterleavesgarrison}
 
-**Engine Code:** `FACTION_ENCOUNTERS_OTHER_FACTION`
+<div class="api-body">
+<p>A character leaves a garrison (settlement, slot or fort).</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `other_faction`
+<div class="api-method">
 
----
+### CharacterLootedSettlement {#characterlootedsettlement}
 
-## FactionFameLevelUp
+<div class="api-body">
+<p>A character loots a settlement.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-Faction fame as gone up a level
+</div>
 
-**Engine Code:** `FACTION_FAME_LEVELUP`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterMarriage {#charactermarriage}
 
-- `Faction`
+<div class="api-body">
+<p>A character has married.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## FactionGovernmentTypeChanged
+<div class="api-method">
 
-The factions government type has changed
+### CharacterMilitaryForceTraditionPointAllocated {#charactermilitaryforcetraditionpointallocated}
 
-**Engine Code:** `FACTION_GOVERNMENT_TYPE_CHANGED`
+<div class="api-body">
+<p>Fired when a military force is assigned a tradition point.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#military-force-script-interface"><strong>context:military_force()</strong> (<em>MILITARY_FORCE</em>)</a><br><strong>context:tradition_point_spent_on()</strong> (<em>string</em>) – The tradition.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### CharacterMilitaryForceTraditionPointAvailable {#charactermilitaryforcetraditionpointavailable}
 
-## FactionHordeStatusChange
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#military-force-script-interface"><strong>context:military_force()</strong> (<em>MILITARY_FORCE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### CharacterParticipatedAsSecondaryGeneralInBattle {#characterparticipatedassecondarygeneralinbattle}
 
-## FactionLeaderDeclaresWar
+<div class="api-body">
+<p>A character took part in a battle as a secondary general and didn't die.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-War has been declared
+</div>
 
-**Engine Code:** `FACTION_LEADER_DECLARES_WAR`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterPerformsActionAgainstFriendlyTarget {#characterperformsactionagainstfriendlytarget}
 
-- `character`
+<div class="api-body">
+<p>Fired when an agent ends turn in a settlement or army.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionLeaderSignsPeaceTreaty
+<div class="api-method">
 
-A peace treaty has been signed
+### CharacterPerformsOccupationDecisionLiberate {#characterperformsoccupationdecisionliberate}
 
-**Engine Code:** `FACTION_LEADER_SIGNS_PEACE_TREATY`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `character`
+<div class="api-method">
 
----
+### CharacterPerformsOccupationDecisionLoot {#characterperformsoccupationdecisionloot}
 
-## FactionRoundStart
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-Faction starts the round
+</div>
 
-**Engine Code:** `FACTION_START_ROUND`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterPerformsOccupationDecisionMakeVassal {#characterperformsoccupationdecisionmakevassal}
 
-- `faction`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionSubjugatesOtherFaction
+<div class="api-method">
 
-A faction subjugates another faction
+### CharacterPerformsOccupationDecisionOccupy {#characterperformsoccupationdecisionoccupy}
 
-**Engine Code:** `FACTION_SUBJUGATES_OTHER_FACTION`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `other_faction`
+<div class="api-method">
 
----
+### CharacterPerformsOccupationDecisionRaze {#characterperformsoccupationdecisionraze}
 
-## FactionTurnEnd
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-Faction ends it\'s turn
+</div>
 
-**Engine Code:** `FACTION_END_TURN`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterPerformsOccupationDecisionResettle {#characterperformsoccupationdecisionresettle}
 
-- `faction`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FactionTurnStart
+<div class="api-method">
 
-Faction starts it\'s turn
+### CharacterPerformsOccupationDecisionSack {#characterperformsoccupationdecisionsack}
 
-**Engine Code:** `FACTION_START_TURN`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### CharacterPostBattleEnslave {#characterpostbattleenslave}
 
-## FirstTickAfterNewCampaignStarted
+<div class="api-body">
+<p>Occurs when a user selects to enslave prisoners after a battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-A new campaign game has being started and the first tick is just being done - not triggered when processing startpos. Guarantees UI is open.
+</div>
 
-**Engine Code:** `FIRST_TICK_AFTER_NEW_CAMPAIGN_STARTED`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterPostBattleRelease {#characterpostbattlerelease}
 
-- `model`
+<div class="api-body">
+<p>Occurs when a user selects to release prisoners after a battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FirstTickAfterWorldCreated
+<div class="api-method">
 
-First tick after a game was started or loaded
+### CharacterPostBattleSlaughter {#characterpostbattleslaughter}
 
-**Engine Code:** `FIRST_TICK_AFTER_WORLD_CREATED`
+<div class="api-body">
+<p>Occurs when a user selects to slaughter prisoners after a battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `world`
+<div class="api-method">
 
----
+### CharacterPromoted {#characterpromoted}
 
-## ForceAdoptsStance
+<div class="api-body">
+<p>A character has been promoted.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-Fired when an characters military force changes stance
+</div>
 
-**Engine Code:** `FORCE_ADOPTS_STANCE`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterRankUp {#characterrankup}
 
-- `stance_adopted`
-- `military_force`
+<div class="api-body">
+<p>Fired when a character ranks up.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## FortSelected
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterRankUpNeedsAncillary {#characterrankupneedsancillary}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Fired when a character ranks up and needs an ancillary generated.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## FrontendScreenTransition
+<div class="api-method">
 
-triggers we change screens in the frontend
+### CharacterRelativeKilled {#characterrelativekilled}
 
-**Engine Code:** `FRONTEND_TRANSITION_EVENT`
+<div class="api-body">
+<p>A character's relative has been killed.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `string (name of layout transitioned to)`
+<div class="api-method">
 
----
+### CharacterSelected {#characterselected}
 
-## GarrisonAttackedEvent
+<div class="api-body">
+<p>Fired when a character is selected.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-DAT_1173dad0
+</div>
 
-**Engine Code:** `GARRISON_ATTACKED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterSettlementBesieged {#charactersettlementbesieged}
 
-- `garrison_residence`
-- `character`
+<div class="api-body">
+<p>Fired when a settlement garrisoned by a character is besieged.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## GarrisonOccupiedEvent
+<div class="api-method">
 
-DAT_1173dad0
+### CharacterSettlementBlockaded {#charactersettlementblockaded}
 
-**Engine Code:** `GARRISON_OCCUPIED_EVENT`
+<div class="api-body">
+<p>Fired when a settlement garrisoned by a character is blockaded.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `garrison_residence`
-- `character`
+<div class="api-method">
 
----
+### CharacterSkillPointAllocated {#characterskillpointallocated}
 
-## GarrisonResidenceCaptured
+<div class="api-body">
+<p>Fired when a character has a skill point allocated.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:skill_point_spent_on()</strong> (<em>string</em>) – The skill.</td></tr></tbody></table>
+</div>
 
-A garrison residence (settlement, fort, port &c.) has been captured
+</div>
 
-**Engine Code:** `GARRISON_RESIDENCE_CAPTURED`
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterStrippedOfEstate {#characterstrippedofestate}
 
-- `Garrison residence`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#estate-script-interface"><strong>context:estate()</strong> (<em>ESTATE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## GovernorAssignedCharacterEvent
+<div class="api-method">
 
-**Context Parameters:**
+### CharacterTurnEnd {#characterturnend}
 
-- `province`
-- `region`
+<div class="api-body">
+<p>Fired for every character at the end of their turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## GovernorshipTaxRateChanged
+<div class="api-method">
 
-A tax rate in a governorship has changed
+### CharacterTurnStart {#characterturnstart}
 
-**Engine Code:** `GOVERNORSHIP_TAX_RATE_CHANGE`
+<div class="api-body">
+<p>Fired for every character at the start of their turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### GovernorAssignedCharacterEvent {#governorassignedcharacterevent}
 
-## HistoricBattleEvent
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a><br><strong>context:province()</strong> (<em>string</em>) – The province key.</td></tr></tbody></table>
+</div>
 
-Events fired from Historic battle, will send the name of next battle to be played !
+</div>
 
-**Engine Code:** `HISTORIC_BATTLE_EVENTS`
+<div class="api-method">
 
-**Context Parameters:**
+### GovernorshipTaxRateChanged {#governorshiptaxratechanged}
 
-- `String`
+<div class="api-body">
+<p>A tax rate in a governorship has changed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## HistoricalCharacters
+<div class="api-method">
 
-DAT_1173dad0
+### HistoricalCharacters {#historicalcharacters}
 
-**Engine Code:** `HISTORICAL_CHARACTER_GENERATION_EVENT`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `List of possible historical characters`
+<div class="api-method">
 
----
+### ScriptedAgentCreated {#scriptedagentcreated}
 
-## HistoricalEvents
+<div class="api-body">
+<p>Fired when an agent is created through script.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The id from your script.</td></tr></tbody></table>
+</div>
 
-DAT_1173dad0
+</div>
 
-**Engine Code:** `HISTORICAL_EVENTS_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### ScriptedAgentCreationFailed {#scriptedagentcreationfailed}
 
-- `List of possible historical events`
+<div class="api-body">
+<p>Fired when an agent is unable to be created through script.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The id from your script.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## HudRefresh
+<div class="api-method">
 
-triggers when the HUD is reconstructed
+### ScriptedCharacterUnhidden {#scriptedcharacterunhidden}
 
-**Engine Code:** `HUD_REFRESH_EVENT`
+<div class="api-body">
+<p>Fired when a character is successfully unhidden by script.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `Empty string`
+<div class="api-method">
 
----
+### ScriptedCharacterUnhiddenFailed {#scriptedcharacterunhiddenfailed}
 
-## IncidentOccuredEvent
+<div class="api-body">
+<p>Fired when a character could not be unhidden by script.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
-- `campaign_model`
-- `dilemma`
+## Factions and diplomacy {#factions-and-diplomacy}
 
----
+<p class="api-meta">28 events · <a href="#top">back to index</a></p>
 
-## InciteRevoltAttemptFailure
+<div class="api-method">
 
-**Context Parameters:**
+### ClanBecomesVassal {#clanbecomesvassal}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A clan has become a vassal.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## IncomingMessage
+<div class="api-method">
 
-triggers when a dropdown message first starts falling down the screen
+### DiplomaticOfferRejected {#diplomaticofferrejected}
 
-**Engine Code:** `INCOMING_MESSAGE_EVENT`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:proposer()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:recipient()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `string (event name)`
+<div class="api-method">
 
----
+### FactionAboutToEndTurn {#factionabouttoendturn}
 
-## LandTradeRouteRaided
+<div class="api-body">
+<p>Faction about to end its turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-A character has raided a land trade route
+</div>
 
-**Engine Code:** `LAND_TRADE_ROUTE_ATTACKED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### FactionBecomesLiberationVassal {#factionbecomesliberationvassal}
 
-- `character`
+<div class="api-body">
+<p>A faction has liberated another faction.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#character-script-interface"><strong>context:liberating_character()</strong> (<em>CHARACTER</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## LoadingGame
+<div class="api-method">
 
-A game is being loaded
+### FactionBecomesWorldLeader {#factionbecomesworldleader}
 
-**Engine Code:** `LOAD_GAME_EVENT`
+<div class="api-body">
+<p>A faction has become world leader.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `FileHandle`
+<div class="api-method">
 
----
+### FactionBeginTurnPhaseNormal {#factionbeginturnphasenormal}
 
-## LoadingScreenDismissed
+<div class="api-body">
+<p>Faction begins its Normal turn phase.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-triggers when loading screen dismissed by player
+</div>
 
-**Engine Code:** `LOADING_SCREEN_DISMISSED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### FactionCapturesWorldCapital {#factioncapturesworldcapital}
 
-- `Empty string`
+<div class="api-body">
+<p>A faction has captured the world capital.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## LocationEntered
+<div class="api-method">
 
-When a piece enters a location trigger, fire ony once per trigger
+### FactionDestroyed {#factiondestroyed}
 
-**Engine Code:** `LOCATION_ENTERED_EVENT`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `MAP_LOCATION`
-- `the piece that entered`
+<div class="api-method">
 
----
+### FactionDiplomacyPaymentReceived {#factiondiplomacypaymentreceived}
 
-## LocationUnveiled
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:proposer()</strong> (<em>FACTION</em>)</a><br><strong>context:amount()</strong> (<em>number</em>) – The amount paid.<br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-When the location becomes visible for the first time
+</div>
 
-**Engine Code:** `LOCATION_UNVEILED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### FactionEncountersOtherFaction {#factionencountersotherfaction}
 
-- `MAP_LOCATION`
-- `the piece that unveiled the area`
+<div class="api-body">
+<p>A faction encounters another faction.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:other_faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MPLobbyChatCreated
+<div class="api-method">
 
-**Context Parameters:**
+### FactionFameLevelUp {#factionfamelevelup}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Faction fame has gone up a level.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MapIconMoved
+<div class="api-method">
 
-**Context Parameters:**
+### FactionGovernmentTypeChanged {#factiongovernmenttypechanged}
 
-*No parameters documented.*
+<div class="api-body">
+<p>The faction's government type has changed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionCancelled
+<div class="api-method">
 
-A mission has been cancelled - ie is no longer viable
+### FactionHordeStatusChange {#factionhordestatuschange}
 
-**Engine Code:** `MISSION_CANCELLED`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `mission`
-- `faction`
-- `campaign_model`
+<div class="api-method">
 
----
+### FactionLeaderDeclaresWar {#factionleaderdeclareswar}
 
-## MissionCheckAssassination
+<div class="api-body">
+<p>War has been declared.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### FactionLeaderSignsPeaceTreaty {#factionleadersignspeacetreaty}
 
-## MissionCheckBlockadePort
+<div class="api-body">
+<p>A peace treaty has been signed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### FactionRoundStart {#factionroundstart}
 
-## MissionCheckBuild
+<div class="api-body">
+<p>Faction starts the round.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### FactionSubjugatesOtherFaction {#factionsubjugatesotherfaction}
 
-## MissionCheckCaptureCity
+<div class="api-body">
+<p>A faction subjugates another faction.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:other_faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### FactionTurnEnd {#factionturnend}
 
-## MissionCheckDuel
+<div class="api-body">
+<p>Faction ends its turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### FactionTurnStart {#factionturnstart}
 
-## MissionCheckEngageCharacter
+<div class="api-body">
+<p>Faction starts its turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### LandTradeRouteRaided {#landtraderouteraided}
 
-## MissionCheckEngageFaction
+<div class="api-body">
+<p>A character has raided a land trade route.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### NegativeDiplomaticEvent {#negativediplomaticevent}
 
-## MissionCheckGainMilitaryAccess
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:proposer()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:recipient()</strong> (<em>FACTION</em>)</a><br><strong>context:is_war()</strong> (<em>boolean</em>)<br><strong>context:proposer_was_vassal()</strong> (<em>boolean</em>)<br><strong>context:was_alliance()</strong> (<em>boolean</em>)<br><strong>context:was_defensive_alliance()</strong> (<em>boolean</em>)<br><strong>context:was_military_access()</strong> (<em>boolean</em>)<br><strong>context:was_military_alliance()</strong> (<em>boolean</em>)<br><strong>context:was_non_aggression_pact()</strong> (<em>boolean</em>)<br><strong>context:was_trade_agreement()</strong> (<em>boolean</em>)<br><strong>context:was_vassalage()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### PendingBankruptcy {#pendingbankruptcy}
 
-## MissionCheckMakeAlliance
+<div class="api-body">
+<p>The faction is about to go bankrupt.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### PositiveDiplomaticEvent {#positivediplomaticevent}
 
-## MissionCheckMakeTradeAgreement
+<div class="api-body">
+<p>Fires when a user performs a positive diplomatic action.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:proposer()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:recipient()</strong> (<em>FACTION</em>)</a><br><strong>context:is_alliance()</strong> (<em>boolean</em>)<br><strong>context:is_alliance_type_defensive_alliance()</strong> (<em>boolean</em>)<br><strong>context:is_alliance_type_military_alliance()</strong> (<em>boolean</em>)<br><strong>context:is_form_confederation()</strong> (<em>boolean</em>)<br><strong>context:is_military_access()</strong> (<em>boolean</em>)<br><strong>context:is_peace_treaty()</strong> (<em>boolean</em>)<br><strong>context:is_trade_agreement()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### ResearchCompleted {#researchcompleted}
 
-## MissionCheckRecruit
+<div class="api-body">
+<p>Research has been completed in this slot.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### ResearchStarted {#researchstarted}
 
-## MissionCheckResearch
+<div class="api-body">
+<p>Research has been started.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### SeaTradeRouteRaided {#seatraderouteraided}
 
-## MissionCheckSpyOnCity
+<div class="api-body">
+<p>A character has raided a sea trade route.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### TradeNodeConnected {#tradenodeconnected}
 
-## MissionEvaluateAssassination
+<div class="api-body">
+<p>Fired when a character enters a trade node and establishes a trade route.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### TradeRouteEstablished {#traderouteestablished}
 
-## MissionEvaluateBlockadePort
+<div class="api-body">
+<p>A trade route has been established with this faction.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+## Regions and buildings {#regions-and-buildings}
 
----
+<p class="api-meta">23 events · <a href="#top">back to index</a></p>
 
-## MissionEvaluateBuild
+<div class="api-method">
 
-**Context Parameters:**
+### BuildingCompleted {#buildingcompleted}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A building has been completed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#building-script-interface"><strong>context:building()</strong> (<em>BUILDING</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateCaptureCity
+<div class="api-method">
 
-**Context Parameters:**
+### BuildingConstructionIssuedByPlayer {#buildingconstructionissuedbyplayer}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Fired when the player adds a building to the queue.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateDuel
+<div class="api-method">
 
-**Context Parameters:**
+### CampaignBuildingDamaged {#campaignbuildingdamaged}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A building is damaged.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateEngageCharacter
+<div class="api-method">
 
-**Context Parameters:**
+### ClimatePhaseChange {#climatephasechange}
 
-*No parameters documented.*
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateEngageFaction
+<div class="api-method">
 
-**Context Parameters:**
+### GarrisonAttackedEvent {#garrisonattackedevent}
 
-*No parameters documented.*
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateGainMilitaryAccess
+<div class="api-method">
 
-**Context Parameters:**
+### GarrisonOccupiedEvent {#garrisonoccupiedevent}
 
-*No parameters documented.*
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateMakeAlliance
+<div class="api-method">
 
-**Context Parameters:**
+### GarrisonResidenceCaptured {#garrisonresidencecaptured}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A garrison residence (settlement, fort, port etc.) has been captured.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## MissionEvaluateMakeTradeAgreement
+<div class="api-method">
 
-**Context Parameters:**
+### RecruitmentItemIssuedByPlayer {#recruitmentitemissuedbyplayer}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Fired when the player adds a unit to the queue.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateRecruit
+<div class="api-method">
 
-**Context Parameters:**
+### RegionChangesOwnership {#regionchangesownership}
 
-*No parameters documented.*
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#faction-script-interface"><strong>context:prev_faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateResearch
+<div class="api-method">
 
-**Context Parameters:**
+### RegionGainedDevlopmentPoint {#regiongaineddevlopmentpoint}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Region gained a development point.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## MissionEvaluateSpyOnCity
+<div class="api-method">
 
-**Context Parameters:**
+### RegionIssuesDemands {#regionissuesdemands}
 
-*No parameters documented.*
+<div class="api-body">
+<p>This region has issued demands.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## MissionFailed
+<div class="api-method">
 
-The player has failed a mission
+### RegionRebels {#regionrebels}
 
-**Engine Code:** `MISSION_FAILED`
+<div class="api-body">
+<p>This region has started rebelling.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `mission`
-- `faction`
-- `campaign_model`
+<div class="api-method">
 
----
+### RegionRiots {#regionriots}
 
-## MissionIssued
+<div class="api-body">
+<p>This region has started riots.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-A mission has been issued to the player
+</div>
 
-**Engine Code:** `MISSION_ISSUED`
+<div class="api-method">
 
-**Context Parameters:**
+### RegionSelected {#regionselected}
 
-- `mission`
-- `faction`
-- `campaign_model`
+<div class="api-body">
+<p>Fired when a region is selected.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## MissionNearingExpiry
+<div class="api-method">
 
-A mission only has a quarter of its time left before its too late to complete it
+### RegionStrikes {#regionstrikes}
 
-**Engine Code:** `MISSION_NEARING_EXPIRY`
+<div class="api-body">
+<p>This region has started striking.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `mission`
-- `faction`
-- `campaign_model`
+<div class="api-method">
 
----
+### RegionTurnEnd {#regionturnend}
 
-## MissionSucceeded
+<div class="api-body">
+<p>Region ends its turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+</div>
 
-A mission has been successfully completed
+</div>
 
-**Engine Code:** `MISSION_SUCCEEDED`
+<div class="api-method">
 
-**Context Parameters:**
+### RegionTurnStart {#regionturnstart}
 
-- `mission`
-- `faction`
-- `campaign_model`
+<div class="api-body">
+<p>Region starts its turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## ModelCreated
+<div class="api-method">
 
-A game is being started or loaded, at this point the most vital parts pf the game are initialized
+### SettlementDeselected {#settlementdeselected}
 
-**Engine Code:** `MODEL_CREATED`
+<div class="api-body">
+<p>Triggers when a settlement has been deselected on the campaign map.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `DAT_1173e900`
+<div class="api-method">
 
----
+### SettlementSelected {#settlementselected}
 
-## MovementPointsExhausted
+<div class="api-body">
+<p>Fired when the player selects a settlement on the map.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-A general can move no more
+</div>
 
-**Engine Code:** `CHARACTER_ACTION_POINTS_EXHAUSTED`
+<div class="api-method">
 
-**Context Parameters:**
+### SlotOpens {#slotopens}
 
-- `character`
+<div class="api-body">
+<p>A slot has just opened.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## MultiTurnMove
+<div class="api-method">
 
-A character has been issued a movement that will take more than one turn
+### SlotRoundStart {#slotroundstart}
 
-**Engine Code:** `CHARACTER_MULTITURN_MOVE_ISSUED_EVENT`
+<div class="api-body">
+<p>The start of round for this slot.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#slot-script-interface"><strong>context:region_slot()</strong> (<em>SLOT</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `character`
+<div class="api-method">
 
----
+### SlotSelected {#slotselected}
 
-## NegativeDiplomaticEvent
+<div class="api-body">
+<p>Fired when the player selects a settlement slot on the map.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### SlotTurnStart {#slotturnstart}
 
-## NewCampaignStarted
+<div class="api-body">
+<p>The start of turn for this slot.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#slot-script-interface"><strong>context:region_slot()</strong> (<em>SLOT</em>)</a></td></tr></tbody></table>
+</div>
 
-A new campaign game is being started - called exactly once during a campaign, when it is created for the first time - NOT called when loading, NOT called when processing startpos
+</div>
 
-**Engine Code:** `NEW_CAMPAIGN_STARTED`
+## Armies and units {#armies-and-units}
 
-**Context Parameters:**
+<p class="api-meta">18 events · <a href="#top">back to index</a></p>
 
-- `model`
+<div class="api-method">
 
----
+### AreaCameraEntered {#areacameraentered}
 
-## NewSession
+<div class="api-body">
+<p>Fired when the camera enters an area trigger.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the area.</td></tr></tbody></table>
+</div>
 
-A game is being started, could be a new game or loading a save game
+</div>
 
-**Engine Code:** `NEW_GAME_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### AreaEntered {#areaentered}
 
-- `model access`
+<div class="api-body">
+<p>Fired when a piece enters an area trigger.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the area.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## PanelAdviceRequestedBattle
+<div class="api-method">
 
-triggers when the user clicks on the request advice button on a panel in battle
+### AreaExited {#areaexited}
 
-**Engine Code:** `PANEL_ADVICE_EVENT_BATTLE`
+<div class="api-body">
+<p>Fired when a piece exits an area trigger.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the area.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `string`
+<div class="api-method">
 
----
+### CampaignArmiesMerge {#campaignarmiesmerge}
 
-## PanelAdviceRequestedCampaign
+<div class="api-body">
+<p>Two campaign armies merge.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./tob-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-triggers when the user clicks on the request advice button on a panel in the campaign game
+</div>
 
-**Engine Code:** `PANEL_ADVICE_EVENT_CAMPAIGN`
+<div class="api-method">
 
-**Context Parameters:**
+### CampaignCoastalAssaultOnCharacter {#campaigncoastalassaultoncharacter}
 
-- `string`
+<div class="api-body">
+<p>Fired when a character initiates a coastal assault on a character.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## PanelClosedBattle
+<div class="api-method">
 
-triggers when a ui panel is closed by the user in battle
+### CampaignCoastalAssaultOnGarrison {#campaigncoastalassaultongarrison}
 
-**Engine Code:** `PANEL_CLOSED_EVENT_BATTLE`
+<div class="api-body">
+<p>Fired when a character initiates a coastal assault on a garrison.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `string`
+<div class="api-method">
 
----
+### ForceAdoptsStance {#forceadoptsstance}
 
-## PanelClosedCampaign
+<div class="api-body">
+<p>Fired when a character's military force changes stance.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#military-force-script-interface"><strong>context:military_force()</strong> (<em>MILITARY_FORCE</em>)</a><br><strong>context:stance_adopted()</strong> (<em>number</em>) – The stance.</td></tr></tbody></table>
+</div>
 
-triggers when a ui panel is closed by the user in the campaign game
+</div>
 
-**Engine Code:** `PANEL_CLOSED_EVENT_CAMPAIGN`
+<div class="api-method">
 
-**Context Parameters:**
+### MovementPointsExhausted {#movementpointsexhausted}
 
-- `string`
+<div class="api-body">
+<p>A general can move no more.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## PanelOpenedBattle
+<div class="api-method">
 
-triggers when a ui panel is opened by the user in battle
+### MultiTurnMove {#multiturnmove}
 
-**Engine Code:** `PANEL_OPEN_EVENT_BATTLE`
+<div class="api-body">
+<p>A character has been issued a movement that will take more than one turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `string`
+<div class="api-method">
 
----
+### ScriptedForceCreated {#scriptedforcecreated}
 
-## PanelOpenedCampaign
+<div class="api-body">
+<p>Fired when a force is created through script.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The id from your script.</td></tr></tbody></table>
+</div>
 
-triggers when a ui panel is opened by the user in the campaign game
+</div>
 
-**Engine Code:** `PANEL_OPEN_EVENT_CAMPAIGN`
+<div class="api-method">
 
-**Context Parameters:**
+### UnitCompletedBattle {#unitcompletedbattle}
 
-- `string`
+<div class="api-body">
+<p>A unit has completed the battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## PendingBankruptcy
+<div class="api-method">
 
-The faction is about to go bankrupt
+### UnitCreated {#unitcreated}
 
-**Engine Code:** `FACTION_PENDING_BANKRUPTCY_EVENT`
+<div class="api-body">
+<p>A unit has been created.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### UnitDisbanded {#unitdisbanded}
 
-## PendingBattle
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+</div>
 
-A battle is about to occur
+</div>
 
-**Engine Code:** `PENDING_BATTLE_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### UnitDisembarkCompleted {#unitdisembarkcompleted}
 
-- `model`
-- `pending_battle`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## PositiveDiplomaticEvent
+<div class="api-method">
 
-Fires when a user performs a positive diplomatic action
+### UnitMergedAndDestroyed {#unitmergedanddestroyed}
 
-**Engine Code:** `POSITIVE_DIPLOMATIC_EVENT`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#unit-script-interface"><strong>context:new_unit()</strong> (<em>UNIT</em>)</a><br><a href="./tob-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `proposer`
-- `recipient`
-- `is_alliance`
-- `is_peace_treaty`
-- `is_military_access`
-- `is_trade_agreement`
-- `is_form_confederation`
+<div class="api-method">
 
----
+### UnitSelectedCampaign {#unitselectedcampaign}
 
-## PreBattle
+<div class="api-body">
+<p>Fires when a unit card is selected on the campaign map.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### UnitTrained {#unittrained}
 
-## RecruitmentItemIssuedByPlayer
+<div class="api-body">
+<p>A unit is trained.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+</div>
 
-Fired when the player selects adds a unit to the queue
+</div>
 
-**Engine Code:** `RECRUITMENT_ITEM_ISSUED_BY_PLAYER`
+<div class="api-method">
 
-**Context Parameters:**
+### UnitTurnEnd {#unitturnend}
 
-- `unit record`
+<div class="api-body">
+<p>A unit has ended its turn.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## RegionChangesOwnership
+## Missions and dilemmas {#missions-and-dilemmas}
 
-**Context Parameters:**
+<p class="api-meta">10 events · <a href="#top">back to index</a></p>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### DilemmaChoiceMadeEvent {#dilemmachoicemadeevent}
 
-## RegionGainedDevlopmentPoint
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context:choice()</strong> (<em>number</em>) – The choice that was made.<br><strong>context:dilemma()</strong> (<em>string</em>) – The dilemma key.</td></tr></tbody></table>
+</div>
 
-Region gained a development point
+</div>
 
-**Engine Code:** `REGION_GAINED_DEVELOPMENT_POINT`
+<div class="api-method">
 
-**Context Parameters:**
+### DilemmaIssuedEvent {#dilemmaissuedevent}
 
-- `Region`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context:dilemma()</strong> (<em>string</em>) – The dilemma key.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## RegionIssuesDemands
+<div class="api-method">
 
-This region has issued demands
+### DillemaOrIncidentStarted {#dillemaorincidentstarted}
 
-**Engine Code:** `REGION_ISSUES_DEMANDS`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The dilemma or incident.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `region`
+<div class="api-method">
 
----
+### HistoricalEvents {#historicalevents}
 
-## RegionRebels
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-This region has started rebelling
+</div>
 
-**Engine Code:** `REGION_REBELS`
+<div class="api-method">
 
-**Context Parameters:**
+### IncidentOccuredEvent {#incidentoccuredevent}
 
-- `region`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context:dilemma()</strong> (<em>string</em>) – The incident key.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## RegionRiots
+<div class="api-method">
 
-This region has started riots
+### MissionCancelled {#missioncancelled}
 
-**Engine Code:** `REGION_RIOTS`
+<div class="api-body">
+<p>A mission has been cancelled - ie is no longer viable.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#campaign-mission-script-interface"><strong>context:mission()</strong> (<em>CAMPAIGN_MISSION</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `region`
+<div class="api-method">
 
----
+### MissionFailed {#missionfailed}
 
-## RegionSelected
+<div class="api-body">
+<p>The player has failed a mission.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#campaign-mission-script-interface"><strong>context:mission()</strong> (<em>CAMPAIGN_MISSION</em>)</a></td></tr></tbody></table>
+</div>
 
-Fired when a region is selected
+</div>
 
-**Engine Code:** `REGION_SELECTED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### MissionIssued {#missionissued}
 
-- `region`
+<div class="api-body">
+<p>A mission has been issued to the player.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#campaign-mission-script-interface"><strong>context:mission()</strong> (<em>CAMPAIGN_MISSION</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## RegionStrikes
+<div class="api-method">
 
-This region has started striking
+### MissionNearingExpiry {#missionnearingexpiry}
 
-**Engine Code:** `REGION_STRIKES`
+<div class="api-body">
+<p>A mission only has a quarter of its time left before it's too late to complete it.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#campaign-mission-script-interface"><strong>context:mission()</strong> (<em>CAMPAIGN_MISSION</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `region`
+<div class="api-method">
 
----
+### MissionSucceeded {#missionsucceeded}
 
-## RegionTurnEnd
+<div class="api-body">
+<p>A mission has been successfully completed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./tob-api#campaign-mission-script-interface"><strong>context:mission()</strong> (<em>CAMPAIGN_MISSION</em>)</a></td></tr></tbody></table>
+</div>
 
-Region ends it\'s turn
+</div>
 
-**Engine Code:** `REGION_END_TURN`
+## Battle {#battle}
 
-**Context Parameters:**
+<p class="api-meta">25 events · <a href="#top">back to index</a></p>
 
-- `region`
+<div class="api-method">
 
----
+### battle_commanding_ship_routs {#battle-commanding-ship-routs}
 
-## RegionTurnStart
+<div class="api-body">
+<p>The ship containing the fleet admiral has just routed.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-Region starts it\'s turn
+</div>
 
-**Engine Code:** `REGION_START_TURN`
+<div class="api-method">
 
-**Context Parameters:**
+### battle_ship_sunk {#battle-ship-sunk}
 
-- `region`
+<div class="api-body">
+<p>Fired off when a ship has sunk.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## ResearchCompleted
+<div class="api-method">
 
-Research has been completed in this slot
+### BattleBoardingActionCommenced {#battleboardingactioncommenced}
 
-**Engine Code:** `RESEARCH_COMPLETED_EVENT`
+<div class="api-body">
+<p>Fired each time a ship commences the boarding of an enemy vessel.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `faction`
+<div class="api-method">
 
----
+### BattleBoardingShip {#battleboardingship}
 
-## ResearchStarted
+<div class="api-body">
+<p>Gets triggered when the order to board a ship is issued.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-Research has been started
+</div>
 
-**Engine Code:** `RESEARCH_STARTED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### BattleCommandingUnitRouts {#battlecommandingunitrouts}
 
-- `faction`
+<div class="api-body">
+<p>Fires off an event for when a unit that has a commanding general attached to it routs.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SabotageAttemptFailure
+<div class="api-method">
 
-**Context Parameters:**
+### BattleCompleted {#battlecompleted}
 
-*No parameters documented.*
+<div class="api-body">
+<p>A battle has been completed on the campaign map.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SabotageAttemptSuccess
+<div class="api-method">
 
-**Context Parameters:**
+### BattleConflictPhaseCommenced {#battleconflictphasecommenced}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Fired once at the start of conflict.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SavingGame
+<div class="api-method">
 
-A game is being saveed
+### BattleDeploymentPhaseCommenced {#battledeploymentphasecommenced}
 
-**Engine Code:** `SAVE_GAME_EVENT`
+<div class="api-body">
+<p>Fired once at the start of deployment.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `FileHandle`
+<div class="api-method">
 
----
+### BattleFortPlazaCaptureCommenced {#battlefortplazacapturecommenced}
 
-## ScriptedAgentCreated
+<div class="api-body">
+<p>Fired each time an attacking unit starts capturing the capture location inside a fort.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-Fired when the an agent is created through script
+</div>
 
-**Engine Code:** `SCRIPTED_AGENT_CREATED`
+<div class="api-method">
 
-**Context Parameters:**
+### BattleShipAttacksEnemyShip {#battleshipattacksenemyship}
 
-- `String`
+<div class="api-body">
+<p>Gets fired off for every attack order executed by a ship.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## ScriptedAgentCreationFailed
+<div class="api-method">
 
-Fired when the an agent is unable to be created through script
+### BattleShipCaughtFire {#battleshipcaughtfire}
 
-**Engine Code:** `SCRIPTED_AGENT_CREATION_FAILED`
+<div class="api-body">
+<p>A ship just caught fire.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `String`
+<div class="api-method">
 
----
+### BattleShipMagazineExplosion {#battleshipmagazineexplosion}
 
-## ScriptedCharacterUnhidden
+<div class="api-body">
+<p>Fired off when a ship explodes.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-Fired when a character is sucessfully unhidden by script
+</div>
 
-**Engine Code:** `SCRIPTED_CHARACTER_UNHIDDEN`
+<div class="api-method">
 
-**Context Parameters:**
+### BattleShipRouts {#battleshiprouts}
 
-- `character`
+<div class="api-body">
+<p>Fires off whenever a ship enters the rout state of morale.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## ScriptedCharacterUnhiddenFailed
+<div class="api-method">
 
-Fired when a character is unsucessfully unhidden by script
+### BattleShipRunAground {#battleshiprunaground}
 
-**Engine Code:** `SCRIPTED_CHARACTER_UNHIDDEN_FAILED`
+<div class="api-body">
+<p>Fired off when a ship collides with the terrain.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `character`
+<div class="api-method">
 
----
+### BattleShipSailingIntoWind {#battleshipsailingintowind}
 
-## ScriptedForceCreated
+<div class="api-body">
+<p>Fired off when a ship is sailing approximately into the wind.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-Fired when the a force is created through script
+</div>
 
-**Engine Code:** `SCRIPTED_FORCE_CREATED`
+<div class="api-method">
 
-**Context Parameters:**
+### BattleShipSurrendered {#battleshipsurrendered}
 
-- `String`
+<div class="api-body">
+<p>Fired off when a ship surrenders.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## SeaTradeRouteRaided
+<div class="api-method">
 
-A character has raided a sea trade route
+### BattleUnitAttacksBuilding {#battleunitattacksbuilding}
 
-**Engine Code:** `SEA_TRADE_ROUTE_ATTACKED_EVENT`
+<div class="api-body">
+<p>Gets fired off for every attack order executed by a unit.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `character`
+<div class="api-method">
 
----
+### BattleUnitAttacksEnemyUnit {#battleunitattacksenemyunit}
 
-## SettlementDeselected
+<div class="api-body">
+<p>Gets fired off for every attack order executed by a unit.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-triggers when a settlement has been deselected on the campaign map
+</div>
 
-**Engine Code:** `SETTLEMENT_DESELECTED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### BattleUnitAttacksWalls {#battleunitattackswalls}
 
-- `Empty string`
+<div class="api-body">
+<p>Gets fired off for every attack order executed by a unit when attacking a fort building.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SettlementOccupied
+<div class="api-method">
 
-**Context Parameters:**
+### BattleUnitCapturesBuilding {#battleunitcapturesbuilding}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Gets fired each time a building has a new alliance as an owner, initiated by a unit.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
----
+</div>
 
-## SettlementSelected
+<div class="api-method">
 
-Fired when the player selects a settlement on the map
+### BattleUnitDestroysBuilding {#battleunitdestroysbuilding}
 
-**Engine Code:** `SETTLEMENT_SELECTED_EVENT`
+<div class="api-body">
+<p>Gets fired each time a building gets destroyed by a unit.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `garrison_residence`
+<div class="api-method">
 
----
+### BattleUnitRouts {#battleunitrouts}
 
-## ShortcutTriggered
+<div class="api-body">
+<p>Fires off an event for when a unit enters rout.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-Fired when a keyboard shortcut is triggered
+</div>
 
-**Engine Code:** `SHORTCUT_TRIGGERED`
+<div class="api-method">
 
-**Context Parameters:**
+### BattleUnitUsingWall {#battleunitusingwall}
 
-- `String`
+<div class="api-body">
+<p>Fires off when a unit attaches itself to a wall.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SiegeLifted
+<div class="api-method">
 
-**Context Parameters:**
+### HistoricBattleEvent {#historicbattleevent}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Events fired from Historic battle, will send the name of next battle to be played.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the battle.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SlotOpens
+<div class="api-method">
 
-A slot has just opened
+### PendingBattle {#pendingbattle}
 
-**Engine Code:** `REGION_SLOT_POPPED_EVENT`
+<div class="api-body">
+<p>A battle is about to occur.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./tob-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a><br><a href="./tob-api#pending-battle-script-interface"><strong>context:pending_battle()</strong> (<em>PENDING_BATTLE</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `region_slot`
+## Interface {#interface}
 
----
+<p class="api-meta">35 events · <a href="#top">back to index</a></p>
 
-## SlotRoundStart
+<div class="api-method">
 
-The start of round for this slot
+### AdviceCleared {#advicecleared}
 
-**Engine Code:** `REGION_SLOT_ROUND_START_EVENT`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `region_slot`
+<div class="api-method">
 
----
+### AdviceDismissed {#advicedismissed}
 
-## SlotSelected
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The advice key.</td></tr></tbody></table>
+</div>
 
-Fired when the player selects a settlement slot on the map
+</div>
 
-**Engine Code:** `SLOT_SELECTED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### AdviceFinishedTrigger {#advicefinishedtrigger}
 
-- `garrison_residence`
+<div class="api-body">
+<p>Notify scripters when current advice has finished playing.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## SlotTurnStart
+<div class="api-method">
 
-The start of turn for this slot
+### AdviceIssued {#adviceissued}
 
-**Engine Code:** `REGION_SLOT_START_TURN_EVENT`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The advice key.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `region_slot`
+<div class="api-method">
 
----
+### AdviceSuperseded {#advicesuperseded}
 
-## StartRegionPopupVisible
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The advice key.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### BuildingCardSelected {#buildingcardselected}
 
-## StartRegionSelected
+<div class="api-body">
+<p>Fires when a building card is clicked on the HUD.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The building key.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### BuildingInfoPanelOpenedCampaign {#buildinginfopanelopenedcampaign}
 
-## TechnologyInfoPanelOpenedCampaign
+<div class="api-body">
+<p>Triggers when the building info panel is opened by the user in the campaign game.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-triggers when the technology info panel is opened by the user in the campaign game
+</div>
 
-**Engine Code:** `TECHNOLOGY_INFO_PANEL_OPEN_EVENT_CAMPAIGN`
+<div class="api-method">
 
-**Context Parameters:**
+### CameraMoverCancelled {#cameramovercancelled}
 
-- `string`
+<div class="api-body">
+<p>When the camera controller is cancelled before completion.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## TestEvent
+<div class="api-method">
 
-Test event
+### CameraMoverFinished {#cameramoverfinished}
 
-**Engine Code:** `TEST_EVENT`
+<div class="api-body">
+<p>When the camera reaches the end of its path, or when another camera transition cuts in.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `model`
+<div class="api-method">
 
----
+### ComponentCreated {#componentcreated}
 
-## TimeTrigger
+<div class="api-body">
+<p>Fires when a Component is first created (at end of RunScript).</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### ComponentLClickUp {#componentlclickup}
 
-## TooltipAdvice
+<div class="api-body">
+<p>Triggered when a user clicks on any component.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
-triggers when a tooltip cycles though all of it\'s available lines (only happens at end of first sequence
+</div>
 
-**Engine Code:** `TOOLTIP_ADVICE_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### ComponentLinkClicked {#componentlinkclicked}
 
-- `string`
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The link that was clicked.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## TradeLinkEstablished
+<div class="api-method">
 
-**Context Parameters:**
+### ComponentMouseOn {#componentmouseon}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Triggered when a user mouses over any component.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## TradeNodeConnected
+<div class="api-method">
 
-Fired when a character enters a trade node and establishes a trade route
+### ComponentMoved {#componentmoved}
 
-**Engine Code:** `CHARACTER_ESTABLISHED_DOMESTIC_TRADE_ROUTE`
+<div class="api-body">
+<p>Triggered when a user releases the left button after dragging an item.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `character`
+<div class="api-method">
 
----
+### DiplomacyNegotiationStarted {#diplomacynegotiationstarted}
 
-## TradeRouteEstablished
+<div class="api-body">
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The key of the other faction.</td></tr></tbody></table>
+</div>
 
-A trade route has been established with this faction
+</div>
 
-**Engine Code:** `TRADE_ROUTE_ESTABLISHED`
+<div class="api-method">
 
-**Context Parameters:**
+### EncylopediaEntryRequested {#encylopediaentryrequested}
 
-- `faction`
+<div class="api-body">
+<p>Fired when an encyclopedia entry is requested.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The key of the entry.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UICreated
+<div class="api-method">
 
-Fires when the UI is first created
+### EventMessageOpenedBattle {#eventmessageopenedbattle}
 
-**Engine Code:** `UI_CREATED_EVENT`
+<div class="api-body">
+<p>Triggers when a dropdown message is opened by the user.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `String (name of the UI)`
-- `Component (root component of the ui)`
+<div class="api-method">
 
----
+### EventMessageOpenedCampaign {#eventmessageopenedcampaign}
 
-## UIDestroyed
+<div class="api-body">
+<p>Triggers when a dropdown message is opened by the user.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the message.</td></tr></tbody></table>
+</div>
 
-Fires when the UI is destroyed
+</div>
 
-**Engine Code:** `UI_DESTROYED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### FrontendScreenTransition {#frontendscreentransition}
 
-- `String (name of the UI)`
+<div class="api-body">
+<p>Triggers when we change screens in the frontend.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the screen.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UngarrisonedFort
+<div class="api-method">
 
-**Context Parameters:**
+### HudRefresh {#hudrefresh}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Triggers when the HUD is reconstructed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UnitCompletedBattle
+<div class="api-method">
 
-A unit has completed the battle
+### IncomingMessage {#incomingmessage}
 
-**Engine Code:** `UNIT_COMPLETED_BATTLE_EVENT`
+<div class="api-body">
+<p>Triggers when a dropdown message first starts falling down the screen.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the message.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `unit`
+<div class="api-method">
 
----
+### LoadingScreenDismissed {#loadingscreendismissed}
 
-## UnitCreated
+<div class="api-body">
+<p>Triggers when the loading screen is dismissed by the player.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-A unit has been created
+</div>
 
-**Engine Code:** `UNIT_CREATION_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### PanelAdviceRequestedBattle {#paneladvicerequestedbattle}
 
-- `unit`
+<div class="api-body">
+<p>Triggers when the user clicks on the request advice button on a panel in battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – A text from the game.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UnitDisbanded
+<div class="api-method">
 
-**Context Parameters:**
+### PanelAdviceRequestedCampaign {#paneladvicerequestedcampaign}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Triggers when the user clicks on the request advice button on a panel in the campaign game.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – A text from the game.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UnitDisembarkCompleted
+<div class="api-method">
 
-**Context Parameters:**
+### PanelClosedBattle {#panelclosedbattle}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Triggers when a UI panel is closed by the user in battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UnitMergedAndDestroyed
+<div class="api-method">
 
-**Context Parameters:**
+### PanelClosedCampaign {#panelclosedcampaign}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Triggers when a UI panel is closed by the user in the campaign game.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UnitSelectedCampaign
+<div class="api-method">
 
-Fires when a unit card is selected on the campaign map
+### PanelOpenedBattle {#panelopenedbattle}
 
-**Engine Code:** `UNIT_SELECTED_EVENT_CAMPAIGN`
+<div class="api-body">
+<p>Triggers when a UI panel is opened by the user in battle.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `unit`
+<div class="api-method">
 
----
+### PanelOpenedCampaign {#panelopenedcampaign}
 
-## UnitTrained
+<div class="api-body">
+<p>Triggers when a UI panel is opened by the user in the campaign game.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
-A unit is trained
+</div>
 
-**Engine Code:** `UNIT_RECRUITED_EVENT`
+<div class="api-method">
 
-**Context Parameters:**
+### ShortcutTriggered {#shortcuttriggered}
 
-- `unit`
+<div class="api-body">
+<p>Fired when a keyboard shortcut is triggered.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the shortcut.</td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## UnitTurnEnd
+<div class="api-method">
 
-A unit has ended its turn
+### TechnologiesPanelOpened {#technologiespanelopened}
 
-**Engine Code:** `UNIT_TURN_END_EVENT`
+<div class="api-body">
+<p>Triggers when the technology info panel is opened by the user in the campaign game.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The faction key.</td></tr></tbody></table>
+</div>
 
-**Context Parameters:**
+</div>
 
-- `unit`
+<div class="api-method">
 
----
+### TechnologyInfoPanelOpenedCampaign {#technologyinfopanelopenedcampaign}
 
-## VictoryConditionFailed
+<div class="api-body">
+<p>Triggers when the technology info panel is opened by the user in the campaign game.</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### TooltipAdvice {#tooltipadvice}
 
-## VictoryConditionMet
+<div class="api-body">
+<p>Triggers when a tooltip cycles through all of its available lines (only happens at end of first sequence).</p>
+<div class="api-note"><p>Probably never fires: we found no code in the game that triggers it.</p></div>
+</div>
 
-**Context Parameters:**
+</div>
 
-*No parameters documented.*
+<div class="api-method">
 
----
+### TouchUsed {#touchused}
 
-## WorldCreated
+<div class="api-body">
+<p>Trigger when touch controls have been used.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td>Empty.</td></tr></tbody></table>
+</div>
 
-A game is being started or loaded, at this point the most vital parts of the game are initialized
+</div>
 
-**Engine Code:** `WORLD_CREATED`
+<div class="api-method">
 
-**Context Parameters:**
+### UICreated {#uicreated}
 
-- `world`
+<div class="api-body">
+<p>Fires when the UI is first created.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI.<br><a href="./tob-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+</div>
 
----
+</div>
 
-## historical_events
+<div class="api-method">
 
-**Context Parameters:**
+### UIDestroyed {#uidestroyed}
 
-*No parameters documented.*
+<div class="api-body">
+<p>Fires when the UI is destroyed.</p>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI.</td></tr></tbody></table>
+</div>
 
----
+</div>
 

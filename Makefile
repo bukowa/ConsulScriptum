@@ -855,6 +855,7 @@ docs-gen: generate-docs
 	py scripts/generate_api_reference.py consul_dumps/attila_campaign_logregistry.log Attila docs/reference/attila-api.md api/attila api/attila.lua
 	py scripts/generate_events_reference.py api/attila/events.json Attila docs/reference/attila-events.md
 	py scripts/generate_events_reference.py api/rome2/events.json "Rome II" docs/reference/rome2-events.md
+	py scripts/generate_events_reference.py api/tob/events.json "Thrones of Britannia" docs/reference/tob-events.md
 
 docs-build: docs-gen
 	cd docs && npm install && npm run docs:build
