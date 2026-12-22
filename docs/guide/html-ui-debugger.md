@@ -1,4 +1,6 @@
 ---
+title: "HTML UI Debugger"
+description: "Browse the live Total War UI tree in your web browser with the Consul Scriptum HTML debugger."
 outline: deep
 ---
 

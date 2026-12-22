@@ -1,3 +1,8 @@
+---
+title: "Add Your Own Consul Scripts"
+description: "Add a one-click script to the Consul list, step by step."
+---
+
 # Add Custom Consul scripts
 
 This guide is the simplest flow to add one custom Consul script.

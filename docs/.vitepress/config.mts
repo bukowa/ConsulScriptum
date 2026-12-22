@@ -2,6 +2,11 @@ import { defineConfig } from 'vitepress'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 
+const SITE = 'https://consulscriptum.com'
+
+// Copies of the home page (generate-aliases.js); only the home page itself should be indexed.
+const HOME_ALIASES = ['attila', 'rome2', 'tob']
+
 export default withMermaid(defineConfig({
     markdown: {
         config(md) {
@@ -19,7 +24,25 @@ export default withMermaid(defineConfig({
     lastUpdated: true,
     cleanUrls: true,
     sitemap: {
-        hostname: 'https://consulscriptum.com/'
+        hostname: `${SITE}/`,
+        transformItems: (items) => items.filter(({url}) => !HOME_ALIASES.includes(url))
+    },
+    srcExclude: ['**/parts/**', 'plans/**', 'todo.md'],
+
+    transformPageData(pageData, {siteConfig}) {
+        const path = pageData.relativePath.replace(/(^|index)\.md$|\.md$/, '')
+        const url = `${SITE}/${HOME_ALIASES.includes(path) ? '' : path}`
+        const title = pageData.title || siteConfig.site.title
+        const description = pageData.description || siteConfig.site.description
+        pageData.frontmatter.head ??= []
+        pageData.frontmatter.head.push(
+            ['link', {rel: 'canonical', href: url}],
+            ['meta', {property: 'og:url', content: url}],
+            ['meta', {property: 'og:title', content: title}],
+            ['meta', {property: 'og:description', content: description}],
+            ['meta', {name: 'twitter:title', content: title}],
+            ['meta', {name: 'twitter:description', content: description}]
+        )
     },
 
     head: [
@@ -34,21 +57,10 @@ export default withMermaid(defineConfig({
 
         // Open Graph
         ['meta', {property: 'og:type', content: 'website'}],
-        ['meta', {property: 'og:title', content: 'Consul Scriptum'}],
-        ['meta', {
-            property: 'og:description',
-            content: 'An in-game Lua console and script runner for Total War: Rome II, Attila, and ToB.'
-        }],
         ['meta', {property: 'og:image', content: 'https://consulscriptum.com/logo.png'}],
-        ['meta', {property: 'og:url', content: 'https://consulscriptum.com/'}],
 
         // Twitter
         ['meta', {name: 'twitter:card', content: 'summary'}],
-        ['meta', {name: 'twitter:title', content: 'Consul Scriptum'}],
-        ['meta', {
-            name: 'twitter:description',
-            content: 'An in-game Lua console and script runner for Total War: Rome II, Attila, and ToB.'
-        }],
         ['meta', {name: 'twitter:image', content: 'https://consulscriptum.com/logo.png'}],
     ],
 

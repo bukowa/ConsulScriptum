@@ -1,8 +1,9 @@
 ---
+title: "Debugging the Campaign World"
+description: "Look up characters, settlements and factions on the campaign map while you play, with Consul Scriptum."
 next:
   text: Debugging The UI
   link: /guide/debugging-the-ui
-description: "Check supported games and feature compatibility for Consul Scriptum in Rome II, Attila, and ToB. Learn about mod compatibility and stability."
 ---
 
 # Debugging The World

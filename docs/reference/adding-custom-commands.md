@@ -1,3 +1,8 @@
+---
+title: "Add Your Own Console Commands"
+description: "Write your own slash commands in Lua and load them into the Consul Scriptum console."
+---
+
 # Custom console commands
 
 Custom commands are `/slash-commands` that you write yourself and load into ConsulScriptum.

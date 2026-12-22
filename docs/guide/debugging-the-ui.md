@@ -1,4 +1,6 @@
 ---
+title: "Debugging the Game UI"
+description: "Inspect and change Total War UI components from Lua with Consul Scriptum."
 next:
   text: Scripting Manual
   link: /guide/scripting-manual
