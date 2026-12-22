@@ -5,9 +5,87 @@ description: "Run your own Lua script in Total War campaign battles: how battle 
 
 # Custom battle scripts
 
-A battle script is a Lua file that controls a battle: it can read and command units, move the camera and react to what happens. Use one when your mod needs its own code in battles.
+A battle script is a Lua file that controls a battle: it can read and command units, move the camera and react to what happens.
 
-Battle scripts are a feature of the game, not of Consul. Your mod can use them without Consul installed. This page uses the Consul console only to test the script quickly.
+This page shows how to add a finished battle script to your mod. To experiment with battle code, use [Battle mode](./battle-mode-scripting) and [Scriptum](./scriptum-manual) instead.
+
+## Step 1) Add your battle script
+
+Add it to your `.pack` as `my_mod/my_battle.lua`:
+
+:::tabs key:game
+== Rome II & Attila
+```lua
+require("lua_scripts.Battle_Script_Header")
+bm = battle_manager:new(empire_battle:new())
+
+bm:register_phase_change_callback("Deployed", function()
+    local file = io.open("my_battle.log", "a")
+    file:write("The battle has started!\n")
+    file:close()
+end)
+```
+
+== ToB
+```lua
+-- run the default script first: it creates bm
+dofile("script/default_battle/battle_start.lua")
+
+bm:register_phase_change_callback("Deployed", function()
+    local file = io.open("my_battle.log", "a")
+    file:write("The battle has started!\n")
+    file:close()
+end)
+```
+:::
+
+## Step 2) Use it in every battle
+
+:::tabs key:game
+== Attila
+Copy `lua_scripts/campaign_scripted.lua` from the game into your `.pack` and add this at the bottom:
+
+```lua
+table.insert(events.UICreated, function()
+    local game = require("lua_scripts.EpisodicScripting").game_interface
+
+    game:remove_custom_battlefield("my_battle")
+    game:add_custom_battlefield("my_battle", 0, 0, 1000000, false, "", "my_mod/my_battle.lua", "", 0, false, false)
+end)
+```
+
+== Rome II
+Copy `campaigns/main_rome/scripting.lua` from the game into your `.pack` and add this at the bottom:
+
+```lua
+table.insert(events.UICreated, function()
+    local game = require("lua_scripts.EpisodicScripting").game_interface
+
+    game:remove_custom_battlefield("my_battle")
+    game:add_custom_battlefield("my_battle", 0, 0, 1000000, false, "", "my_mod/my_battle.lua", "", 0)
+end)
+```
+
+== ToB
+Copy `lua_scripts/campaign_scripted.lua` from the game into your `.pack` and add this at the bottom:
+
+```lua
+table.insert(events.UICreated, function()
+    local game = require("lua_scripts.episodicscripting").game_interface
+
+    game:remove_custom_battlefield("my_battle")
+    game:add_custom_battlefield("my_battle", 0, 0, 1000000, false, "", "my_mod/my_battle.lua", "", 0, false, false)
+end)
+```
+:::
+
+The save game remembers this entry, so the code removes the old one before it adds it again.
+
+## Step 3) Start a battle
+
+Start any battle from the campaign. When the fighting begins, `my_battle.log` appears in the game root folder.
+
+A battle runs only one script: yours or Consul's. In Rome II and Attila, keep `/use_in_battle` off while you use your own.
 
 ## Why you need an override
 
@@ -43,107 +121,10 @@ The battle itself stays the same: same map, armies and rules. Your script only a
 
 - **Performance (Rome II & Attila).** The game loads the battle API and records an event for every hit on a soldier. Large battles can run slower. ToB does this in every battle anyway.
 - **One script per battle.** If several overrides cover the same place, only the one added first runs. This includes overrides from other mods.
-- **Saved with the campaign.** The override stays in the save game until you [remove it](#remove-the-override).
+- **Saved with the campaign.** The override stays in the save game until you call `remove_custom_battlefield("my_battle")`.
 - **Campaign battles only.** Custom battles, historical battles and replays do not use it.
 - **Advisor (Attila).** The advisor options are disabled during the battle.
 - **Prologue (Attila).** An override for the whole map can replace the scripts of the tutorial battles.
-
-## Step 1) Create the battle script
-
-Add this file to your `.pack` as `my_mod/my_battle.lua`:
-
-:::tabs key:game
-== Rome II & Attila
-```lua
-if consul and consul.config.read().battle.use_in_battle then
-    -- battle mode is on: load Consul, which also creates bm
-    require("consul_battle")
-else
-    require("lua_scripts.Battle_Script_Header")
-    bm = battle_manager:new(empire_battle:new())
-end
-
-bm:register_phase_change_callback("Deployed", function()
-    local file = io.open("my_battle.log", "a")
-    file:write("The battle has started!\n")
-    file:close()
-end)
-```
-
-Your script runs instead of Consul's. The first block loads Consul for players who use `/use_in_battle`, so they keep the Consul window. Your mod works without Consul too.
-
-== ToB
-```lua
--- run the default script first: it creates bm and loads Consul
-dofile("script/default_battle/battle_start.lua")
-
-bm:register_phase_change_callback("Deployed", function()
-    local file = io.open("my_battle.log", "a")
-    file:write("The battle has started!\n")
-    file:close()
-end)
-```
-
-Your script runs instead of the default one. The first line runs the default script anyway, so the battle advice and the Consul window still work. Your mod works without Consul too.
-:::
-
-## Step 2) Add the override in the campaign
-
-Save this file as `use_my_battle.lua` in the game root folder:
-
-:::tabs key:game
-== Attila
-```lua
-local game = require("lua_scripts.EpisodicScripting").game_interface
-
-game:remove_custom_battlefield("my_battle")
-game:add_custom_battlefield("my_battle", 0, 0, 1000000, false, "", "my_mod/my_battle.lua", "", 0, false, false)
-
--- the first matching entry is used, so move Consul's behind this one
-if consul then consul.battle.setup() end
-```
-
-== Rome II
-```lua
-local game = require("lua_scripts.EpisodicScripting").game_interface
-
-game:remove_custom_battlefield("my_battle")
-game:add_custom_battlefield("my_battle", 0, 0, 1000000, false, "", "my_mod/my_battle.lua", "", 0)
-
--- the first matching entry is used, so move Consul's behind this one
-if consul then consul.battle.setup() end
-```
-
-== ToB
-```lua
-local game = require("lua_scripts.EpisodicScripting").game_interface
-
-game:remove_custom_battlefield("my_battle")
-game:add_custom_battlefield("my_battle", 0, 0, 1000000, false, "", "my_mod/my_battle.lua", "", 0, false, false)
-```
-:::
-
-Load a campaign and run the file from the console:
-
-```lua
-dofile("use_my_battle.lua")
-```
-
-## Step 3) Start a battle
-
-Start any battle from the campaign. When the fighting begins, `my_battle.log` appears in the game root folder.
-
-## Step 4) Move it into your mod
-
-Put the code from Step 2 into your mod's campaign script. Run it after the campaign has loaded: requiring `EpisodicScripting` at the top of a file breaks the campaign.
-
-## Remove the override
-
-Run this in the campaign, then save the game. Do this before you remove your mod, because the save game still points to its script:
-
-```lua
-consul._game():remove_custom_battlefield("my_battle")
-```
 
 ## Reference
 
