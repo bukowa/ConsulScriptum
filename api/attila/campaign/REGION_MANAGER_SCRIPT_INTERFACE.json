@@ -1,0 +1,179 @@
+{
+  "interface": "REGION_MANAGER_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "Looks up regions, settlements and building slots.",
+  "methods": [
+    {
+      "name": "faction_region_list",
+      "summary": "The regions owned by the given faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE|nil",
+          "doc": "nil when the faction key is unknown or the argument is wrong."
+        }
+      ],
+      "pitfalls": [
+        "Returns nil (not an empty list) for an unknown faction key or a wrong argument; calling :num_items() on nil raises a Lua error. Check for nil."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::faction_region_list",
+        "address": "0x1590050"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b8600"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::model",
+        "address": "0x158ff80"
+      }
+    },
+    {
+      "name": "region_by_key",
+      "summary": "The region with the given key.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no region has this key."
+        }
+      ],
+      "pitfalls": [
+        "An unknown key returns NULL_SCRIPT_INTERFACE; check is_null_interface() before using the result.",
+        "A wrong argument returns NULL_SCRIPT_INTERFACE without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::region_by_key",
+        "address": "0x1590190"
+      }
+    },
+    {
+      "name": "region_list",
+      "summary": "All regions.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::region_list",
+        "address": "0x1590010"
+      }
+    },
+    {
+      "name": "resource_exists_anywhere",
+      "summary": "Meant to tell whether a resource exists in any region; broken, always returns false.",
+      "params": [
+        {
+          "name": "resource_key",
+          "type": "string",
+          "doc": "Resource key (resources table); ignored."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always false, even if the resource exists. Check the regions yourself instead."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::resource_exists_anywhere",
+        "address": "0x15906a0"
+      }
+    },
+    {
+      "name": "settlement_by_key",
+      "summary": "The settlement with the given key.",
+      "params": [
+        {
+          "name": "settlement_key",
+          "type": "string",
+          "doc": "Settlement key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "SETTLEMENT_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no settlement has this key."
+        }
+      ],
+      "pitfalls": [
+        "An unknown key returns NULL_SCRIPT_INTERFACE; check is_null_interface() before using the result.",
+        "A wrong argument returns NULL_SCRIPT_INTERFACE without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::settlement_by_key",
+        "address": "0x1590340"
+      }
+    },
+    {
+      "name": "slot_by_key",
+      "summary": "The building slot with the given key.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Slot key, as returned by slot:name()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "SLOT_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no slot has this key."
+        }
+      ],
+      "pitfalls": [
+        "An unknown key returns NULL_SCRIPT_INTERFACE; check is_null_interface() before using the result.",
+        "A wrong argument returns NULL_SCRIPT_INTERFACE without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::REGION_MANAGER_SCRIPT_INTERFACE::slot_by_key",
+        "address": "0x15904f0"
+      }
+    }
+  ]
+}

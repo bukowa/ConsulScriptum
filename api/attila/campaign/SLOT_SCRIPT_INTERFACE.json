@@ -1,0 +1,140 @@
+{
+  "interface": "SLOT_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A building slot of a region or settlement.",
+  "methods": [
+    {
+      "name": "building",
+      "summary": "The building in the slot.",
+      "params": [],
+      "returns": [
+        {
+          "type": "BUILDING_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE for an empty slot; check has_building() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a building the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::building",
+        "address": "0x1592ab0"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the slot.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if there were no owner, so is_null_interface() cannot detect that case. Not confirmed in game that it happens."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::faction",
+        "address": "0x1592b40"
+      }
+    },
+    {
+      "name": "has_building",
+      "summary": "Whether the slot holds a building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::has_building",
+        "address": "0x1592930"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3880"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::model",
+        "address": "0x1592990"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The slot's key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::name",
+        "address": "0x1592c20"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the slot belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::region",
+        "address": "0x1592a20"
+      }
+    },
+    {
+      "name": "type",
+      "summary": "The slot's type key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE::type",
+        "address": "0x1592bd0"
+      }
+    }
+  ]
+}

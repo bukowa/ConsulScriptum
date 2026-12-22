@@ -1,0 +1,48 @@
+{
+  "interface": "battle.ships",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "The ships of an army.",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of ships.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIPS::count",
+        "address": "0xcb3e10"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "A ship by its script name or 1-based index.",
+      "params": [
+        {
+          "name": "name_or_index",
+          "type": "string|integer",
+          "doc": "The script name, or a 1-based index."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.ship",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "An unknown name or index raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIPS::item",
+        "address": "0xcb3c70"
+      }
+    }
+  ]
+}

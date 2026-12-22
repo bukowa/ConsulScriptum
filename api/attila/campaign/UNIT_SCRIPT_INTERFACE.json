@@ -1,0 +1,276 @@
+{
+  "interface": "UNIT_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A unit in a military force on the campaign map.",
+  "methods": [
+    {
+      "name": "can_upgrade_unit",
+      "summary": "Whether a technology upgrade can be applied to the unit right now.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "false does not mean there is no upgrade: it is also false when the faction lacks money, the army is in the wrong stance, or it is outside its own territory. The reason is not returned."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::can_upgrade_unit",
+        "address": "0x1594860"
+      }
+    },
+    {
+      "name": "can_upgrade_unit_equipment",
+      "summary": "Whether an equipment upgrade can be applied to the unit right now.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "false does not mean there is no upgrade: it is also false for lack of money, wrong stance, damaged equipment or being outside own territory. The reason is not returned."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::can_upgrade_unit_equipment",
+        "address": "0x15947c0"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if there were no owner, so is_null_interface() cannot detect that case. Not confirmed in game that it happens."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::faction",
+        "address": "0x15946e0"
+      }
+    },
+    {
+      "name": "force_commander",
+      "summary": "The general of the force the unit belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when there is none; check has_force_commander() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a force commander the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::force_commander",
+        "address": "0x1594450"
+      }
+    },
+    {
+      "name": "has_force_commander",
+      "summary": "Whether the unit's force has a commander.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::has_force_commander",
+        "address": "0x1594270"
+      }
+    },
+    {
+      "name": "has_unit_commander",
+      "summary": "Whether the unit itself is led by a character.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::has_unit_commander",
+        "address": "0x15942c0"
+      }
+    },
+    {
+      "name": "is_land_unit",
+      "summary": "Whether the unit is a land unit; the exact opposite of is_naval_unit().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::is_land_unit",
+        "address": "0x1594320"
+      }
+    },
+    {
+      "name": "is_naval_unit",
+      "summary": "Whether the unit is not a land unit; the exact opposite of is_land_unit().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::is_naval_unit",
+        "address": "0x1594370"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3b40"
+      }
+    },
+    {
+      "name": "military_force",
+      "summary": "The army or navy the unit belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game for a unit that does not belong to a force: this is not checked. Not confirmed in game that script can reach such units."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::military_force",
+        "address": "0x1594560"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::model",
+        "address": "0x15943c0"
+      }
+    },
+    {
+      "name": "percentage_proportion_of_full_strength",
+      "summary": "The unit's current strength as a percentage of full strength.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 to 100."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::percentage_proportion_of_full_strength",
+        "address": "0x1594760"
+      }
+    },
+    {
+      "name": "unit_category",
+      "summary": "The unit's category key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::unit_category",
+        "address": "0x1594640"
+      }
+    },
+    {
+      "name": "unit_class",
+      "summary": "The unit's class key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::unit_class",
+        "address": "0x1594690"
+      }
+    },
+    {
+      "name": "unit_commander",
+      "summary": "The character who leads this unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the unit has no commander; check has_unit_commander() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a unit commander the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::unit_commander",
+        "address": "0x15944d0"
+      }
+    },
+    {
+      "name": "unit_key",
+      "summary": "The unit's key (main_units table).",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::UNIT_SCRIPT_INTERFACE::unit_key",
+        "address": "0x15945f0"
+      }
+    }
+  ]
+}

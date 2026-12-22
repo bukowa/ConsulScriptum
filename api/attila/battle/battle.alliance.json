@@ -1,0 +1,73 @@
+{
+  "interface": "battle.alliance",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "One side of the battle: its armies and orders for its AI.",
+  "methods": [
+    {
+      "name": "armies",
+      "summary": "The armies of the alliance.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.armies",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCE::armies",
+        "address": "0xcbd5d0"
+      }
+    },
+    {
+      "name": "create_ai_unit_planner",
+      "summary": "Creates a planner that lets the AI control chosen units towards an objective you set.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ai_unit_controller",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCE::create_ai_unit_planner",
+        "address": "0xcbd7d0"
+      }
+    },
+    {
+      "name": "force_ai_plan_type_attack",
+      "summary": "Makes the AI of this alliance use an attack plan.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCE::force_ai_plan_type_attack",
+        "address": "0xcbd650"
+      }
+    },
+    {
+      "name": "force_ai_plan_type_defend",
+      "summary": "Makes the AI of this alliance use a defence plan.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCE::force_ai_plan_type_defend",
+        "address": "0xcbd750"
+      }
+    },
+    {
+      "name": "force_snap_ai_to_hint_lines",
+      "summary": "Makes the AI of this alliance snap to the hint lines of the map.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCE::force_snap_ai_to_hint_lines",
+        "address": "0xcbd6d0"
+      }
+    }
+  ]
+}

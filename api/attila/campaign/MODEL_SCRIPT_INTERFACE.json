@@ -1,0 +1,504 @@
+{
+  "interface": "MODEL_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "The campaign model: calendar, campaign settings, the world, and lookups of characters, factions and forces by CQI.",
+  "methods": [
+    {
+      "name": "campaign_ai",
+      "summary": "The campaign AI.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CAMPAIGN_AI_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::campaign_ai",
+        "address": "0x158afa0"
+      }
+    },
+    {
+      "name": "campaign_name",
+      "summary": "Whether the current campaign's key is the given one. Despite the name, it does not return the name.",
+      "params": [
+        {
+          "name": "campaign_name",
+          "type": "string",
+          "doc": "Campaign key to compare with."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns a boolean, not a string. A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::campaign_name",
+        "address": "0x158aa40"
+      }
+    },
+    {
+      "name": "campaign_type",
+      "summary": "The campaign type.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 single player, 1 single player short, 2 multiplayer versus, 3 multiplayer versus short, 4 multiplayer co-op, 5 multiplayer co-op short."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::campaign_type",
+        "address": "0x158b020"
+      }
+    },
+    {
+      "name": "character_can_reach_character",
+      "summary": "Whether the first character can reach the second with the movement points it has left this turn.",
+      "params": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": "The character that moves."
+        },
+        {
+          "name": "target",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": "The character to reach."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument count or a non-object argument returns false without an error.",
+        "Passing another kind of object (e.g. a faction) raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::character_can_reach_character",
+        "address": "0x158acb0"
+      }
+    },
+    {
+      "name": "character_for_command_queue_index",
+      "summary": "The character with the given CQI.",
+      "params": [
+        {
+          "name": "cqi",
+          "type": "integer",
+          "doc": "Command queue index (CQI); greater than 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE if there is no such character."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument or a CQI of 0 or less returns NULL_SCRIPT_INTERFACE without an error. Check the result with is_null_interface()."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::character_for_command_queue_index",
+        "address": "0x158b0d0"
+      }
+    },
+    {
+      "name": "date_and_week_in_range",
+      "summary": "Whether the current date is between two dates given as week and year (both ends included).",
+      "params": [
+        {
+          "name": "start_week",
+          "type": "integer",
+          "doc": "Week of the start date."
+        },
+        {
+          "name": "start_year",
+          "type": "integer",
+          "doc": "Year of the start date."
+        },
+        {
+          "name": "end_week",
+          "type": "integer",
+          "doc": "Week of the end date."
+        },
+        {
+          "name": "end_year",
+          "type": "integer",
+          "doc": "Year of the end date."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Note the order: week, year, week, year.",
+        "A wrong argument does not raise an error: the missing values are taken as 0."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::date_and_week_in_range",
+        "address": "0x158a8b0"
+      }
+    },
+    {
+      "name": "date_in_range",
+      "summary": "Whether the current year is between two years (both ends included).",
+      "params": [
+        {
+          "name": "start_year",
+          "type": "integer",
+          "doc": "First year."
+        },
+        {
+          "name": "end_year",
+          "type": "integer",
+          "doc": "Last year."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::date_in_range",
+        "address": "0x158a7f0"
+      }
+    },
+    {
+      "name": "difficulty_level",
+      "summary": "The campaign difficulty chosen by the local player.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 if the local faction is not found."
+        }
+      ],
+      "pitfalls": [
+        "Uses the Lua global LocalFaction (set by CA's campaign scripts) to find the local faction. If it is not set to a valid faction key, the default result is returned."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::difficulty_level",
+        "address": "0x158ad90"
+      }
+    },
+    {
+      "name": "faction_for_command_queue_index",
+      "summary": "The faction with the given CQI.",
+      "params": [
+        {
+          "name": "cqi",
+          "type": "integer",
+          "doc": "Command queue index (CQI); greater than 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE if there is no such faction."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument or a CQI of 0 or less returns NULL_SCRIPT_INTERFACE without an error. Check the result with is_null_interface()."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::faction_for_command_queue_index",
+        "address": "0x158b110"
+      }
+    },
+    {
+      "name": "faction_is_local",
+      "summary": "Whether the given faction is the one played on this computer.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "string",
+          "doc": "Faction key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Uses the Lua global LocalFaction (set by CA's campaign scripts) to find the local faction. If it is not set to a valid faction key, the default result is returned.",
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::faction_is_local",
+        "address": "0x158ae30"
+      }
+    },
+    {
+      "name": "has_character_command_queue_index",
+      "summary": "Whether a character with the given CQI exists.",
+      "params": [
+        {
+          "name": "cqi",
+          "type": "integer",
+          "doc": "Command queue index (CQI); greater than 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument or a CQI of 0 or less returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::has_character_command_queue_index",
+        "address": "0x158b130"
+      }
+    },
+    {
+      "name": "has_faction_command_queue_index",
+      "summary": "Whether a faction with the given CQI exists.",
+      "params": [
+        {
+          "name": "cqi",
+          "type": "integer",
+          "doc": "Command queue index (CQI); greater than 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument or a CQI of 0 or less returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::has_faction_command_queue_index",
+        "address": "0x158b1b0"
+      }
+    },
+    {
+      "name": "has_military_force_command_queue_index",
+      "summary": "Whether an army or navy with the given CQI exists.",
+      "params": [
+        {
+          "name": "cqi",
+          "type": "integer",
+          "doc": "Command queue index (CQI); greater than 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument or a CQI of 0 or less returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::has_military_force_command_queue_index",
+        "address": "0x158b170"
+      }
+    },
+    {
+      "name": "is_multiplayer",
+      "summary": "Whether this is a multiplayer campaign.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::is_multiplayer",
+        "address": "0x158abd0"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0xfbbb90"
+      }
+    },
+    {
+      "name": "is_player_turn",
+      "summary": "Whether it is the local player's turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the local faction is not found."
+        }
+      ],
+      "pitfalls": [
+        "Uses the Lua global LocalFaction (set by CA's campaign scripts) to find the local faction. If it is not set to a valid faction key, the default result is returned."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::is_player_turn",
+        "address": "0x158ac30"
+      }
+    },
+    {
+      "name": "military_force_for_command_queue_index",
+      "summary": "The army or navy with the given CQI.",
+      "params": [
+        {
+          "name": "cqi",
+          "type": "integer",
+          "doc": "Command queue index (CQI); greater than 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE if there is no such force."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument or a CQI of 0 or less returns NULL_SCRIPT_INTERFACE without an error. Check the result with is_null_interface()."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::military_force_for_command_queue_index",
+        "address": "0x158b0f0"
+      }
+    },
+    {
+      "name": "pending_battle",
+      "summary": "The pending battle (the battle about to be fought or just fought).",
+      "params": [],
+      "returns": [
+        {
+          "type": "PENDING_BATTLE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::pending_battle",
+        "address": "0x158a770"
+      }
+    },
+    {
+      "name": "player_steam_id_is_odd",
+      "summary": "A true/false value computed from the player's Steam ID. Whether it really means \"the ID is odd\" is not known.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::player_steam_id_is_odd",
+        "address": "0x158af20"
+      }
+    },
+    {
+      "name": "random_percent",
+      "summary": "Rolls a random chance: true with the given percent probability.",
+      "params": [
+        {
+          "name": "chance",
+          "type": "integer",
+          "doc": "Chance of true in percent: 0 never, 100 always."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error (it is taken as 0%)."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::random_percent",
+        "address": "0x158ab00"
+      }
+    },
+    {
+      "name": "season",
+      "summary": "The current season of the campaign calendar.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 spring, 1 summer, 2 autumn, 3 winter."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::season",
+        "address": "0x158b070"
+      }
+    },
+    {
+      "name": "turn_number",
+      "summary": "The current turn number; the first turn is 1.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::turn_number",
+        "address": "0x158a9f0"
+      }
+    },
+    {
+      "name": "world",
+      "summary": "The campaign world.",
+      "params": [],
+      "returns": [
+        {
+          "type": "WORLD_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MODEL_SCRIPT_INTERFACE::world",
+        "address": "0x158a6f0"
+      }
+    }
+  ]
+}

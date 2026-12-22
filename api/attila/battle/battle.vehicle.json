@@ -1,0 +1,24 @@
+{
+  "interface": "battle.vehicle",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "A siege vehicle.",
+  "methods": [
+    {
+      "name": "position",
+      "summary": "The position of the vehicle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VEHICLE::position",
+        "address": "0xd46270"
+      }
+    }
+  ]
+}

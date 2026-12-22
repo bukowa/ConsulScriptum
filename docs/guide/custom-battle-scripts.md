@@ -158,7 +158,7 @@ consul._game():remove_custom_battlefield("my_battle")
 | Script | `"my_mod/my_battle.lua"` | Path of the battle script |
 | Battle | `""` | Empty keeps the normal battle |
 
-For the full list, see [add_custom_battlefield](../reference/attila-api#game).
+For the full list, see [add_custom_battlefield](../reference/attila-campaign-api#game-add-custom-battlefield).
 
 ### Battle phases
 
@@ -173,4 +173,4 @@ The phase names in Attila, for `register_phase_change_callback`:
 
 ### Battle API
 
-`bm` combines the game's [empire_battle](../reference/attila-api) interface with helpers such as `callback` and `watch`. See the [Attila Battle API](../reference/attila-api).
+`bm` combines the game's [empire_battle](../reference/attila-battle-api#empire-battle) interface with helpers such as `callback` and `watch`. See the [Attila Battle API](../reference/attila-battle-api).

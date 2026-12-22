@@ -852,6 +852,8 @@ docs-gen: generate-docs
 	py scripts/generate_commands_docs.py
 	py scripts/generate_consul_scripts_docs.py
 	py scripts/generate_changelog_docs.py
+	py scripts/generate_api_reference.py consul_dumps/attila_campaign_logregistry.log Attila docs/reference/attila-api.md api/attila api/attila.lua
+	py scripts/generate_events_reference.py api/attila/events.json Attila docs/reference/attila-events.md
 
 docs-build: docs-gen
 	cd docs && npm install && npm run docs:build

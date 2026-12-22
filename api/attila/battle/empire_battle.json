@@ -1,0 +1,1430 @@
+{
+  "interface": "empire_battle",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "The battle itself: its armies, camera, music, timers and event handlers. Create it with empire_battle:new().",
+  "methods": [
+    {
+      "name": "add_ping_icon",
+      "summary": "Puts a ping marker on the battlefield.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "type?",
+          "type": "integer",
+          "doc": "Marker type. Default 1."
+        },
+        {
+          "name": "waypoint?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        },
+        {
+          "name": "rotation?",
+          "type": "number",
+          "doc": "Default 0."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The type counts only when you also pass `waypoint`."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::add_ping_icon",
+        "address": "0xcdcba0"
+      }
+    },
+    {
+      "name": "advice_finished",
+      "summary": "Whether the advisor has stopped talking.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::advice_finished",
+        "address": "0xcdc1c0"
+      }
+    },
+    {
+      "name": "alliances",
+      "summary": "The alliances in the battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.alliances",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::alliances",
+        "address": "0xcdbb40"
+      }
+    },
+    {
+      "name": "assault_equipment",
+      "summary": "The siege vehicles.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.assault_equipment",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::assault_equipment",
+        "address": "0xcdbc00"
+      }
+    },
+    {
+      "name": "buildings",
+      "summary": "The buildings.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.buildings",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::buildings",
+        "address": "0xcdbba0"
+      }
+    },
+    {
+      "name": "camera",
+      "summary": "The camera.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.camera",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::camera",
+        "address": "0xcdbcd0"
+      }
+    },
+    {
+      "name": "change_conflict_time_update_overridden",
+      "summary": "Stops or restarts the battle clock.",
+      "params": [
+        {
+          "name": "stopped",
+          "type": "boolean",
+          "doc": "`true` stops the clock."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::change_conflict_time_update_overridden",
+        "address": "0xcdc6a0"
+      }
+    },
+    {
+      "name": "change_victory_countdown_limit",
+      "summary": "Sets the time between the victory and the end of the battle.",
+      "params": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "doc": "Time in seconds. A negative number: the battle does not end by itself."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::change_victory_countdown_limit",
+        "address": "0xcdc710"
+      }
+    },
+    {
+      "name": "cindy_playback",
+      "summary": "Plays a cinematic scene, including its camera.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": "Path of the scene file."
+        },
+        {
+          "name": "clear_scenes",
+          "type": "boolean",
+          "doc": "Remove the animated scenes when it ends."
+        },
+        {
+          "name": "expire_camera?",
+          "type": "boolean",
+          "doc": "Release the camera when it ends. Default `false`."
+        },
+        {
+          "name": "queued?",
+          "type": "boolean",
+          "doc": "`false` starts it at once instead of through the command queue."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "When you pass the fourth argument, the third one is ignored and counts as `false`."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::cindy_playback",
+        "address": "0xcdc0d0"
+      }
+    },
+    {
+      "name": "cindy_playback_no_camera",
+      "summary": "Plays a cinematic scene without its camera.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": "Path of the scene file."
+        },
+        {
+          "name": "clear_scenes",
+          "type": "boolean",
+          "doc": "Remove the animated scenes when it ends."
+        },
+        {
+          "name": "queued?",
+          "type": "boolean",
+          "doc": "`false` starts it at once instead of through the command queue."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::cindy_playback_no_camera",
+        "address": "0xcdc0f0"
+      }
+    },
+    {
+      "name": "close_advisor",
+      "summary": "Closes the current advice.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::close_advisor",
+        "address": "0xcdc190"
+      }
+    },
+    {
+      "name": "create_ui_attack_group",
+      "summary": "Shows a group of units with a target to attack in the interface.",
+      "params": [
+        {
+          "name": "target",
+          "type": "battle.unit",
+          "doc": ""
+        },
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "The units of the group."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::create_ui_attack_group",
+        "address": "0xcdcf00"
+      }
+    },
+    {
+      "name": "create_ui_defend_group",
+      "summary": "Shows a group of units with a place to defend in the interface.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "The units of the group."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::create_ui_defend_group",
+        "address": "0xcdcf10"
+      }
+    },
+    {
+      "name": "debug_drawing",
+      "summary": "Drawing on the ground, for testing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.debug_drawing",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::debug_drawing",
+        "address": "0xcdbc70"
+      }
+    },
+    {
+      "name": "disable_shortcut",
+      "summary": "Disables or enables a keyboard shortcut.",
+      "params": [
+        {
+          "name": "shortcut",
+          "type": "string",
+          "doc": "Name of the shortcut, for example `toggle_pause`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "`true` disables it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::disable_shortcut",
+        "address": "0xcdcb30"
+      }
+    },
+    {
+      "name": "enable_cinematic_camera",
+      "summary": "Switches to the cinematic camera or back to the previous one.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing without exactly one argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::enable_cinematic_camera",
+        "address": "0xcdc330"
+      }
+    },
+    {
+      "name": "enable_cinematic_ui",
+      "summary": "Hides the battle interface for a cinematic, or brings it back.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "show_cursor",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "show_borders?",
+          "type": "boolean",
+          "doc": "Black borders. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing with fewer than two or more than three arguments."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::enable_cinematic_ui",
+        "address": "0xcdc310"
+      }
+    },
+    {
+      "name": "enable_tooltips",
+      "summary": "Turns tooltips on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::enable_tooltips",
+        "address": "0xcdc3a0"
+      }
+    },
+    {
+      "name": "end_benchmark",
+      "summary": "Makes the local player quit the battle.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "It does so in any battle, not only in a benchmark."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::end_benchmark",
+        "address": "0xcdce90"
+      }
+    },
+    {
+      "name": "end_current_battle_phase",
+      "summary": "Ends the current phase for the local player, for example deployment.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::end_current_battle_phase",
+        "address": "0xcdcd20"
+      }
+    },
+    {
+      "name": "error",
+      "summary": "Meant to report an error.",
+      "params": [
+        {
+          "name": "message",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing with the message: nothing is shown or logged."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::error",
+        "address": "0xcdcb50"
+      }
+    },
+    {
+      "name": "fade_volume",
+      "summary": "Fades a volume to a new level.",
+      "params": [
+        {
+          "name": "type",
+          "type": "integer",
+          "doc": "0 music, 1 effects, 2 advisor, 3 voices, 4 interface, 5 movies, 6 voice chat, 7 master."
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "doc": "Rounded to a whole number."
+        },
+        {
+          "name": "fade_time",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::fade_volume",
+        "address": "0xcdc9f0"
+      }
+    },
+    {
+      "name": "get_volume",
+      "summary": "The volume set by scripts.",
+      "params": [
+        {
+          "name": "type",
+          "type": "integer",
+          "doc": "0 music, 1 effects, 2 advisor, 3 voices, 4 interface, 5 movies, 6 voice chat, 7 master."
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::get_volume",
+        "address": "0xcdca00"
+      }
+    },
+    {
+      "name": "highlight_component",
+      "summary": "Highlights a part of the interface, or removes the highlight.",
+      "params": [
+        {
+          "name": "parent",
+          "type": "string",
+          "doc": "Name of a parent component."
+        },
+        {
+          "name": "component",
+          "type": "string",
+          "doc": "Name of the component."
+        },
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "square?",
+          "type": "boolean",
+          "doc": "Use a square highlight. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Without a boolean at the end the names are not read at all."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::highlight_component",
+        "address": "0xcdcc70"
+      }
+    },
+    {
+      "name": "is_battle_over",
+      "summary": "Whether the battle has ended and the screen is frozen.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::is_battle_over",
+        "address": "0xcdcc80"
+      }
+    },
+    {
+      "name": "is_benchmarking_mode",
+      "summary": "Whether the game runs a benchmark.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::is_benchmarking_mode",
+        "address": "0xcdce60"
+      }
+    },
+    {
+      "name": "is_movie_playing",
+      "summary": "Whether a movie is playing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::is_movie_playing",
+        "address": "0xcdccd0"
+      }
+    },
+    {
+      "name": "is_music_playing",
+      "summary": "Meant to tell whether a piece of music is playing.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Does not work: it always returns false."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::is_music_playing",
+        "address": "0xcdc990"
+      }
+    },
+    {
+      "name": "local_alliance",
+      "summary": "The 1-based index of the local player's alliance, for battle.alliances item().",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::local_alliance",
+        "address": "0xcdcd80"
+      }
+    },
+    {
+      "name": "local_army",
+      "summary": "The 1-based index of the local player's army, for battle.armies item().",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::local_army",
+        "address": "0xcdcdf0"
+      }
+    },
+    {
+      "name": "modify_battle_speed",
+      "summary": "Changes the battle speed and remembers the old one for restore_battle_speed().",
+      "params": [
+        {
+          "name": "speed",
+          "type": "number",
+          "doc": "A multiplier: 1 is normal speed, 2 is twice as fast."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Calling it twice in a row overwrites the remembered speed."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::modify_battle_speed",
+        "address": "0xcdc5e0"
+      }
+    },
+    {
+      "name": "out",
+      "summary": "Meant to print a text.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Prints nothing: the text is prepared and then thrown away."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::out",
+        "address": "0xcdba00"
+      }
+    },
+    {
+      "name": "place_naval_mine",
+      "summary": "Places a naval mine.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::place_naval_mine",
+        "address": "0xcdc290"
+      }
+    },
+    {
+      "name": "play_movie",
+      "summary": "Plays a movie.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "play_audio",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing without exactly two arguments."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::play_movie",
+        "address": "0xcdccc0"
+      }
+    },
+    {
+      "name": "play_music",
+      "summary": "Plays a piece of music.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::play_music",
+        "address": "0xcdc880"
+      }
+    },
+    {
+      "name": "play_music_custom_fade",
+      "summary": "Plays a piece of music with a fade.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "fade_time",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::play_music_custom_fade",
+        "address": "0xcdc890"
+      }
+    },
+    {
+      "name": "random_number",
+      "summary": "A random number from 0 to 1.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::random_number",
+        "address": "0xcdc410"
+      }
+    },
+    {
+      "name": "register_battle_phase_handler",
+      "summary": "Calls your function when the battle phase changes. It gets a battle.commandevent whose get_name() is the phase.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_battle_phase_handler",
+        "address": "0xcdbfc0"
+      }
+    },
+    {
+      "name": "register_command_handler",
+      "summary": "Calls your function for battle commands, such as unit orders. It gets a battle.commandevent.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_command_handler",
+        "address": "0xcdbf10"
+      }
+    },
+    {
+      "name": "register_input_handler",
+      "summary": "Calls your function when the player moves the camera. It gets the name of the input, for example `rotate up`.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_input_handler",
+        "address": "0xcdbdc0"
+      }
+    },
+    {
+      "name": "register_repeating_timer",
+      "summary": "Calls your function again and again. It gets the battle time in milliseconds. Stop it with unregister_timer().",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        },
+        {
+          "name": "interval_ms?",
+          "type": "integer",
+          "doc": "Time in milliseconds of battle time. Default 1000."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised.",
+        "One timer per function name: registering the same name again resets the timer.",
+        "Battle time moves in steps of 100 ms, so shorter times are not more precise."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_repeating_timer",
+        "address": "0xcdc090"
+      }
+    },
+    {
+      "name": "register_singleshot_timer",
+      "summary": "Calls your function once after a delay. It gets the battle time in milliseconds.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        },
+        {
+          "name": "interval_ms?",
+          "type": "integer",
+          "doc": "Time in milliseconds of battle time. Default 1000."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised.",
+        "One timer per function name: registering the same name again resets the timer.",
+        "Battle time moves in steps of 100 ms, so shorter times are not more precise."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_singleshot_timer",
+        "address": "0xcdc070"
+      }
+    },
+    {
+      "name": "register_unit_selection_handler",
+      "summary": "Calls your function when a unit is selected or deselected. It gets the battle.unit and a boolean: true for selected.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_unit_selection_handler",
+        "address": "0xcdbe70"
+      }
+    },
+    {
+      "name": "release_escape_key",
+      "summary": "Gives the Escape key back to the game after steal_escape_key().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::release_escape_key",
+        "address": "0xcdcac0"
+      }
+    },
+    {
+      "name": "release_input_focus",
+      "summary": "Gives the shortcuts and the interface back to the player after steal_input_focus().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::release_input_focus",
+        "address": "0xcdcb10"
+      }
+    },
+    {
+      "name": "remaining_conflict_time",
+      "summary": "Time left on the battle clock.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "If the battle length is set to a negative number, you get that number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::remaining_conflict_time",
+        "address": "0xcdc560"
+      }
+    },
+    {
+      "name": "remove_ping_icon",
+      "summary": "Removes a ping marker.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Also accepts one battle_vector instead of three numbers."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::remove_ping_icon",
+        "address": "0xcdcbc0"
+      }
+    },
+    {
+      "name": "restore_battle_speed",
+      "summary": "Goes back to the speed from before modify_battle_speed().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::restore_battle_speed",
+        "address": "0xcdc650"
+      }
+    },
+    {
+      "name": "set_banners_enabled",
+      "summary": "Shows or hides the unit banners.",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::set_banners_enabled",
+        "address": "0xcdcc00"
+      }
+    },
+    {
+      "name": "set_music_auto_playback",
+      "summary": "Sets whether the game chooses music by itself.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::set_music_auto_playback",
+        "address": "0xcdc780"
+      }
+    },
+    {
+      "name": "set_music_loop",
+      "summary": "Sets whether music loops.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::set_music_loop",
+        "address": "0xcdc800"
+      }
+    },
+    {
+      "name": "set_volume",
+      "summary": "Sets a volume at once.",
+      "params": [
+        {
+          "name": "type",
+          "type": "integer",
+          "doc": "0 music, 1 effects, 2 advisor, 3 voices, 4 interface, 5 movies, 6 voice chat, 7 master."
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "doc": "Rounded to a whole number."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::set_volume",
+        "address": "0xcdc9e0"
+      }
+    },
+    {
+      "name": "show_objective",
+      "summary": "Shows an objective on the screen.",
+      "params": [
+        {
+          "name": "objective_key",
+          "type": "string",
+          "doc": "Key from the `scripted_objectives` table."
+        },
+        {
+          "name": "duration_ms?",
+          "type": "number",
+          "doc": "Default 5000."
+        },
+        {
+          "name": "fade_ms?",
+          "type": "number",
+          "doc": "Default 2000."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Takes one or three arguments; two raise a Lua error.",
+        "An unknown key shows an empty text."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::show_objective",
+        "address": "0xcdcbe0"
+      }
+    },
+    {
+      "name": "start_lighting_environment_cross_fade",
+      "summary": "Starts a cross-fade of the lighting.",
+      "params": [
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::start_lighting_environment_cross_fade",
+        "address": "0xcdc2d0"
+      }
+    },
+    {
+      "name": "start_terrain_effect",
+      "summary": "Starts a named effect placed on the map.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::start_terrain_effect",
+        "address": "0xcdc2b0"
+      }
+    },
+    {
+      "name": "steal_escape_key",
+      "summary": "Takes the Escape key from the game, so that it does not open the menu. The game calls your global function Esc_Key_Pressed() instead.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::steal_escape_key",
+        "address": "0xcdca90"
+      }
+    },
+    {
+      "name": "steal_input_focus",
+      "summary": "Takes the shortcuts and the interface away from the player. Pause and the Escape menu still work.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::steal_input_focus",
+        "address": "0xcdcaf0"
+      }
+    },
+    {
+      "name": "stop_cindy_playback",
+      "summary": "Stops a cinematic scene.",
+      "params": [
+        {
+          "name": "clear_scenes?",
+          "type": "boolean",
+          "doc": "Remove its animated scenes. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::stop_cindy_playback",
+        "address": "0xcdc0e0"
+      }
+    },
+    {
+      "name": "stop_cindy_playback_no_camera",
+      "summary": "Stops a scene started with cindy_playback_no_camera().",
+      "params": [
+        {
+          "name": "clear_scenes?",
+          "type": "boolean",
+          "doc": "Remove its animated scenes. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::stop_cindy_playback_no_camera",
+        "address": "0xcdc100"
+      }
+    },
+    {
+      "name": "stop_music",
+      "summary": "Stops the music.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::stop_music",
+        "address": "0xcdc8a0"
+      }
+    },
+    {
+      "name": "stop_music_custom_fade",
+      "summary": "Stops the music with a fade.",
+      "params": [
+        {
+          "name": "fade_time",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::stop_music_custom_fade",
+        "address": "0xcdc910"
+      }
+    },
+    {
+      "name": "stop_terrain_effect",
+      "summary": "Stops an effect started with start_terrain_effect().",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::stop_terrain_effect",
+        "address": "0xcdc2f0"
+      }
+    },
+    {
+      "name": "subtitles",
+      "summary": "The subtitles.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.subtitles",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::subtitles",
+        "address": "0xcdbd50"
+      }
+    },
+    {
+      "name": "suppress_unit_musicians",
+      "summary": "Silences the musicians of the units.",
+      "params": [
+        {
+          "name": "suppress",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::suppress_unit_musicians",
+        "address": "0xcdc500"
+      }
+    },
+    {
+      "name": "suppress_unit_voices",
+      "summary": "Silences the voices of the units.",
+      "params": [
+        {
+          "name": "suppress",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::suppress_unit_voices",
+        "address": "0xcdc4a0"
+      }
+    },
+    {
+      "name": "suspend_contextual_advice",
+      "summary": "Pauses or resumes advice about the current situation.",
+      "params": [
+        {
+          "name": "suspend",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::suspend_contextual_advice",
+        "address": "0xcdc110"
+      }
+    },
+    {
+      "name": "trigger_projectile_launch",
+      "summary": "Fires a projectile from one place to another.",
+      "params": [
+        {
+          "name": "projectile_key",
+          "type": "string",
+          "doc": "Key from the `projectiles` table."
+        },
+        {
+          "name": "from",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "to",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown key does nothing."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::trigger_projectile_launch",
+        "address": "0xcdc2a0"
+      }
+    },
+    {
+      "name": "ui_component",
+      "summary": "Finds a part of the interface by name.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "userdata|nil",
+          "doc": "nil if there is no such component. Wrap the result with `UIComponent()` before using it."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::ui_component",
+        "address": "0xcdc490"
+      }
+    },
+    {
+      "name": "unlock_achievement",
+      "summary": "Unlocks an achievement for the player.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::unlock_achievement",
+        "address": "0xcdca20"
+      }
+    },
+    {
+      "name": "unregister_battle_phase_handler",
+      "summary": "Removes the function set with register_battle_phase_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::unregister_battle_phase_handler",
+        "address": "0xcdc020"
+      }
+    },
+    {
+      "name": "unregister_command_handler",
+      "summary": "Removes the function set with register_command_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::unregister_command_handler",
+        "address": "0xcdbf70"
+      }
+    },
+    {
+      "name": "unregister_input_handler",
+      "summary": "Removes the function set with register_input_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::unregister_input_handler",
+        "address": "0xcdbe20"
+      }
+    },
+    {
+      "name": "unregister_timer",
+      "summary": "Stops a timer.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "The name used to register it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error if there is no such timer."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::unregister_timer",
+        "address": "0xcdc0b0"
+      }
+    },
+    {
+      "name": "unregister_unit_selection_handler",
+      "summary": "Removes the function set with register_unit_selection_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::unregister_unit_selection_handler",
+        "address": "0xcdbec0"
+      }
+    },
+    {
+      "name": "vo_finished",
+      "summary": "Meant to tell whether the voice line has ended.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Does not work: it always returns true."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::vo_finished",
+        "address": "0xcdc240"
+      }
+    },
+    {
+      "name": "weather",
+      "summary": "The weather.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.weather",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::weather",
+        "address": "0xcdbd10"
+      }
+    }
+  ]
+}

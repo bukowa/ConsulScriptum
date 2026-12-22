@@ -142,12 +142,18 @@ export default withMermaid(defineConfig({
                 ]
             },
             {
+                text: 'Attila Reference',
+                items: [
+                    { text: 'Campaign API', link: '/reference/attila-campaign-api' },
+                    { text: 'Battle API', link: '/reference/attila-battle-api' },
+                    { text: 'Events', link: '/reference/attila-events' },
+                ]
+            },
+            {
                 text: 'Game Reference',
                 items: [
                     { text: 'Rome II API Reference', link: '/reference/rome2-api' },
                     { text: 'Rome II Event Reference', link: '/reference/rome2-events' },
-                    { text: 'Attila API Reference', link: '/reference/attila-api' },
-                    { text: 'Attila Event Reference', link: '/reference/attila-events' },
                     { text: 'ToB API Reference', link: '/reference/tob-api' },
                     { text: 'ToB Event Reference', link: '/reference/tob-events' },
                 ]

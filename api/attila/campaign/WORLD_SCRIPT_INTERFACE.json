@@ -1,0 +1,161 @@
+{
+  "interface": "WORLD_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "The campaign world: factions, regions, climate and created ancillaries.",
+  "methods": [
+    {
+      "name": "ancillary_exists",
+      "summary": "Whether an ancillary with this key has been created anywhere in the world.",
+      "params": [
+        {
+          "name": "ancillary_key",
+          "type": "string",
+          "doc": "Ancillary key; exact match."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; it is treated as an unknown key."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::ancillary_exists",
+        "address": "0x158a380"
+      }
+    },
+    {
+      "name": "climate_phase_index",
+      "summary": "The index of the current climate phase.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 when the climate has no phases."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::climate_phase_index",
+        "address": "0x158a440"
+      }
+    },
+    {
+      "name": "faction_by_key",
+      "summary": "The faction with the given key.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no faction has this key; check faction_exists() first."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; it is treated as an unknown key.",
+        "An unknown key returns NULL_SCRIPT_INTERFACE; check is_null_interface() before using the result."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::faction_by_key",
+        "address": "0x158a1e0"
+      }
+    },
+    {
+      "name": "faction_exists",
+      "summary": "Whether a faction with the given key exists in the world.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; it is treated as an unknown key."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::faction_exists",
+        "address": "0x158a2c0"
+      }
+    },
+    {
+      "name": "faction_list",
+      "summary": "All factions in the world.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::faction_list",
+        "address": "0x158a090"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0xfbb590"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::model",
+        "address": "0x158a150"
+      }
+    },
+    {
+      "name": "region_manager",
+      "summary": "The region manager, for looking up regions, settlements and slots.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_MANAGER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::WORLD_SCRIPT_INTERFACE::region_manager",
+        "address": "0x158a0d0"
+      }
+    }
+  ]
+}

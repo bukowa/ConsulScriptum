@@ -1,0 +1,158 @@
+{
+  "interface": "BUILDING_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A building in a region slot.",
+  "methods": [
+    {
+      "name": "chain",
+      "summary": "The building's chain key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "\"\" if the building has no chain."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::chain",
+        "address": "0x15931e0"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::faction",
+        "address": "0x1592fa0"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3930"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::model",
+        "address": "0x1592f10"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The building's key (building_levels table).",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "\"\" if the building has no level data."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::name",
+        "address": "0x1593150"
+      }
+    },
+    {
+      "name": "percent_health",
+      "summary": "The building's health in percent (whole number).",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 if the building has no maximum health."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::percent_health",
+        "address": "0x1593310"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the building is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::region",
+        "address": "0x1593030"
+      }
+    },
+    {
+      "name": "slot",
+      "summary": "The region slot that holds the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SLOT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::slot",
+        "address": "0x15930c0"
+      }
+    },
+    {
+      "name": "superchain",
+      "summary": "The building's superchain key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "\"\" if the building has no chain or superchain."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BUILDING_SCRIPT_INTERFACE::superchain",
+        "address": "0x1593270"
+      }
+    }
+  ]
+}

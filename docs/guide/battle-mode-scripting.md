@@ -38,7 +38,7 @@ Battle mode does not work in custom or historical battles, because the game does
 
 ## Example Script
 
-In battle, the global `bm` (battle manager) gives you access to everything on the battlefield. See the [Attila Battle API](../reference/attila-api) for all methods.
+In battle, the global `bm` (battle manager) gives you access to everything on the battlefield. See the [Attila Battle API](../reference/attila-battle-api) for all methods.
 
 This script lists every alliance, army and unit. Run it from [Scriptum](./scriptum-manual):
 

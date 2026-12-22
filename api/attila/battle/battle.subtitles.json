@@ -1,0 +1,185 @@
+{
+  "interface": "battle.subtitles",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "Subtitles shown during the battle. Get it with empire_battle:subtitles(), call begin(), then set_text(), and end_subtitles() when done.",
+  "methods": [
+    {
+      "name": "begin",
+      "summary": "Starts showing subtitles.",
+      "params": [
+        {
+          "name": "alignment",
+          "type": "string",
+          "doc": "`top_left`, `top_right`, `top_centre`, `mid_left`, `mid_right`, `mid_centre`, `bottom_left`, `bottom_right` or `bottom_centre`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name means `bottom_centre`."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::begin",
+        "address": "0xcbdba0"
+      }
+    },
+    {
+      "name": "change_if_borders_drawn",
+      "summary": "Shows or hides the borders around the subtitles.",
+      "params": [
+        {
+          "name": "show",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::change_if_borders_drawn",
+        "address": "0xcbe240"
+      }
+    },
+    {
+      "name": "change_if_top_border_drawn",
+      "summary": "Shows or hides the top border.",
+      "params": [
+        {
+          "name": "show",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::change_if_top_border_drawn",
+        "address": "0xcbe2a0"
+      }
+    },
+    {
+      "name": "clear",
+      "summary": "Clears the subtitles.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::clear",
+        "address": "0xcbde70"
+      }
+    },
+    {
+      "name": "end_subtitles",
+      "summary": "Stops showing subtitles.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::end_subtitles",
+        "address": "0xcbddb0"
+      }
+    },
+    {
+      "name": "push_back_subtitle",
+      "summary": "Adds a subtitle that is shown between two frames.",
+      "params": [
+        {
+          "name": "start_frame",
+          "type": "integer",
+          "doc": ""
+        },
+        {
+          "name": "end_frame",
+          "type": "integer",
+          "doc": ""
+        },
+        {
+          "name": "subtitle_key",
+          "type": "string",
+          "doc": "Key from the `scripted_subtitles` table."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown key adds an empty subtitle."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::push_back_subtitle",
+        "address": "0xcbe0f0"
+      }
+    },
+    {
+      "name": "push_back_subtitle_entry",
+      "summary": "Meant to add a subtitle.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing: it only checks that it got three arguments. Use push_back_subtitle()."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::push_back_subtitle_entry",
+        "address": "0xcbe0c0"
+      }
+    },
+    {
+      "name": "read_subtitles_file",
+      "summary": "Loads subtitles from a file.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Whether the file was read."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::read_subtitles_file",
+        "address": "0xcbdb20"
+      }
+    },
+    {
+      "name": "set_alignment",
+      "summary": "Moves the subtitles to another part of the screen.",
+      "params": [
+        {
+          "name": "alignment",
+          "type": "string",
+          "doc": "`top_left`, `top_right`, `top_centre`, `mid_left`, `mid_right`, `mid_centre`, `bottom_left`, `bottom_right` or `bottom_centre`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name sets an invalid alignment without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::set_alignment",
+        "address": "0xcbdfb0"
+      }
+    },
+    {
+      "name": "set_text",
+      "summary": "Shows a text right away.",
+      "params": [
+        {
+          "name": "subtitle_key",
+          "type": "string",
+          "doc": "Key from the `scripted_subtitles` table."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown key shows an empty text."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SUBTITLES::set_text",
+        "address": "0xcbde90"
+      }
+    }
+  ]
+}

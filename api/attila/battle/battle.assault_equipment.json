@@ -1,0 +1,48 @@
+{
+  "interface": "battle.assault_equipment",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "The siege vehicles on the battlefield. Get it with empire_battle:assault_equipment().",
+  "methods": [
+    {
+      "name": "vehicle_count",
+      "summary": "Number of vehicles.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ASSAULT_EQUIPMENT::vehicle_count",
+        "address": "0xd463c0"
+      }
+    },
+    {
+      "name": "vehicle_item",
+      "summary": "The vehicle at a 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to vehicle_count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.vehicle",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ASSAULT_EQUIPMENT::vehicle_item",
+        "address": "0xd463f0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "interface": "battle.buildings",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "The buildings on the battlefield. Get it with empire_battle:buildings().",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of buildings that have a script id.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_BUILDINGS::count",
+        "address": "0xcb1270"
+      }
+    },
+    {
+      "name": "garrisonable_count",
+      "summary": "Number of buildings that units can occupy.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_BUILDINGS::garrisonable_count",
+        "address": "0xcb1360"
+      }
+    },
+    {
+      "name": "garrisonable_item",
+      "summary": "A building that units can occupy, by its 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to garrisonable_count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.building",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_BUILDINGS::garrisonable_item",
+        "address": "0xcb13c0"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "A building by its 1-based script id.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.building",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_BUILDINGS::item",
+        "address": "0xcb12d0"
+      }
+    }
+  ]
+}
