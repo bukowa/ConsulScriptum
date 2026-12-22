@@ -1,3 +1,8 @@
+---
+title: "Rome II Campaign Lua API"
+description: "List of the Lua methods available to campaign scripts in Total War: Rome II, by interface: GAME, factions, characters, regions, armies."
+---
+
 # Rome II API Reference
 
 This is an automated API reference generated from the engine dump logs for Rome II.

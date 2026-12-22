@@ -150,10 +150,15 @@ export default withMermaid(defineConfig({
                 ]
             },
             {
+                text: 'Rome II Reference',
+                items: [
+                    { text: 'Campaign API', link: '/reference/rome2-api' },
+                    { text: 'Events', link: '/reference/rome2-events' },
+                ]
+            },
+            {
                 text: 'Game Reference',
                 items: [
-                    { text: 'Rome II API Reference', link: '/reference/rome2-api' },
-                    { text: 'Rome II Event Reference', link: '/reference/rome2-events' },
                     { text: 'ToB API Reference', link: '/reference/tob-api' },
                     { text: 'ToB Event Reference', link: '/reference/tob-events' },
                 ]
