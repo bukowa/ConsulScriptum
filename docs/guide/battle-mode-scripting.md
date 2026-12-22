@@ -1,44 +1,46 @@
+---
+title: "Battle Mode"
+description: "Open the Consul console in Total War battles in Rome II, Attila and ToB, and run Lua on the battlefield."
+---
+
 # Battle mode
 
-By default, the ConsulScriptum interface is not available in battle in **Rome II** and **Attila** because the game does not load the campaign scripting and UI interfaces during tactical sessions. However, **Total War Saga: ToB** supports the console in battle natively.
+Consul also works in battles, in all three games. The console, Scriptum and your own Lua code are available there just like in the campaign.
+
+## How to enable
+
+Consul works in a battle only if the battle has a battle script. Without one the game does not provide `UIComponent`, so Consul cannot show its window or console. **ToB** has one in every battle. **Rome II** and **Attila** have none in a normal battle, so you first tell the game to use Consul's:
 
 :::tabs key:game
-== ToB
-The console works **out of the box** in *Thrones of Britannia*. Because the game makes the battle scripting API available by default in campaign battles, no workarounds are required. Simply open the console as you would in the campaign using your toggle key.
-
 == Rome II & Attila
-In these games, you must use an experimental workaround to force the game to load the console interfaces via a custom battlefield override.
+1. **Load a campaign.**
+2. **Run the command** in the console:
+   ```bash
+   /use_in_battle
+   ```
+3. **Start a battle** from the campaign. The Consul window is available in this battle and all later ones.
 
-### How to Enable
-1.  **Go into a Campaign.**
-2.  **Run the Command**:
-    ```bash
-    /use_in_battle
-    ```
-3.  **Confirm**: You should see a message confirming that battle mode is enabled for **all subsequent campaign battles**.
-4.  **Start Battle**: Enter any campaign battle. The ConsulScriptum window will now be available.
+Run the same command again to turn battle mode off.
 
-> [!TIP] Toggling Off
-> The `/use_in_battle` command is a toggle. Run it again from a campaign session to disable the console in battles.
+== ToB
+Battle mode is always on. Open the console in battle with your usual toggle key.
 :::
 
 ## Performance & Constraints
 
-::: warning Performance Impact (Rome II & Attila)
-For Rome II and Attila, using the `/use_in_battle` workaround forces the game to load additional scripting and UI interfaces. This triggers a large number of internal events (e.g., events for every missile particle hit), which **may potentially slow down performance during intense battles**. If you experience lag, it is recommended to toggle battle mode off.
-
-**Note for ToB**: This warning does not apply to *Thrones of Britannia*, as the console is native and does not require the workaround overhead.
+::: warning Performance impact (Rome II & Attila)
+Battle mode makes the game load its battle scripting interface and send it events such as every missile hit. This can lower performance in large battles. Turn battle mode off when you do not need it.
 :::
 
-::: warning Campaign Sessions Only (Rome II & Attila)
-The `/use_in_battle` workaround for Rome II/Attila **only works within an active campaign session**. It cannot be used to enable the console for Custom Battles or Historical Battles launched from the main menu.
-
-For more technical details on why these restrictions exist, see [Technical Limitations](./technical-limitations#battle-mode).
+::: warning Campaign battles only (Rome II & Attila)
+Battle mode does not work in custom or historical battles, because the game does not load the scripting interface there. See [Technical Limitations](./technical-limitations#battle-mode).
 :::
 
-## Example Script: Battle Mode
+## Example Script
 
-The `bm` (Battle Manager) object is globally available when running scripts in battle. The following script is compatible with both **Rome II**, **Attila**, **ToB** and showcases how to iterate through all alliances and units currently on the field:
+In battle, the global `bm` (battle manager) gives you access to everything on the battlefield. See the [Attila Battle API](../reference/attila-api) for all methods.
+
+This script lists every alliance, army and unit. Run it from [Scriptum](./scriptum-manual):
 
 ```lua
 -- clear the console output for a nice view
@@ -82,6 +84,10 @@ for i = 1, bm:alliances():count() do
     end
 end
 ```
+
+## Custom battle scripts
+
+To start your own code automatically in every battle, for example from a mod, see [Custom battle scripts](./custom-battle-scripts). It also explains what battle mode changes in the game.
 
 ## Video Tutorial (Rome II Example)
 

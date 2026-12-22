@@ -42,7 +42,7 @@ Never implement a feature for just one game (e.g., "Rome 2 only") unless the und
 ### Execution Modes (`Frontend`, `Campaign`, `Battle`)
 Code runs across three modes (`consul.env.mode`: `2` = Frontend, `1` = Campaign, `0` = Battle):
 - **Campaign (`consul._game()`):** Never `require("lua_scripts.EpisodicScripting")` at file load — it breaks campaign script initialization. Access `scripting.game_interface` via `consul._game()` (or `consul.game.*` helpers), which returns `nil` outside Campaign.
-- **Battle (`consul.is_in_battle_script == true`):** Campaign interfaces do not exist; use `consul.bm` (`battle_manager`). Defer any UI-triggered Lua execution in Battle via `consul.bm:register_singleshot_timer("<global_fn>", 0)`. Battle bootstrap differs by title (`src/consul/consul_battle.lua` in Rome II/Attila vs `src/script/default_battle/battle_start.lua` in ToB).
+- **Battle (`consul.is_in_battle_script == true`):** Campaign interfaces do not exist; use `consul.bm` (`battle_manager`). Defer any UI-triggered Lua execution in Battle via `consul.bm:register_singleshot_timer("<global_fn>", 0)`. Battle bootstrap differs by title (`src/consul/consul_battle.lua` in Rome II/Attila vs `src/script/default_battle/battle_start.lua` in ToB). See `.agents/docs/battle-lua-lifecycle.md` before changing battle code.
 
 ### Nil-Safety, Crash Landmines & Lua API Differences
 - **Guard nullable engine lookups:** Functions such as `scripts2.played_faction()`, `consul._game()`, and `consul.ui.find(...)` can return `nil` during spectator mode, autorun tests, frontend screens, or early UI initialization. Always check for `nil`, log a warning (`log:warn(...)`), and return cleanly instead of indexing `nil`.

@@ -115,7 +115,6 @@ export default withMermaid(defineConfig({
                     {text: 'Debugging The World', link: '/guide/debugging-the-world'},
                     {text: 'Debugging The UI', link: '/guide/debugging-the-ui'},
                     {text: 'HTML UI Debugger', link: '/guide/html-ui-debugger'},
-                    {text: 'Scripting Manual', link: '/guide/scripting-manual'},
                     {text: 'Battle mode', link: '/guide/battle-mode-scripting'},
                     {text: 'Tips & Tricks', link: '/guide/tips-and-tricks'},
                 ]
@@ -133,6 +132,13 @@ export default withMermaid(defineConfig({
                     {text: 'Consul API', link: '/reference/internal-lua-api'},
                     {text: 'Consul scripts', link: '/reference/consul-scripts-reference'},
                     {text: 'Console commands', link: '/reference/console-commands'},
+                ]
+            },
+            {
+                text: 'Game Scripting',
+                items: [
+                    {text: 'Scripting Manual', link: '/guide/scripting-manual'},
+                    {text: 'Custom battle scripts', link: '/guide/custom-battle-scripts'},
                 ]
             },
             {
