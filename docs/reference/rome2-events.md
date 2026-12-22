@@ -1,11 +1,14 @@
 ---
-title: "Rome II Lua Events"
+title: "Total War: Rome 2 Lua Events List"
+titleTemplate: false
 description: "All script events of Total War: Rome II and the values each one passes to your Lua function."
 pageClass: engine-api
 outline: [2, 3]
 ---
 
 # Rome II Event Reference {#top}
+
+The same page for other games: [Attila](./attila-events) · [Thrones of Britannia](./tob-events).
 
 The events the game can report to your script, and what it hands to your function in `context`.
 
@@ -290,7 +293,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A faction has gained an effect bundle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -301,7 +304,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A new campaign game is being started and the first tick is just being done - not triggered when processing startpos. Guarantees UI is open.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -312,7 +315,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>First tick after a game was started or loaded.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -367,7 +370,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A new campaign game is being started - called exactly once during a campaign, when it is created for the first time - NOT called when loading, NOT called when processing startpos.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -421,7 +424,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A game is being started or loaded, at this point the most vital parts of the game are initialized.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#world-script-interface"><strong>context:world()</strong> (<em>WORLD</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -436,7 +439,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has attacked an ally.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:target_faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:target_faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -447,7 +450,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has become faction leader.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -458,7 +461,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character besieges a settlement.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -469,7 +472,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character successfully blockades a port.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -480,7 +483,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character successfully broke a port blockade.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -491,7 +494,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A building has been completed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -513,7 +516,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character was given the opportunity to liberate a region.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -524,7 +527,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has performed an agent action against a character.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:ability()</strong> (<em>string</em>) – The ability key.<br><strong>context:attribute()</strong> (<em>string</em>) – The attribute key.<br><strong>context:mission_result_critial_failure()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_critial_success()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_opportune_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_success()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:ability()</strong> (<em>string</em>) – The ability key.<br><strong>context:attribute()</strong> (<em>string</em>) – The attribute key.<br><strong>context:mission_result_critial_failure()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_critial_success()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_opportune_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_success()</strong> (<em>boolean</em>)</td></tr></tbody></table>
 </div>
 
 </div>
@@ -535,7 +538,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has come of age.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -546,7 +549,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character took part in a battle and didn't die.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#pending-battle-script-interface"><strong>context:pending_battle()</strong> (<em>PENDING_BATTLE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#pending-battle-script-interface"><strong>context:pending_battle()</strong> (<em>PENDING_BATTLE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -557,7 +560,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is created.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -579,7 +582,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is discovered.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -590,7 +593,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character disembarks a navy.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -601,7 +604,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character embarks on a navy.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -612,7 +615,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character ends its movement in a position where it will suffer attrition.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -623,7 +626,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character enters a garrison (settlement, slot or fort).</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -634,7 +637,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Research completed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -645,7 +648,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character's immediate family member has died.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:relationship()</strong> (<em>string</em>) – How the dead character was related.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:relationship()</strong> (<em>string</em>) – How the dead character was related.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -656,7 +659,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has performed an agent action against a garrison.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a><br><strong>context:ability()</strong> (<em>string</em>) – The ability key.<br><strong>context:attribute()</strong> (<em>string</em>) – The attribute key.<br><strong>context:mission_result_critial_failure()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_critial_success()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_opportune_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_success()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a><br><strong>context:ability()</strong> (<em>string</em>) – The ability key.<br><strong>context:attribute()</strong> (<em>string</em>) – The attribute key.<br><strong>context:mission_result_critial_failure()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_critial_success()</strong> (<em>boolean</em>) – The game spells it <code>critial</code>.<br><strong>context:mission_result_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_opportune_failure()</strong> (<em>boolean</em>)<br><strong>context:mission_result_success()</strong> (<em>boolean</em>)</td></tr></tbody></table>
 </div>
 
 </div>
@@ -667,7 +670,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character took part in a battle as a general and died.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -689,7 +692,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character leaves a garrison (settlement, slot or fort).</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -700,7 +703,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character loots a settlement.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -722,7 +725,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a military force is assigned a tradition point.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#military-force-script-interface"><strong>context:region()</strong> (<em>MILITARY_FORCE</em>)</a> – The game calls it <code>region</code>, but you get the army.<br><strong>context:tradition_point_spent_on()</strong> (<em>string</em>) – The tradition.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#military-force-script-interface"><strong>context:region()</strong> (<em>MILITARY_FORCE</em>)</a> – The game calls it <code>region</code>, but you get the army.<br><strong>context:tradition_point_spent_on()</strong> (<em>string</em>) – The tradition.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -733,7 +736,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character took part in a battle as a secondary general and didn't die.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -744,7 +747,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when an agent ends turn in a settlement or army.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -755,7 +758,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character performs a political action.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:political_action()</strong> (<em>string</em>) – The political action.<br><strong>context:repetition()</strong> (<em>number</em>)</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:political_action()</strong> (<em>string</em>) – The political action.<br><strong>context:repetition()</strong> (<em>number</em>)</td></tr></tbody></table>
 </div>
 
 </div>
@@ -766,7 +769,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is married politically.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:spouse()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:spouse()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -777,7 +780,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is adopted.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -788,7 +791,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is assassinated.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -799,7 +802,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is bribed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -810,7 +813,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is divorced politically.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:spouse()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:spouse()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -821,7 +824,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Embezzle Funds political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -832,7 +835,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Entice political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -843,7 +846,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Flirt political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -854,7 +857,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Gather Support political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -865,7 +868,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Insult political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -876,7 +879,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Organize Games political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:province()</strong> (<em>string</em>) – The province key.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:province()</strong> (<em>string</em>) – The province key.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -887,7 +890,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Party Provoke political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -898,7 +901,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Party Purge political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -909,7 +912,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Party Secure Loyalty political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -920,7 +923,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Praise political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -931,7 +934,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is promoted.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:get_trait_level()</strong> (<em>number</em>) – The trait level.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:get_trait_level()</strong> (<em>number</em>) – The trait level.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -942,7 +945,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Provoke political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -953,7 +956,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when rumours are spread about a character.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -964,7 +967,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Secure Loyalty political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -975,7 +978,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Send Diplomat political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:destination_faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:destination_faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -986,7 +989,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Send Emissary political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:province()</strong> (<em>string</em>) – The province key.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:province()</strong> (<em>string</em>) – The province key.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -997,7 +1000,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when Send Gift political action executed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1008,7 +1011,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character commits suicide.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1019,7 +1022,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Occurs when a user selects to enslave prisoners after a battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1030,7 +1033,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Occurs when a user selects to release prisoners after a battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1041,7 +1044,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Occurs when a user selects to slaughter prisoners after a battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1063,7 +1066,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character ranks up.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1096,7 +1099,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is selected.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1129,7 +1132,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character has a skill point allocated.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:skill_point_spent_on()</strong> (<em>string</em>) – The skill.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><strong>context:skill_point_spent_on()</strong> (<em>string</em>) – The skill.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1140,7 +1143,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired for every character at the end of their turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1151,7 +1154,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired for every character at the start of their turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1184,7 +1187,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A tax rate in a governorship has changed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1227,7 +1230,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character is successfully unhidden by script.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1238,7 +1241,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character could not be unhidden by script.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1253,7 +1256,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A clan has become a vassal.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1264,7 +1267,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Faction about to end its turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1275,7 +1278,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a faction loses a battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1286,7 +1289,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a faction wins a battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1297,7 +1300,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A faction has liberated another faction.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:liberating_character()</strong> (<em>CHARACTER</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:liberating_character()</strong> (<em>CHARACTER</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1308,7 +1311,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A faction has become world leader.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1319,7 +1322,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Faction begins its Normal turn phase.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1330,7 +1333,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A faction has captured the world capital.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1341,7 +1344,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when civil war in faction ends.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1352,7 +1355,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A faction encounters another faction.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:other_faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:other_faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1363,7 +1366,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Faction fame has gone up a level.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1374,7 +1377,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>The faction's government type has changed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1385,7 +1388,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>War has been declared.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1407,7 +1410,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A peace treaty has been signed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1418,7 +1421,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a custom scripted action must be executed for a particular politics government type.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context:action_key()</strong> (<em>string</em>) – The action key.<br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context:action_key()</strong> (<em>string</em>) – The action key.<br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1429,7 +1432,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when politics government type has changed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1440,7 +1443,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Faction starts the round.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1451,7 +1454,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when secession in faction ends.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1462,7 +1465,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A faction subjugates another faction.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:other_faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:other_faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1473,7 +1476,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Faction ends its turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1484,7 +1487,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Faction starts its turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1506,7 +1509,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>The faction is about to go bankrupt.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1517,7 +1520,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fires when a user performs a positive diplomatic action.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:proposer()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:recipient()</strong> (<em>FACTION</em>)</a><br><strong>context:is_alliance()</strong> (<em>boolean</em>)<br><strong>context:is_military_access()</strong> (<em>boolean</em>)<br><strong>context:is_peace_treaty()</strong> (<em>boolean</em>)<br><strong>context:is_trade_agreement()</strong> (<em>boolean</em>)</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:proposer()</strong> (<em>FACTION</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:recipient()</strong> (<em>FACTION</em>)</a><br><strong>context:is_alliance()</strong> (<em>boolean</em>)<br><strong>context:is_military_access()</strong> (<em>boolean</em>)<br><strong>context:is_peace_treaty()</strong> (<em>boolean</em>)<br><strong>context:is_trade_agreement()</strong> (<em>boolean</em>)</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1528,7 +1531,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Research has been completed in this slot.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1539,7 +1542,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Research has been started.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1550,7 +1553,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has raided a sea trade route.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1561,7 +1564,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character enters a trade node and establishes a trade route.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1572,7 +1575,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A trade route has been established with this faction.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a><br><strong>context.string</strong> (<em>string</em>) – The faction key (<code>rebels</code> for rebels).</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1587,7 +1590,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A building has been completed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#building-script-interface"><strong>context:building()</strong> (<em>BUILDING</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#building-script-interface"><strong>context:building()</strong> (<em>BUILDING</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1598,7 +1601,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when the player adds a building to the queue.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1609,7 +1612,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A building is damaged.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1619,7 +1622,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 ### GarrisonAttackedEvent {#garrisonattackedevent}
 
 <div class="api-body">
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1629,7 +1632,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 ### GarrisonOccupiedEvent {#garrisonoccupiedevent}
 
 <div class="api-body">
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1662,7 +1665,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a region changes faction.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1673,7 +1676,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Region gained a development point.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1739,7 +1742,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Region ends its turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1750,7 +1753,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Region starts its turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#region-script-interface"><strong>context:region()</strong> (<em>REGION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1772,7 +1775,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when the player selects a settlement on the map.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1794,7 +1797,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>The start of round for this slot.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#slot-script-interface"><strong>context:region_slot()</strong> (<em>SLOT</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#slot-script-interface"><strong>context:region_slot()</strong> (<em>SLOT</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1805,7 +1808,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when the player selects a settlement slot on the map.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#garrison-residence-script-interface"><strong>context:garrison_residence()</strong> (<em>GARRISON_RESIDENCE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1816,7 +1819,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>The start of turn for this slot.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#slot-script-interface"><strong>context:region_slot()</strong> (<em>SLOT</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#slot-script-interface"><strong>context:region_slot()</strong> (<em>SLOT</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1875,7 +1878,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Two campaign armies merge.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a><br><a href="./rome2-campaign-api#character-script-interface"><strong>context:target_character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1908,7 +1911,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fired when a character's military force changes stance.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#military-force-script-interface"><strong>context:military_force()</strong> (<em>MILITARY_FORCE</em>)</a><br><strong>context:stance_adopted()</strong> (<em>number</em>) – The stance.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#military-force-script-interface"><strong>context:military_force()</strong> (<em>MILITARY_FORCE</em>)</a><br><strong>context:stance_adopted()</strong> (<em>number</em>) – The stance.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -1919,7 +1922,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A general can move no more.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1930,7 +1933,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A character has been issued a movement that will take more than one turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#character-script-interface"><strong>context:character()</strong> (<em>CHARACTER</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1952,7 +1955,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A unit has completed the battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1963,7 +1966,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A unit has been created.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1985,7 +1988,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A unit is trained.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -1996,7 +1999,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A unit has ended its turn.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#unit-script-interface"><strong>context:unit()</strong> (<em>UNIT</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2032,7 +2035,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A mission has been cancelled - ie is no longer viable.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2043,7 +2046,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>The player has failed a mission.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2054,7 +2057,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A mission has been issued to the player.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2065,7 +2068,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A mission only has a quarter of its time left before it's too late to complete it.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2076,7 +2079,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A mission has been successfully completed.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:campaign_model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-campaign-api#faction-script-interface"><strong>context:faction()</strong> (<em>FACTION</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2344,7 +2347,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Events fired from Historic battle, will send the name of next battle to be played.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the battle.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the battle.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2355,7 +2358,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>A battle is about to occur.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-api#pending-battle-script-interface"><strong>context:pending_battle()</strong> (<em>PENDING_BATTLE</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><a href="./rome2-campaign-api#model-script-interface"><strong>context:model()</strong> (<em>MODEL</em>)</a><br><a href="./rome2-campaign-api#pending-battle-script-interface"><strong>context:pending_battle()</strong> (<em>PENDING_BATTLE</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2466,7 +2469,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggered when a user clicks on any component.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2477,7 +2480,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggered when a user mouses over any component.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2488,7 +2491,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggered when a user releases the left button after dragging an item.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2532,7 +2535,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when we change screens in the frontend.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the screen.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the screen.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2598,7 +2601,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is closed by the user in battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2609,7 +2612,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is closed by the user in the campaign game.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2620,7 +2623,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is opened by the user in battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2631,7 +2634,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is opened by the user in the campaign game.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2686,7 +2689,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fires when the UI is first created.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI.<br><a href="./rome2-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>

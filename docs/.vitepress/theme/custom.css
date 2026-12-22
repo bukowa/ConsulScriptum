@@ -1199,6 +1199,40 @@ html[data-game='Attila'] .cs-game-rome2-only {
   color: var(--cs-text-muted);
 }
 
+/* Overview of a game's references */
+.api-parts {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.vp-doc .api-parts a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--cs-bg-card);
+  text-decoration: none;
+}
+
+.vp-doc .api-parts a:hover {
+  border-color: var(--cs-gold-light);
+}
+
+.api-parts strong {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  color: var(--cs-gold-light);
+}
+
+.api-parts span {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--cs-text-primary);
+}
+
 /* Interfaces known only by name */
 .api-methods.names {
   display: grid;

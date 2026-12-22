@@ -1,6 +1,7 @@
 ---
-title: "Thrones of Britannia Campaign Lua API"
-description: "Total War Saga: Thrones of Britannia campaign scripting reference for modders: every Lua method of GAME, FACTION, CHARACTER, REGION and more, with arguments, return values and pitfalls."
+title: "Total War: Thrones of Britannia Campaign Lua API Reference"
+titleTemplate: false
+description: "Total War Saga: Thrones of Britannia campaign scripting for modders: every Lua method of GAME, FACTION, CHARACTER, REGION and more, with arguments, return values and pitfalls."
 pageClass: engine-api
 outline: [2, 3]
 ---
@@ -8,6 +9,8 @@ outline: [2, 3]
 # Thrones of Britannia Campaign API Reference {#top}
 
 The Lua API of the Thrones of Britannia campaign, read from the game's own code: arguments, return values and the cases where a method does nothing or can crash the game. Use search (Ctrl+K) to jump to a method.
+
+The same page for other games: [Rome II](./rome2-campaign-api) · [Attila](./attila-campaign-api).
 
 ::: warning Reverse-engineered, not official
 These descriptions come from reading the game's compiled code, not from Creative Assembly documentation. They can be wrong. Test anything you depend on in game, especially the notes on crashes and edge cases.

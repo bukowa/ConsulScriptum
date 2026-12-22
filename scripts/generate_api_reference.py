@@ -1,6 +1,6 @@
 """Generate a game's engine API reference (markdown) and LuaLS stubs.
 
-With an api dir, <output_md> is an index and the reference goes next to it, one page per mode
+With an api dir, <output_md> is a short overview and the reference goes next to it, one page per mode
 (<game>-campaign-api.md, <game>-battle-api.md): an index of interfaces, then each interface with its methods.
 Interfaces annotated in api/<game>/<mode>/<INTERFACE>.json (docs/plans/engine-api.md) get arguments,
 return values, pitfalls and their evidence; the others list the method names from the engine dump. Without an api dir, writes the single names-only page.
@@ -155,12 +155,26 @@ WARNING = (
 )
 
 
-def series(game_name):
-    return "Total War Saga" if game_name == "Thrones of Britannia" else "Total War"
+# What people type into a search engine; the pages themselves say "Rome II".
+SEARCH_NAMES = {
+    "Rome II": "Total War: Rome 2",
+    "Attila": "Total War: Attila",
+    "Thrones of Britannia": "Total War: Thrones of Britannia",
+}
+SLUGS = {"Rome II": "rome2", "Attila": "attila", "Thrones of Britannia": "tob"}
+
+
+def full_name(game_name):
+    return f"{'Total War Saga' if game_name == 'Thrones of Britannia' else 'Total War'}: {game_name}"
+
+
+def other_games(game_name, page):
+    links = " · ".join(f"[{name}](./{slug}-{page})" for name, slug in SLUGS.items() if name != game_name)
+    return f"The same page for other games: {links}.\n\n"
 
 
 def front_matter(title, description, extra=""):
-    return f'---\ntitle: "{title}"\ndescription: "{description}"\n{extra}---\n\n'
+    return f'---\ntitle: "{title}"\ntitleTemplate: false\ndescription: "{description}"\n{extra}---\n\n'
 
 
 def generate_page(tables, annotated, game_name, mode, output_file):
@@ -170,15 +184,15 @@ def generate_page(tables, annotated, game_name, mode, output_file):
     examples = ", ".join(short_name(n) for n in PAGE_EXAMPLES[mode])
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
-            f"{game_name} {mode.capitalize()} Lua API",
-            f"{series(game_name)}: {game_name} {mode} scripting reference for modders: every Lua method of {examples} and more, "
+            f"{SEARCH_NAMES[game_name]} {mode.capitalize()} Lua API Reference",
+            f"{full_name(game_name)} {mode} scripting for modders: every Lua method of {examples} and more, "
             "with arguments, return values and pitfalls.",
             "pageClass: engine-api\noutline: [2, 3]\n"))
         f.write(f"# {game_name} {mode.capitalize()} API Reference {{#top}}\n\n")
         f.write(
             f"The Lua API of the {game_name} {mode}, read from the game's own code: arguments, return values "
             "and the cases where a method does nothing or can crash the game. "
-            "Use search (Ctrl+K) to jump to a method.\n\n" + INTRO[mode] + WARNING
+            "Use search (Ctrl+K) to jump to a method.\n\n" + other_games(game_name, f"{mode}-api") + INTRO[mode] + WARNING
         )
         for title, members in group_interfaces(names, mode):
             f.write(f'<p class="api-group">{title}</p>\n<div class="api-index">\n')
@@ -193,12 +207,13 @@ def generate_page(tables, annotated, game_name, mode, output_file):
 
 
 def generate_hub(game_name, output_file):
-    """The page that lists a game's references. It was once the whole reference, so links to its sections are sent on."""
-    slug = os.path.basename(output_file).removesuffix("-api.md")
+    """The overview of a game's references. It was once the whole reference, so links to its sections are sent on."""
+    slug = SLUGS[game_name]
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
-            f"{game_name} Lua API and Events",
-            f"Lua scripting reference for {series(game_name)}: {game_name} mods: the campaign API, the battle API and the events."))
+            f"{SEARCH_NAMES[game_name]} Lua API Reference",
+            f"Lua API reference for {full_name(game_name)} mods: every campaign and battle method and every event, "
+            "with arguments, return values and pitfalls."))
         f.write(f"""<script setup>
 import {{ onMounted }} from 'vue'
 import {{ useRouter }} from 'vitepress'
@@ -214,17 +229,24 @@ onMounted(() => {{
 
 # {game_name} API Reference
 
-- [Campaign API](./{slug}-campaign-api): factions, characters, armies, regions and the `GAME` interface that changes them.
-- [Battle API](./{slug}-battle-api): units, orders, camera, timers and everything else on the battlefield.
-- [Events](./{slug}-events): what the game reports to your script, and when.
+Everything a Lua script can use in {full_name(game_name)}, with arguments, return values and pitfalls.
 
-New to this? Start with the [Scripting Manual](../guide/scripting-manual), or with [custom battle scripts](../guide/custom-battle-scripts).
+<div class="api-parts">
+<a href="./{slug}-campaign-api"><strong>Campaign API</strong><span>Factions, characters, armies, regions and diplomacy: read their state and change the campaign.</span></a>
+<a href="./{slug}-battle-api"><strong>Battle API</strong><span>Units and their orders, armies, buildings, camera, weather and timers on the battlefield.</span></a>
+<a href="./{slug}-events"><strong>Events</strong><span>What the game reports to your script, such as the start of a turn, and the values it passes.</span></a>
+</div>
+
+{other_games(game_name, "api")}## How to use it
+
+Write your code in a `.lua` file and run it with a click in [Scriptum](../guide/scriptum-manual), without restarting the game.
+New to scripting? Read the [Scripting Manual](../guide/scripting-manual) first.
 """)
 
 
 PAGE_EXAMPLES = {
     "campaign": ["GAME", "FACTION_SCRIPT_INTERFACE", "CHARACTER_SCRIPT_INTERFACE", "REGION_SCRIPT_INTERFACE"],
-    "battle": ["empire_battle", "battle.unit", "battle.unit_controller", "battle.camera"],
+    "battle": ["empire_battle", "battle.unit", "battle.camera"],
 }
 
 INTRO = {

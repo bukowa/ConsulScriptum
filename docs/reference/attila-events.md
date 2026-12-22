@@ -1,11 +1,14 @@
 ---
-title: "Attila Lua Events"
+title: "Total War: Attila Lua Events List"
+titleTemplate: false
 description: "All script events of Total War: Attila and the values each one passes to your Lua function."
 pageClass: engine-api
 outline: [2, 3]
 ---
 
 # Attila Event Reference {#top}
+
+The same page for other games: [Rome II](./rome2-events) · [Thrones of Britannia](./tob-events).
 
 The events the game can report to your script, and what it hands to your function in `context`.
 

@@ -7,11 +7,11 @@ import os
 import re
 import sys
 
-from generate_api_reference import anchor, front_matter, inline_html, short_name
+from generate_api_reference import SEARCH_NAMES, anchor, front_matter, full_name, inline_html, other_games, short_name
 
 GROUPS = ["Campaign and turns", "Characters", "Factions and diplomacy", "Regions and buildings", "Armies and units",
           "Missions and dilemmas", "Battle", "Interface"]
-API_PAGES = {"attila": "attila-campaign-api", "rome2": "rome2-api", "tob": "tob-api"}
+API_PAGES = {"attila": "attila-campaign-api", "rome2": "rome2-campaign-api", "tob": "tob-campaign-api"}
 NEVER_FIRES = "Probably never fires: we found no code in the game that triggers it."
 FIELDS = ("string", "component")
 
@@ -98,13 +98,12 @@ def generate_page(data, game_name, output_file):
     unknown = {e["group"] for e in events} - set(GROUPS)
     if unknown:
         sys.exit(f"[ERROR] unknown groups: {sorted(unknown)}")
-    series = "Total War Saga" if game == "tob" else "Total War"
     groups = [(g, [e for e in events if e["group"] == g]) for g in GROUPS]
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
-        f.write(front_matter(f"{game_name} Lua Events",
-                             f"All script events of {series}: {game_name} and the values each one passes to your Lua function.",
+        f.write(front_matter(f"{SEARCH_NAMES[game_name]} Lua Events List",
+                             f"All script events of {full_name(game_name)} and the values each one passes to your Lua function.",
                              "pageClass: engine-api\noutline: [2, 3]\n"))
-        f.write(f"# {game_name} Event Reference {{#top}}\n\n{INTRO}")
+        f.write(f"# {game_name} Event Reference {{#top}}\n\n{other_games(game_name, 'events')}{INTRO}")
         f.write(f"{NO_TABLE.get(game, NO_TABLE_DEFAULT)}\n\n{FIELD_NOTE}\n\n")
         f.write("Hover over an underlined type for a short explanation. Dimmed names below probably never fire.\n\n")
         for title, members in groups:

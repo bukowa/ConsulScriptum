@@ -1,6 +1,7 @@
 ---
-title: "Thrones of Britannia Battle Lua API"
-description: "Total War Saga: Thrones of Britannia battle scripting reference for modders: every Lua method of empire_battle, battle.unit, battle.unit_controller, battle.camera and more, with arguments, return values and pitfalls."
+title: "Total War: Thrones of Britannia Battle Lua API Reference"
+titleTemplate: false
+description: "Total War Saga: Thrones of Britannia battle scripting for modders: every Lua method of empire_battle, battle.unit, battle.camera and more, with arguments, return values and pitfalls."
 pageClass: engine-api
 outline: [2, 3]
 ---
@@ -8,6 +9,8 @@ outline: [2, 3]
 # Thrones of Britannia Battle API Reference {#top}
 
 The Lua API of the Thrones of Britannia battle, read from the game's own code: arguments, return values and the cases where a method does nothing or can crash the game. Use search (Ctrl+K) to jump to a method.
+
+The same page for other games: [Rome II](./rome2-battle-api) · [Attila](./attila-battle-api).
 
 To run code in a battle, see [Custom battle scripts](../guide/custom-battle-scripts).
 

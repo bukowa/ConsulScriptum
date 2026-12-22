@@ -1,6 +1,7 @@
 ---
-title: "Attila Battle Lua API"
-description: "Total War: Attila battle scripting reference for modders: every Lua method of empire_battle, battle.unit, battle.unit_controller, battle.camera and more, with arguments, return values and pitfalls."
+title: "Total War: Attila Battle Lua API Reference"
+titleTemplate: false
+description: "Total War: Attila battle scripting for modders: every Lua method of empire_battle, battle.unit, battle.camera and more, with arguments, return values and pitfalls."
 pageClass: engine-api
 outline: [2, 3]
 ---
@@ -8,6 +9,8 @@ outline: [2, 3]
 # Attila Battle API Reference {#top}
 
 The Lua API of the Attila battle, read from the game's own code: arguments, return values and the cases where a method does nothing or can crash the game. Use search (Ctrl+K) to jump to a method.
+
+The same page for other games: [Rome II](./rome2-battle-api) · [Thrones of Britannia](./tob-battle-api).
 
 To run code in a battle, see [Custom battle scripts](../guide/custom-battle-scripts).
 
