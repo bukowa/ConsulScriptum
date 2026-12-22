@@ -47,5 +47,7 @@ scripts/generate_api_reference.py     # api/*.json -> docs/reference/<game>-api.
      `context.component`, read from each game's own DLL.
    - Source: `api/<game>/events.json`; `scripts/generate_events_reference.py` makes the pages (part of `make docs-gen`).
    - [ ] Confirm in game with `/consul_debug_events`, which logs every event the game fires, listed or not.
-5. [ ] Rome II and ToB: method presence from their registration tables; the model gets the Attila entry plus the
-   game's pseudocode and writes only the difference (`same` / `differs: ...`).
+5. [ ] Rome II and ToB: method presence from their registration tables; every method shared with Attila is compared
+   with it in the game code, and only the differences are described anew.
+   - [x] ToB: 889 methods. 856 are shared with Attila; 7 of them take other arguments or behave differently, 33 are new.
+   - [ ] Rome II.

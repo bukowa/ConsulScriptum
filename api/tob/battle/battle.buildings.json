@@ -1,0 +1,84 @@
+{
+  "interface": "battle.buildings",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "The buildings on the battlefield. Get it with empire_battle:buildings().",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of buildings that have a script id.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aa980"
+      }
+    },
+    {
+      "name": "garrisonable_count",
+      "summary": "Number of buildings that units can occupy.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aaa20"
+      }
+    },
+    {
+      "name": "garrisonable_item",
+      "summary": "A building that units can occupy, by its 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to garrisonable_count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.building",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101aaa60"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "A building by its 1-based script id.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.building",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101aa9c0"
+      }
+    }
+  ]
+}

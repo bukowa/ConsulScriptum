@@ -252,7 +252,7 @@ The UIComponent methods in the ConsulScriptum API reference are **raw engine dum
 - **Detailed docs (Troy)**: [Troy — UIComponent Documentation](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#)
 
 == ToB
-- **Your game's methods**: [ToB — UIComponent Reference](../reference/tob-api#uicomponent)
+- **Your game's methods**: [ToB — UIComponent Reference](../reference/tob-campaign-api#uicomponent)
 - **Detailed docs (Troy)**: [Troy — UIComponent Documentation](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#)
 
 :::

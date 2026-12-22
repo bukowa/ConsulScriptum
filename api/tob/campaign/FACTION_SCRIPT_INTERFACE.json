@@ -1,0 +1,847 @@
+{
+  "interface": "FACTION_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A faction on the campaign map: its identity, diplomacy, economy, trade, technology, and its characters, armies and regions.",
+  "methods": [
+    {
+      "name": "allied_with",
+      "summary": "Whether this faction is in a defensive or military alliance with another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The other faction (a faction object, not a key)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Takes a faction object, not a faction key: passing a key string returns false without an error.",
+        "Passing another kind of object (e.g. a character) raises a Lua error.",
+        "Always false when either faction is the rebel faction, or when both are the same faction."
+      ],
+      "source": {
+        "address": "0x10813bf0"
+      }
+    },
+    {
+      "name": "ancillary_exists",
+      "summary": "Whether the given ancillary already exists for this faction (used for unique ancillaries).",
+      "params": [
+        {
+          "name": "ancillary",
+          "type": "string",
+          "doc": "Ancillary key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; the check runs with an empty key."
+      ],
+      "source": {
+        "address": "0x10814c60"
+      }
+    },
+    {
+      "name": "at_war",
+      "summary": "Whether the faction is at war with any faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10816770"
+      }
+    },
+    {
+      "name": "at_war_with",
+      "summary": "Whether this faction is at war with another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The other faction (a faction object, not a key)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Takes a faction object, not a faction key: passing a key string returns false without an error.",
+        "Passing another kind of object (e.g. a character) raises a Lua error.",
+        "Always false when either faction is the rebel faction, or when both are the same faction."
+      ],
+      "source": {
+        "address": "0x10816820"
+      }
+    },
+    {
+      "name": "character_list",
+      "summary": "All characters of the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_LIST_SCRIPT_INTERFACE",
+          "doc": "Every character of the faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10821230"
+      }
+    },
+    {
+      "name": "command_queue_index",
+      "summary": "The faction's index number, used to refer to it in campaign commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10824d50"
+      }
+    },
+    {
+      "name": "culture",
+      "summary": "The faction's culture key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Culture key; \"rebels\" for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10827410"
+      }
+    },
+    {
+      "name": "ended_war_this_turn",
+      "summary": "Whether the faction ended a war this turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1082c030"
+      }
+    },
+    {
+      "name": "faction_leader",
+      "summary": "The faction leader.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE for the rebel faction or a faction without a leader."
+        }
+      ],
+      "pitfalls": [
+        "Check has_faction_leader() or is_null_interface() before calling character methods on the result."
+      ],
+      "source": {
+        "address": "0x1082e0c0"
+      }
+    },
+    {
+      "name": "factions_at_war_with",
+      "summary": "The factions this faction is at war with.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction."
+      ],
+      "source": {
+        "address": "0x1082e480"
+      }
+    },
+    {
+      "name": "factions_trading_with",
+      "summary": "The factions this faction trades with.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction."
+      ],
+      "source": {
+        "address": "0x1082e5b0"
+      }
+    },
+    {
+      "name": "has_effect_bundle",
+      "summary": "Whether an effect bundle is active on the faction.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false for an unknown key."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833b10"
+      }
+    },
+    {
+      "name": "has_faction_leader",
+      "summary": "Whether the faction has a leader.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833ba0"
+      }
+    },
+    {
+      "name": "has_food_shortage",
+      "summary": "Whether the faction eats more food than it produces.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833c50"
+      }
+    },
+    {
+      "name": "has_home_region",
+      "summary": "Whether the faction has a home region (capital).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833db0"
+      }
+    },
+    {
+      "name": "has_technology",
+      "summary": "Whether the faction has researched the given technology.",
+      "params": [
+        {
+          "name": "tech_key",
+          "type": "string",
+          "doc": "Technology key (technologies table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "true only if the technology is fully researched."
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key, a wrong argument, and for the rebel faction."
+      ],
+      "source": {
+        "address": "0x10834430"
+      }
+    },
+    {
+      "name": "home_region",
+      "summary": "The faction's home region (capital).",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE if the faction has no home region (e.g. a horde)."
+        }
+      ],
+      "pitfalls": [
+        "Check has_home_region() or is_null_interface() before using the result."
+      ],
+      "source": {
+        "address": "0x10834b10"
+      }
+    },
+    {
+      "name": "imperium_level",
+      "summary": "The faction's imperium level.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10834b60"
+      }
+    },
+    {
+      "name": "is_dead",
+      "summary": "Whether the faction has been destroyed.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837550"
+      }
+    },
+    {
+      "name": "is_horde",
+      "summary": "Whether the faction is a horde.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x108377c0"
+      }
+    },
+    {
+      "name": "is_human",
+      "summary": "Whether the faction is played by a human.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837820"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "is_trading_with",
+      "summary": "Whether this faction has trade rights with another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The other faction (a faction object, not a key)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Takes a faction object, not a faction key: passing a key string returns false without an error.",
+        "Passing another kind of object (e.g. a character) raises a Lua error.",
+        "Always false when either faction is the rebel faction, or when both are the same faction."
+      ],
+      "source": {
+        "address": "0x10837c50"
+      }
+    },
+    {
+      "name": "is_vassal_of",
+      "summary": "Whether the faction is a vassal of another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The possible overlord: a faction object, not a key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false for the rebels, for the faction itself and for a wrong argument."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837d20"
+      }
+    },
+    {
+      "name": "losing_money",
+      "summary": "Whether the faction spent more than it earned, according to the latest turn in its economy history.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Compares regular income with regular spending; one-off income and spending are not counted."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083c950"
+      }
+    },
+    {
+      "name": "mercenary_pool",
+      "summary": "The mercenary units available to the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "table",
+          "doc": "A list that counts from 1. Each item is a table with unit_key, unit_count and chance."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083cf40"
+      }
+    },
+    {
+      "name": "military_force_list",
+      "summary": "All armies and navies of the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083d220"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083d500"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The faction's key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083e530"
+      }
+    },
+    {
+      "name": "num_allies",
+      "summary": "Number of factions this faction is in a defensive or military alliance with.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083fdd0"
+      }
+    },
+    {
+      "name": "num_generals",
+      "summary": "Number of the faction's generals.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Counts characters whose agent type is a general."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10840210"
+      }
+    },
+    {
+      "name": "region_list",
+      "summary": "All regions owned by the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x108487a0"
+      }
+    },
+    {
+      "name": "research_queue_idle",
+      "summary": "Whether the faction is researching nothing while some technology is available to research.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction (it has no technology manager). Skip factions whose name() is \"rebels\"."
+      ],
+      "source": {
+        "address": "0x1084bf80"
+      }
+    },
+    {
+      "name": "sea_trade_route_raided",
+      "summary": "Does nothing: always returns false.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Cannot be used to detect raided sea trade routes."
+      ],
+      "source": {
+        "address": "0x1084e440"
+      }
+    },
+    {
+      "name": "started_war_this_turn",
+      "summary": "Whether the faction started a war this turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x108514a0"
+      }
+    },
+    {
+      "name": "state_religion",
+      "summary": "The faction's state religion key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Religion key, or \"\" if the faction has no state religion."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x108514d0"
+      }
+    },
+    {
+      "name": "state_religion_percentage",
+      "summary": "How widespread the faction's state religion currently is.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 if the faction has no state religion."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10851560"
+      }
+    },
+    {
+      "name": "subculture",
+      "summary": "The faction's subculture key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Subculture key; \"rebels\" for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10852480"
+      }
+    },
+    {
+      "name": "tax_category",
+      "summary": "The faction's tax setting.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "A higher number means higher taxes."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10852f40"
+      }
+    },
+    {
+      "name": "tax_level",
+      "summary": "The faction's average tax rate over its provinces.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Whole number; 0 for the rebel faction or a faction without provinces."
+        }
+      ],
+      "pitfalls": [
+        "Tax-exempt provinces count as 0% in the average, so they pull it down."
+      ],
+      "source": {
+        "address": "0x10852f70"
+      }
+    },
+    {
+      "name": "total_food",
+      "summary": "Food the faction produces minus the food it eats.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Negative when there is a shortage."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10857460"
+      }
+    },
+    {
+      "name": "trade_resource_exists",
+      "summary": "Whether the faction has a trade resource, by producing it or importing it over an international trade route.",
+      "params": [
+        {
+          "name": "resource_key",
+          "type": "string",
+          "doc": "Resource key (resources table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; the check runs with an empty key.",
+        "The key is not checked: an unknown key may give a wrong answer (not confirmed in game).",
+        "A trade route whose starting region has no owner is not handled; the result in that case is not confirmed in game."
+      ],
+      "source": {
+        "address": "0x10859b20"
+      }
+    },
+    {
+      "name": "trade_route_limit_reached",
+      "summary": "Whether the faction has no possible new trade partner.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if at least one faction (not rebels) is at peace with it, has no trade agreement with it yet, and can be reached by a trade route; true otherwise."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction (it has no diplomacy manager). Skip factions whose name() is \"rebels\".",
+        "Despite the name, it does not check a trade route limit; it only looks for a possible new partner."
+      ],
+      "source": {
+        "address": "0x1085a2c0"
+      }
+    },
+    {
+      "name": "trade_ship_not_in_trade_node",
+      "summary": "Whether the faction has an army or fleet that can trade but is not at a trade node.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085a8b0"
+      }
+    },
+    {
+      "name": "trade_value",
+      "summary": "Total current value of the faction's international trade routes.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "A route counts as 0 while a region on it is under siege or one of its ports is blockaded. 0 if the faction has no routes."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085a970"
+      }
+    },
+    {
+      "name": "trade_value_percent",
+      "summary": "Share (in %) of the faction's trade value that comes from routes starting in its own regions.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Raids, sieges and blockades are ignored. 0 if the faction has no routes."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085aa50"
+      }
+    },
+    {
+      "name": "treasury",
+      "summary": "Money in the faction's treasury.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085acd0"
+      }
+    },
+    {
+      "name": "treasury_percent",
+      "summary": "The faction's treasury as a percentage of all factions' money combined.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085ad00"
+      }
+    },
+    {
+      "name": "unused_international_trade_route",
+      "summary": "Whether the faction has a possible new trade partner. The opposite of trade_route_limit_reached().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "true if at least one faction (not rebels) is at peace with it, has no trade agreement with it yet, and can be reached by a trade route."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction (it has no diplomacy manager). Skip factions whose name() is \"rebels\"."
+      ],
+      "source": {
+        "address": "0x1085bfc0"
+      }
+    },
+    {
+      "name": "upkeep_expenditure_percent",
+      "summary": "Army and navy upkeep as a share of all spending, from the latest turn in the economy history.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 if there was no spending."
+        }
+      ],
+      "pitfalls": [
+        "Broken: the division is done on whole numbers, so the result is 0 unless upkeep is all of the spending (then 100). Do not use it as a percentage."
+      ],
+      "source": {
+        "address": "0x1085dd50"
+      }
+    }
+  ]
+}

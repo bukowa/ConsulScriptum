@@ -1,0 +1,113 @@
+{
+  "interface": "battle.commandevent",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "What happened, passed to the functions registered with register_command_handler() and register_battle_phase_handler(). Which values are filled in depends on the event; for a battle phase only get_name() is.",
+  "methods": [
+    {
+      "name": "get_bool1",
+      "summary": "The true/false value of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0a10"
+      }
+    },
+    {
+      "name": "get_building",
+      "summary": "The building of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.building|nil",
+          "doc": "nil if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0ae0"
+      }
+    },
+    {
+      "name": "get_name",
+      "summary": "The name of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b09e0"
+      }
+    },
+    {
+      "name": "get_position",
+      "summary": "The position of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": "(0, 0, 0) if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0a50"
+      }
+    },
+    {
+      "name": "get_ship",
+      "summary": "The ship of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ship|nil",
+          "doc": "nil if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0b50"
+      }
+    },
+    {
+      "name": "get_string1",
+      "summary": "The text value of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Empty if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0b20"
+      }
+    },
+    {
+      "name": "get_unit",
+      "summary": "The unit of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.unit|nil",
+          "doc": "nil if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0a80"
+      }
+    }
+  ]
+}

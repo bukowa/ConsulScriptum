@@ -155,6 +155,10 @@ WARNING = (
 )
 
 
+def series(game_name):
+    return "Total War Saga" if game_name == "Thrones of Britannia" else "Total War"
+
+
 def front_matter(title, description, extra=""):
     return f'---\ntitle: "{title}"\ndescription: "{description}"\n{extra}---\n\n'
 
@@ -167,7 +171,7 @@ def generate_page(tables, annotated, game_name, mode, output_file):
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
             f"{game_name} {mode.capitalize()} Lua API",
-            f"Total War: {game_name} {mode} scripting reference for modders: every Lua method of {examples} and more, "
+            f"{series(game_name)}: {game_name} {mode} scripting reference for modders: every Lua method of {examples} and more, "
             "with arguments, return values and pitfalls.",
             "pageClass: engine-api\noutline: [2, 3]\n"))
         f.write(f"# {game_name} {mode.capitalize()} API Reference {{#top}}\n\n")
@@ -190,11 +194,11 @@ def generate_page(tables, annotated, game_name, mode, output_file):
 
 def generate_hub(game_name, output_file):
     """The page that lists a game's references. It was once the whole reference, so links to its sections are sent on."""
-    slug = game_name.lower()
+    slug = os.path.basename(output_file).removesuffix("-api.md")
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
             f"{game_name} Lua API and Events",
-            f"Lua scripting reference for Total War: {game_name} mods: the campaign API, the battle API and the events."))
+            f"Lua scripting reference for {series(game_name)}: {game_name} mods: the campaign API, the battle API and the events."))
         f.write(f"""<script setup>
 import {{ onMounted }} from 'vue'
 import {{ useRouter }} from 'vitepress'

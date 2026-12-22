@@ -1,0 +1,703 @@
+{
+  "interface": "battle.unit",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "A land unit. Read its state here; give orders through battle.unit_controller.",
+  "methods": [
+    {
+      "name": "ammo_left",
+      "summary": "Ammunition the unit has left, rounded.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad5f0"
+      }
+    },
+    {
+      "name": "bearing",
+      "summary": "The direction the unit faces, in degrees from 0 to 360.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acd70"
+      }
+    },
+    {
+      "name": "can_perform_special_ability",
+      "summary": "Whether the unit has a special ability. It does not check that the ability is ready to use.",
+      "params": [
+        {
+          "name": "ability_key",
+          "type": "string",
+          "doc": "Key from the `unit_special_abilities` table."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false also for an unknown key."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad9a0"
+      }
+    },
+    {
+      "name": "current_special_ability",
+      "summary": "Meant to return the active special ability.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Does not work: it always returns the name for \"no ability\", whatever the unit is doing."
+      ],
+      "source": {
+        "address": "0x101ada50"
+      }
+    },
+    {
+      "name": "deploy_reinforcement",
+      "summary": "Sets whether a reinforcement unit deploys by itself or waits for manual deployment.",
+      "params": [
+        {
+          "name": "deploy",
+          "type": "boolean",
+          "doc": "`true` deploys by itself, `false` waits."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101adb10"
+      }
+    },
+    {
+      "name": "has_ships",
+      "summary": "Whether the unit is on ships.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad7f0"
+      }
+    },
+    {
+      "name": "initial_number_of_men",
+      "summary": "Number of men at the start of the battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad0b0"
+      }
+    },
+    {
+      "name": "is_artillery",
+      "summary": "Whether the unit is artillery.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad870"
+      }
+    },
+    {
+      "name": "is_behaviour_active",
+      "summary": "Whether a behaviour of the unit is switched on.",
+      "params": [
+        {
+          "name": "behaviour",
+          "type": "string",
+          "doc": "One of: `defend`, `drop_siege_equipment`, `abandon_artillery_engines`, `change_formation_spacing`, `dismount`, `fire_at_will`, `skirmish`, `release_animals`, `unlimber`, `board_ship` or `formed_attack`."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ada90"
+      }
+    },
+    {
+      "name": "is_cavalry",
+      "summary": "Whether the unit is cavalry.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad770"
+      }
+    },
+    {
+      "name": "is_currently_garrisoned",
+      "summary": "Whether the unit is inside a building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad950"
+      }
+    },
+    {
+      "name": "is_dismounted_ships",
+      "summary": "Whether the unit came ashore from ships.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad830"
+      }
+    },
+    {
+      "name": "is_hidden",
+      "summary": "Whether the unit is hidden.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aceb0"
+      }
+    },
+    {
+      "name": "is_idle",
+      "summary": "Whether the unit is idle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acf90"
+      }
+    },
+    {
+      "name": "is_infantry",
+      "summary": "Whether the unit is infantry.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad7b0"
+      }
+    },
+    {
+      "name": "is_leaving_battle",
+      "summary": "Whether the unit is leaving the battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad4a0"
+      }
+    },
+    {
+      "name": "is_limbered_artillery",
+      "summary": "Whether the unit is artillery that is limbered (packed for moving).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad8b0"
+      }
+    },
+    {
+      "name": "is_moving",
+      "summary": "Whether the unit is moving.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ace30"
+      }
+    },
+    {
+      "name": "is_moving_fast",
+      "summary": "Whether the unit is running. Also true while it is routing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ace70"
+      }
+    },
+    {
+      "name": "is_routing",
+      "summary": "Whether the unit is routing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad520"
+      }
+    },
+    {
+      "name": "is_shattered",
+      "summary": "Whether the unit is shattered.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad570"
+      }
+    },
+    {
+      "name": "is_under_missile_attack",
+      "summary": "Whether the unit is being shot at.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acf50"
+      }
+    },
+    {
+      "name": "is_valid_target",
+      "summary": "Whether the unit can be targeted.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad5b0"
+      }
+    },
+    {
+      "name": "is_visible_to_alliance",
+      "summary": "Whether an alliance can see the unit.",
+      "params": [
+        {
+          "name": "alliance",
+          "type": "battle.alliance",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acef0"
+      }
+    },
+    {
+      "name": "kill_number_of_men",
+      "summary": "Kills a number of men in the unit.",
+      "params": [
+        {
+          "name": "count",
+          "type": "integer",
+          "doc": ""
+        },
+        {
+          "name": "hide_bodies?",
+          "type": "boolean",
+          "doc": "`true` leaves no bodies. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The error message of this method calls the second argument \"visible\", but `true` hides the bodies."
+      ],
+      "source": {
+        "address": "0x101ad1f0"
+      }
+    },
+    {
+      "name": "missile_range",
+      "summary": "Missile range of the unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad4e0"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The script name of the unit. A unit without one returns its 1-based index in the army as text.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acbc0"
+      }
+    },
+    {
+      "name": "number_of_enemies_killed",
+      "summary": "Number of enemies the unit has killed.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad1b0"
+      }
+    },
+    {
+      "name": "number_of_men_alive",
+      "summary": "Number of men still alive.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad0f0"
+      }
+    },
+    {
+      "name": "ordered_position",
+      "summary": "Where the unit was ordered to stand.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acd20"
+      }
+    },
+    {
+      "name": "ordered_width",
+      "summary": "The formation width the unit was ordered to take.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acdf0"
+      }
+    },
+    {
+      "name": "play_anim_for_captain",
+      "summary": "Plays an animation on the leader of the unit.",
+      "params": [
+        {
+          "name": "animation",
+          "type": "string",
+          "doc": "Name of a battle animation."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing for an unknown animation or a unit without a leader."
+      ],
+      "source": {
+        "address": "0x101ad2d0"
+      }
+    },
+    {
+      "name": "position",
+      "summary": "The centre of the unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101accd0"
+      }
+    },
+    {
+      "name": "position_of_officer",
+      "summary": "The position of the general or first officer in the unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector|nil",
+          "doc": "nil if the unit has neither."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad3f0"
+      }
+    },
+    {
+      "name": "set_current_ammo_unary",
+      "summary": "Sets the ammunition as a share of the starting ammunition.",
+      "params": [
+        {
+          "name": "share",
+          "type": "number",
+          "doc": "0 is empty, 1 is the starting amount."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad6a0"
+      }
+    },
+    {
+      "name": "starting_ammo",
+      "summary": "Ammunition at the start of the battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad660"
+      }
+    },
+    {
+      "name": "trigger_sound_charge",
+      "summary": "Plays the charge sound of the unit.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101adba0"
+      }
+    },
+    {
+      "name": "trigger_sound_taunt",
+      "summary": "Plays the taunt sound of the unit.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101adcb0"
+      }
+    },
+    {
+      "name": "trigger_sound_warcry",
+      "summary": "Plays the war cry of the unit.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101adc20"
+      }
+    },
+    {
+      "name": "type",
+      "summary": "The unit key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acc90"
+      }
+    },
+    {
+      "name": "unary_of_men_alive",
+      "summary": "Share of the men still alive, from 0 to 1.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad130"
+      }
+    },
+    {
+      "name": "unit_class",
+      "summary": "The class of the unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "`inf_mel`, `inf_spr`, `inf_pik`, `inf_mis`, `com`, `cav_shk`, `cav_mel`, `cav_mis`, `chariot`, `elph`, `spcl`, `art_fld`, `art_fix`, `art_siege`, `shp_mel`, `shp_mis`, `shp_art`, `shp_trn`, `shp_stk`, `shp_fir` or `invalid`."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad8f0"
+      }
+    },
+    {
+      "name": "unit_distance",
+      "summary": "Distance to another unit, measured between the edges of the two formations.",
+      "params": [
+        {
+          "name": "unit",
+          "type": "battle.unit",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ad030"
+      }
+    },
+    {
+      "name": "unit_in_range",
+      "summary": "Whether another unit is in range of this one.",
+      "params": [
+        {
+          "name": "unit",
+          "type": "battle.unit",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acfd0"
+      }
+    }
+  ]
+}

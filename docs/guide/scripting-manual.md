@@ -75,7 +75,7 @@ While the next section explains how to **navigate** the hierarchy, below are a f
 | **Stability** | `game:disable_rebellions_worldwide(true)` | Prevents all rebellions from spawning globally. |
 
 > [!IMPORTANT]
-> **Understanding the API**: The <GameLink hash="game">**Game API Reference**</GameLink> lists every method you can call. For Attila it also gives arguments, return values and pitfalls; for Rome II and ToB it lists method names only.
+> **Understanding the API**: The <GameLink hash="game">**Game API Reference**</GameLink> lists every method you can call. For Attila and ToB it also gives arguments, return values and pitfalls; for Rome II it lists method names only.
 > 
 > *   **Parameter Discovery**: To find exact arguments (such as expected keys, IDs, or string values), consult the official **CA Wiki** links in [Section 7](#_7-further-reading-official-wikis).
 > *   **Total War Ecosystem**: While this manual supports both games, official engine documentation is only available for **Attila onwards**. However, the engine logic is 99% identical for **Rome II** and highly consistent across other titles discussed in [Section 7](#_7-further-reading-official-wikis).

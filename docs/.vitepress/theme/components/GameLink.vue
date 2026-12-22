@@ -19,7 +19,7 @@ const game = computed(() => {
 const PAGES = {
   'Attila': { api: 'attila-campaign-api', events: 'attila-events' },
   'Rome II': { api: 'rome2-api', events: 'rome2-events' },
-  'ToB': { api: 'tob-api', events: 'tob-events' }
+  'ToB': { api: 'tob-campaign-api', events: 'tob-events' }
 }
 
 const href = computed(() => {

@@ -159,7 +159,8 @@ export default withMermaid(defineConfig({
             {
                 text: 'ToB Reference',
                 items: [
-                    { text: 'Campaign API', link: '/reference/tob-api' },
+                    { text: 'Campaign API', link: '/reference/tob-campaign-api' },
+                    { text: 'Battle API', link: '/reference/tob-battle-api' },
                     { text: 'Events', link: '/reference/tob-events' },
                 ]
             },

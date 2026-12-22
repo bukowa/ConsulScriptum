@@ -1,0 +1,149 @@
+{
+  "interface": "BUILDING_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A building in a region slot.",
+  "methods": [
+    {
+      "name": "chain",
+      "summary": "The building's chain key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "\"\" if the building has no chain."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10820dd0"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "address": "0x1082d650"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083d460"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The building's key (building_levels table).",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "\"\" if the building has no level data."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083e4c0"
+      }
+    },
+    {
+      "name": "percent_health",
+      "summary": "The building's health in percent (whole number).",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 if the building has no maximum health."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10841d00"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the building is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "address": "0x108483c0"
+      }
+    },
+    {
+      "name": "slot",
+      "summary": "The region slot that holds the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SLOT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "address": "0x10850760"
+      }
+    },
+    {
+      "name": "superchain",
+      "summary": "The building's superchain key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "\"\" if the building has no chain or superchain."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10852510"
+      }
+    }
+  ]
+}

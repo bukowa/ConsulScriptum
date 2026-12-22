@@ -1,0 +1,110 @@
+{
+  "interface": "battle.ai_unit_controller",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "Units handed to the AI with an objective: attack a unit, defend a place or move. Create it with create_ai_unit_planner() on an alliance.",
+  "methods": [
+    {
+      "name": "add_units",
+      "summary": "Adds units to the planner.",
+      "params": [
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "One or more units."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Adding a unit twice raises a Lua error.",
+        "Stops at the first argument that is not a unit object, so later units are not added."
+      ],
+      "source": {
+        "address": "0x10573e00"
+      }
+    },
+    {
+      "name": "attack_unit",
+      "summary": "Orders the AI to attack a unit.",
+      "params": [
+        {
+          "name": "unit",
+          "type": "battle.unit",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10574270"
+      }
+    },
+    {
+      "name": "clear_objective",
+      "summary": "Removes the current objective.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10574440"
+      }
+    },
+    {
+      "name": "defend_position",
+      "summary": "Orders the AI to defend an area.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": "Height is ignored."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing without exactly two arguments."
+      ],
+      "source": {
+        "address": "0x10574160"
+      }
+    },
+    {
+      "name": "move_to_position",
+      "summary": "Orders the AI to move to a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": "Height is ignored."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing without exactly one argument."
+      ],
+      "source": {
+        "address": "0x10574350"
+      }
+    },
+    {
+      "name": "remove_units",
+      "summary": "Takes units out of the planner.",
+      "params": [
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "One or more units."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10573fe0"
+      }
+    }
+  ]
+}

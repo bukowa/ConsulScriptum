@@ -173,4 +173,4 @@ The phase names in Attila, for `register_phase_change_callback`:
 
 ### Battle API
 
-`bm` combines the game's [empire_battle](../reference/attila-battle-api#empire-battle) interface with helpers such as `callback` and `watch`. See the [Attila Battle API](../reference/attila-battle-api).
+`bm` combines the game's [empire_battle](../reference/attila-battle-api#empire-battle) interface with helpers such as `callback` and `watch`. See the Battle API of [Attila](../reference/attila-battle-api) and [Thrones of Britannia](../reference/tob-battle-api).

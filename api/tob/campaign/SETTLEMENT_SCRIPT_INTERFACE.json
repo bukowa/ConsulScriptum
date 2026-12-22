@@ -1,0 +1,177 @@
+{
+  "interface": "SETTLEMENT_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A settlement on the campaign map: its position, owner, region, building slots and the force garrisoned in it.",
+  "methods": [
+    {
+      "name": "commander",
+      "summary": "The general of the army stationed in the settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when there is no army or it has no general; check has_commander() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a commander the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "address": "0x10824d80"
+      }
+    },
+    {
+      "name": "display_position_x",
+      "summary": "X position on the campaign map where the settlement is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Decimal number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1082a810"
+      }
+    },
+    {
+      "name": "display_position_y",
+      "summary": "Y position on the campaign map where the settlement is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Decimal number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1082a890"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if there were no owner, so is_null_interface() cannot detect that case. Not confirmed in game that it happens."
+      ],
+      "source": {
+        "address": "0x1082d710"
+      }
+    },
+    {
+      "name": "has_commander",
+      "summary": "Whether an army with a general is stationed in the settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833a80"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "logical_position_x",
+      "summary": "X of the settlement's logical position on the campaign map (whole number). display_position_x() gives where it is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083c620"
+      }
+    },
+    {
+      "name": "logical_position_y",
+      "summary": "Y of the settlement's logical position on the campaign map (whole number). display_position_y() gives where it is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083c680"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083d530"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the settlement belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10848470"
+      }
+    },
+    {
+      "name": "slot_list",
+      "summary": "The settlement's building slots.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SLOT_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10850990"
+      }
+    }
+  ]
+}

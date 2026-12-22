@@ -1,0 +1,1209 @@
+{
+  "interface": "battle.unit_controller",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "Gives orders to a set of units of one army. Create it with create_unit_controller() on the army and add units. Most orders take the units away from the player or AI until release_control(), and raise a Lua error if the controller is empty. The `_q` methods queue the order after the current ones.",
+  "methods": [
+    {
+      "name": "add_all_units",
+      "summary": "Adds every unit of the army, as one group.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error if the controller already has units."
+      ],
+      "source": {
+        "address": "0x101af130"
+      }
+    },
+    {
+      "name": "add_group",
+      "summary": "Adds units as one group.",
+      "params": [
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "Two or more units."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error for a unit of another army, one that is already in this controller, or one that is in another group."
+      ],
+      "source": {
+        "address": "0x101b01f0"
+      }
+    },
+    {
+      "name": "add_units",
+      "summary": "Adds units one by one, without grouping them.",
+      "params": [
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "One or more units."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error for a unit of another army, one that is already in this controller, or one that is in another group."
+      ],
+      "source": {
+        "address": "0x101b0310"
+      }
+    },
+    {
+      "name": "attack_building",
+      "summary": "Orders the units to attack a building.",
+      "params": [
+        {
+          "name": "building",
+          "type": "battle.building",
+          "doc": ""
+        },
+        {
+          "name": "piece?",
+          "type": "integer",
+          "doc": "Which piece of the building, from 1. Default 1."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "A piece number out of range raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101af480"
+      }
+    },
+    {
+      "name": "attack_building_q",
+      "summary": "Same as attack_building(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "building",
+          "type": "battle.building",
+          "doc": ""
+        },
+        {
+          "name": "piece?",
+          "type": "integer",
+          "doc": "Which piece of the building, from 1. Default 1."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af490"
+      }
+    },
+    {
+      "name": "attack_line",
+      "summary": "Orders the units to attack along a line.",
+      "params": [
+        {
+          "name": "start",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "finish",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af420"
+      }
+    },
+    {
+      "name": "attack_line_q",
+      "summary": "Same as attack_line(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "start",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "finish",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af430"
+      }
+    },
+    {
+      "name": "attack_location",
+      "summary": "Orders the units to attack a place.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af400"
+      }
+    },
+    {
+      "name": "attack_location_q",
+      "summary": "Same as attack_location(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af410"
+      }
+    },
+    {
+      "name": "attack_unit",
+      "summary": "Orders the units to attack an enemy unit.",
+      "params": [
+        {
+          "name": "unit",
+          "type": "battle.unit",
+          "doc": ""
+        },
+        {
+          "name": "unused?",
+          "type": "boolean",
+          "doc": "Ignored."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Whether to run is the third argument; the second one is ignored.",
+        "A unit of the same alliance raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101af440"
+      }
+    },
+    {
+      "name": "attack_unit_q",
+      "summary": "Same as attack_unit(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "unit",
+          "type": "battle.unit",
+          "doc": ""
+        },
+        {
+          "name": "unused?",
+          "type": "boolean",
+          "doc": "Ignored."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af450"
+      }
+    },
+    {
+      "name": "change_behaviour_active",
+      "summary": "Switches a behaviour of the units on or off.",
+      "params": [
+        {
+          "name": "behaviour",
+          "type": "string",
+          "doc": "One of: `defend`, `drop_siege_equipment`, `abandon_artillery_engines`, `change_formation_spacing`, `dismount`, `fire_at_will`, `skirmish`, `release_animals`, `unlimber`, `board_ship` or `formed_attack`."
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name gives no error."
+      ],
+      "source": {
+        "address": "0x101afd70"
+      }
+    },
+    {
+      "name": "change_current_walk_speed",
+      "summary": "Sets the walking speed of the units.",
+      "params": [
+        {
+          "name": "speed",
+          "type": "number",
+          "doc": "The speed itself, not a multiplier."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101afcc0"
+      }
+    },
+    {
+      "name": "change_enabled",
+      "summary": "Enables or disables the units.",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aee60"
+      }
+    },
+    {
+      "name": "change_fatigue_amount",
+      "summary": "Multiplies the current fatigue of the units.",
+      "params": [
+        {
+          "name": "multiplier",
+          "type": "number",
+          "doc": "0 removes all fatigue, 1 changes nothing."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Fresh units stay fresh: multiplying zero fatigue gives zero."
+      ],
+      "source": {
+        "address": "0x101b0100"
+      }
+    },
+    {
+      "name": "change_group_formation",
+      "summary": "Changes the formation of the group.",
+      "params": [
+        {
+          "name": "formation",
+          "type": "string",
+          "doc": "Name of a group formation."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name raises a Lua error that lists the valid names."
+      ],
+      "source": {
+        "address": "0x101b0520"
+      }
+    },
+    {
+      "name": "change_group_formation_q",
+      "summary": "Same as change_group_formation(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "formation",
+          "type": "string",
+          "doc": "Name of a group formation."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b0530"
+      }
+    },
+    {
+      "name": "change_move_speed",
+      "summary": "Makes moving units run or walk.",
+      "params": [
+        {
+          "name": "run",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101afa90"
+      }
+    },
+    {
+      "name": "change_shot_type",
+      "summary": "Changes the type of ammunition the units use.",
+      "params": [
+        {
+          "name": "shot_type",
+          "type": "string",
+          "doc": "For example `small_arm_default`, `small_arm_flaming`, `small_arm_heavy`, `artillery_default` or `artillery_flammable`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error if any unit cannot use this type now.",
+        "A misspelled name is treated as `artillery_default`."
+      ],
+      "source": {
+        "address": "0x101b01d0"
+      }
+    },
+    {
+      "name": "change_shot_type_q",
+      "summary": "Same as change_shot_type(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "shot_type",
+          "type": "string",
+          "doc": "For example `small_arm_default`, `small_arm_flaming`, `small_arm_heavy`, `artillery_default` or `artillery_flammable`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101b01e0"
+      }
+    },
+    {
+      "name": "clear_all",
+      "summary": "Removes all units from the controller and breaks up its groups.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aefe0"
+      }
+    },
+    {
+      "name": "climb_building",
+      "summary": "Orders the units to climb a building, such as a wall.",
+      "params": [
+        {
+          "name": "building",
+          "type": "battle.building",
+          "doc": ""
+        },
+        {
+          "name": "piece?",
+          "type": "integer",
+          "doc": "Which piece of the building, from 1. Default 1."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "A piece number out of range raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101af4a0"
+      }
+    },
+    {
+      "name": "climb_building_q",
+      "summary": "Same as climb_building(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "building",
+          "type": "battle.building",
+          "doc": ""
+        },
+        {
+          "name": "piece?",
+          "type": "integer",
+          "doc": "Which piece of the building, from 1. Default 1."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af4b0"
+      }
+    },
+    {
+      "name": "decrement_formation_width",
+      "summary": "Makes the formation one step narrower.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101afc10"
+      }
+    },
+    {
+      "name": "defend_building",
+      "summary": "Orders the units to defend a building.",
+      "params": [
+        {
+          "name": "building",
+          "type": "battle.building",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error for fort walls and other buildings that cannot be defended."
+      ],
+      "source": {
+        "address": "0x101af4c0"
+      }
+    },
+    {
+      "name": "defend_building_q",
+      "summary": "Same as defend_building(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "building",
+          "type": "battle.building",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af4d0"
+      }
+    },
+    {
+      "name": "fire_at_will",
+      "summary": "Switches fire at will on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af2e0"
+      }
+    },
+    {
+      "name": "goto_location",
+      "summary": "Orders the units to move to a place.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af5d0"
+      }
+    },
+    {
+      "name": "goto_location_angle_width",
+      "summary": "Orders the units to move to a place, with a facing and formation width.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "doc": "Facing in degrees."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "doc": "Must be above 0."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af5f0"
+      }
+    },
+    {
+      "name": "goto_location_angle_width_q",
+      "summary": "Same as goto_location_angle_width(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "doc": "Facing in degrees."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "doc": "Must be above 0."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af600"
+      }
+    },
+    {
+      "name": "goto_location_q",
+      "summary": "Same as goto_location(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af5e0"
+      }
+    },
+    {
+      "name": "halt",
+      "summary": "Stops the units.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af060"
+      }
+    },
+    {
+      "name": "hide_unit_card",
+      "summary": "Removes the unit cards from the interface.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "The units stay on the radar."
+      ],
+      "source": {
+        "address": "0x101aef50"
+      }
+    },
+    {
+      "name": "highlight",
+      "summary": "Highlights the units in the interface.",
+      "params": [
+        {
+          "name": "enable?",
+          "type": "boolean",
+          "doc": "`false` removes the highlight. Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aeed0"
+      }
+    },
+    {
+      "name": "increment_formation_width",
+      "summary": "Makes the formation one step wider.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101afb60"
+      }
+    },
+    {
+      "name": "interact_with_deployable",
+      "summary": "Orders the units to use or attack the deployable object nearest to a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Used only when it is the last argument."
+        },
+        {
+          "name": "force_melee?",
+          "type": "boolean",
+          "doc": "Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With three arguments the second one is ignored and the units walk.",
+        "Does nothing if there is no deployable object.",
+        "Does not take control of the units."
+      ],
+      "source": {
+        "address": "0x101af5b0"
+      }
+    },
+    {
+      "name": "interact_with_deployable_q",
+      "summary": "Same as interact_with_deployable(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Used only when it is the last argument."
+        },
+        {
+          "name": "force_melee?",
+          "type": "boolean",
+          "doc": "Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af5c0"
+      }
+    },
+    {
+      "name": "kill",
+      "summary": "Kills every man in the units.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af3c0"
+      }
+    },
+    {
+      "name": "leave_building",
+      "summary": "Orders the units to leave the building they are in.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af4e0"
+      }
+    },
+    {
+      "name": "melee",
+      "summary": "Switches melee mode on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101afe60"
+      }
+    },
+    {
+      "name": "morale_behavior_default",
+      "summary": "Gives the units normal morale again.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aec10"
+      }
+    },
+    {
+      "name": "morale_behavior_fearless",
+      "summary": "Makes the units fearless.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aec50"
+      }
+    },
+    {
+      "name": "morale_behavior_rout",
+      "summary": "Makes the units rout and never rally.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aec90"
+      }
+    },
+    {
+      "name": "occupy_vehicle",
+      "summary": "Orders the units to take over a siege vehicle.",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "battle.vehicle",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af460"
+      }
+    },
+    {
+      "name": "occupy_vehicle_q",
+      "summary": "Same as occupy_vehicle(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "vehicle",
+          "type": "battle.vehicle",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af470"
+      }
+    },
+    {
+      "name": "occupy_zone",
+      "summary": "Orders the units to occupy the zone at a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing if there is no zone there.",
+        "Does not take control of the units."
+      ],
+      "source": {
+        "address": "0x101af590"
+      }
+    },
+    {
+      "name": "occupy_zone_q",
+      "summary": "Same as occupy_zone(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af5a0"
+      }
+    },
+    {
+      "name": "perform_special_ability",
+      "summary": "Uses a special ability.",
+      "params": [
+        {
+          "name": "ability_key",
+          "type": "string",
+          "doc": "Key from the `unit_special_abilities` table. Spaces count as `_`, capitals as lower case."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error for an unknown key, or if any unit in the controller cannot use the ability right now."
+      ],
+      "source": {
+        "address": "0x101aff30"
+      }
+    },
+    {
+      "name": "perform_special_ability_q",
+      "summary": "Same as perform_special_ability(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "ability_key",
+          "type": "string",
+          "doc": "Key from the `unit_special_abilities` table. Spaces count as `_`, capitals as lower case."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aff40"
+      }
+    },
+    {
+      "name": "release_control",
+      "summary": "Gives the units back to the player, or to the AI if the army is not a player's.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aefb0"
+      }
+    },
+    {
+      "name": "rotate",
+      "summary": "Orders the units to turn.",
+      "params": [
+        {
+          "name": "angle",
+          "type": "number",
+          "doc": "In degrees."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af8f0"
+      }
+    },
+    {
+      "name": "rotate_q",
+      "summary": "Same as rotate(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "angle",
+          "type": "number",
+          "doc": "In degrees."
+        },
+        {
+          "name": "run?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af900"
+      }
+    },
+    {
+      "name": "select_deployable_object",
+      "summary": "Chooses which deployable object the units will place.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "`fougasse_basic`, `fougasse_improved`, `wooden_stakes`, `chevaux_de_frise`, `earthworks`, `gabionade`, `bamboo_wall` or `pavisse_deployable`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101aff50"
+      }
+    },
+    {
+      "name": "set_always_visible_to_all",
+      "summary": "Sets whether everyone always sees the units.",
+      "params": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aedf0"
+      }
+    },
+    {
+      "name": "set_invincible",
+      "summary": "Sets whether the units are invincible.",
+      "params": [
+        {
+          "name": "invincible",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aecd0"
+      }
+    },
+    {
+      "name": "set_invisible_to_all",
+      "summary": "Hides the units from everyone, or shows them again.",
+      "params": [
+        {
+          "name": "invisible",
+          "type": "boolean",
+          "doc": "`true` hides them."
+        },
+        {
+          "name": "update_ui?",
+          "type": "boolean",
+          "doc": "Also remove or restore the unit cards. Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The error message of this method calls the first argument \"visible\", but `true` hides the units."
+      ],
+      "source": {
+        "address": "0x101aed20"
+      }
+    },
+    {
+      "name": "start_celebrating",
+      "summary": "Makes the units celebrate.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af790"
+      }
+    },
+    {
+      "name": "start_taunting",
+      "summary": "Makes the units taunt.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af840"
+      }
+    },
+    {
+      "name": "step_backward",
+      "summary": "Moves the units back by 2.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af9d0"
+      }
+    },
+    {
+      "name": "step_forward",
+      "summary": "Moves the units forward by 2.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af910"
+      }
+    },
+    {
+      "name": "take_control",
+      "summary": "Takes the units away from the player or AI. Most orders do this by themselves.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aef80"
+      }
+    },
+    {
+      "name": "teleport_to_location",
+      "summary": "Moves the units to a place at once and clears their orders.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "doc": "Facing in degrees."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "doc": "Formation width, above 0."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af610"
+      }
+    },
+    {
+      "name": "trigger_sound_vo",
+      "summary": "Plays a voice line for the units.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Name of the sound."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name plays nothing."
+      ],
+      "source": {
+        "address": "0x101b0540"
+      }
+    },
+    {
+      "name": "update_card_existance_on_HUD",
+      "summary": "Adds the unit cards to the interface, or removes them if the units are invisible.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aef20"
+      }
+    },
+    {
+      "name": "withdraw",
+      "summary": "Orders the units to withdraw from the battle.",
+      "params": [
+        {
+          "name": "run",
+          "type": "boolean",
+          "doc": "Required, but ignored."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The units always run, even with `false`."
+      ],
+      "source": {
+        "address": "0x101af110"
+      }
+    },
+    {
+      "name": "withdraw_q",
+      "summary": "Same as withdraw(), but after the orders the units already have.",
+      "params": [
+        {
+          "name": "run",
+          "type": "boolean",
+          "doc": "Required, but ignored."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101af120"
+      }
+    }
+  ]
+}
