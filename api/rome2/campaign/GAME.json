@@ -1337,12 +1337,12 @@
         {
           "name": "object_id",
           "type": "string",
-          "doc": "Shortcut object id."
+          "doc": "The `component` of the shortcut in `default_keys.xml`."
         },
         {
           "name": "function_id",
           "type": "string",
-          "doc": "Shortcut function id."
+          "doc": "The name of the shortcut in `default_keys.xml`."
         },
         {
           "name": "disable",
@@ -2233,7 +2233,9 @@
       ],
       "returns": [],
       "pitfalls": [
-        "Unknown faction or technology key: nothing happens and no error is raised."
+        "Unknown faction or technology key: nothing happens and no error is raised.",
+        "Every technology that follows it in the tree is locked too.",
+        "Rome II has no method to unlock it again."
       ],
       "source": {
         "address": "0x107e48e0"
@@ -2406,7 +2408,8 @@
       ],
       "returns": [],
       "pitfalls": [
-        "Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved."
+        "Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved.",
+        "In Attila the win chances are added to the calculated ones, which go from 0 to 1. Not checked in this game."
       ],
       "source": {
         "address": "0x107e4370"
@@ -3552,16 +3555,18 @@
     },
     {
       "name": "steal_user_input",
-      "summary": "Turns the \"steal user input\" restriction on or off.",
+      "summary": "Takes the keyboard away from the interface and sends the keys to your script.",
       "params": [
         {
           "name": "disable",
           "type": "boolean",
-          "doc": "true to turn it on."
+          "doc": "true to take the keyboard, false to give it back."
         }
       ],
       "returns": [],
-      "pitfalls": [],
+      "pitfalls": [
+        "While it is on, the game calls your global function `OnKeyPressed(key, released)`: the name of the key, and `true` when the key goes up."
+      ],
       "source": {
         "address": "0x107e0230"
       }

@@ -55,3 +55,5 @@ scripts/generate_api_reference.py     # api/*.json -> docs/reference/<game>-api.
 6. [x] `UIComponent`: Attila and ToB 95 methods, Rome II 86, on a page of its own (`<game>-uicomponent`). Order and types of the arguments compared with the code of
    Rome II and ToB; the order differs from CA's Troy page in places (`SetOpacity`, `SetImageColour`).
    - [ ] The Attila entries have no `evidence` quotes yet, so `check_engine_api.py` does not cover them.
+
+The `evidence` quotes that `check_engine_api.py` needs are not committed: run it on a local copy of the JSON that has them.

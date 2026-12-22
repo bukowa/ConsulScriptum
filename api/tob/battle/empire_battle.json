@@ -761,7 +761,8 @@
       ],
       "returns": [],
       "pitfalls": [
-        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old.",
+        "Names: `move forward`, `move forward fast`, `move backward`, `move left`, `move right`, `move up`, `move down`, `rotate left`, `rotate right`, `rotate up`, `rotate down`. With the mouse at the edge of the screen: `edge move forward`, `edge move backward`, `edge move left`, `edge move right`, `edge rotate left`, `edge rotate right`."
       ],
       "source": {
         "address": "0x101acad0"

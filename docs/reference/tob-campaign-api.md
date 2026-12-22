@@ -2856,7 +2856,7 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 
 <div class="api-body">
 <p>Disables or enables a keyboard shortcut handler, identified by object id and function id.</p>
-<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>object_id</strong> (<em>string</em>) – Shortcut object id.<br><strong>function_id</strong> (<em>string</em>) – Shortcut function id.<br><strong>disable</strong> (<em>boolean</em>) – true disables the shortcut, false enables it.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>object_id</strong> (<em>string</em>) – The <code>component</code> of the shortcut in <code>default_keys.xml</code>.<br><strong>function_id</strong> (<em>string</em>) – The name of the shortcut in <code>default_keys.xml</code>.<br><strong>disable</strong> (<em>boolean</em>) – true disables the shortcut, false enables it.</td></tr></tbody></table>
 </div>
 
 </div>
@@ -3379,7 +3379,7 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 <div class="api-body">
 <p>Locks a technology for a faction. Applied at once.</p>
 <table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>faction_key</strong> (<em>string</em>) – Faction key (factions table).<br><strong>technology_key</strong> (<em>string</em>) – Technology key (technologies table).</td></tr></tbody></table>
-<div class="api-note"><p class="title">Note</p><ul><li>Unknown faction or technology key: nothing happens and no error is raised.</li></ul></div>
+<div class="api-note"><p class="title">Note</p><ul><li>Unknown faction or technology key: nothing happens and no error is raised.</li><li>Every technology that follows it in the tree is locked too.</li></ul></div>
 </div>
 
 </div>
@@ -3482,7 +3482,7 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 <div class="api-body">
 <p>Sets the autoresolve result of the pending battle: win chances, losses, and whether the loser is wiped out.</p>
 <table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>attacker_win_chance</strong> (<em>number</em>) – Attacker win chance.<br><strong>defender_win_chance</strong> (<em>number</em>) – Defender win chance.<br><strong>attacker_losses</strong> (<em>number</em>) – Attacker losses.<br><strong>defender_losses</strong> (<em>number</em>) – Defender losses.<br><strong>wipe_out_loser</strong> (<em>boolean</em>) – true to wipe out the losing side.</td></tr></tbody></table>
-<div class="api-note"><p class="title">Note</p><ul><li>Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved.</li></ul></div>
+<div class="api-note"><p class="title">Note</p><ul><li>Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved.</li><li>In Attila the win chances are added to the calculated ones, which go from 0 to 1. Not checked in this game.</li></ul></div>
 </div>
 
 </div>
@@ -3516,7 +3516,7 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 
 <div class="api-body">
 <p>Changes the attacker's predicted win chance shown for the pending battle.</p>
-<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>attacker_win_chance</strong> (<em>number</em>) – Attacker win chance.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>attacker_win_chance</strong> (<em>number</em>) – In percent, from 0 to 100.</td></tr></tbody></table>
 <div class="api-note"><p class="title">Note</p><ul><li>Does nothing, without an error, unless the battle is still being set up.</li></ul></div>
 </div>
 
@@ -4312,8 +4312,9 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 ### <span class="ignore-header api-recv">game:</span>steal_user_input<span class="ignore-header api-args">(disable)</span> {#game-steal-user-input}
 
 <div class="api-body">
-<p>Turns the "steal user input" restriction on or off.</p>
-<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>disable</strong> (<em>boolean</em>) – true to turn it on.</td></tr></tbody></table>
+<p>Takes the keyboard away from the interface and sends the keys to your script.</p>
+<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>disable</strong> (<em>boolean</em>) – true to take the keyboard, false to give it back.</td></tr></tbody></table>
+<div class="api-note"><p class="title">Note</p><ul><li>While it is on, the game calls your global function <code>OnKeyPressed(key, released)</code>: the name of the key, and <code>true</code> when the key goes up.</li></ul></div>
 </div>
 
 </div>
@@ -4497,7 +4498,7 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 <div class="api-body">
 <p>Sends a state change to the campaign music.</p>
 <table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>state</strong> (<em>string</em>) – Name of the music state.<br><strong>value</strong> (<em>number</em>) – Meaning not known; the game starts from 1.<br><strong>flag</strong> (<em>boolean</em>) – Meaning not known; the game starts from false.<br><strong>text</strong> (<em>string</em>) – Meaning not known.</td></tr></tbody></table>
-<div class="api-note"><p class="title">Note</p><ul><li>All 4 arguments are required.</li></ul></div>
+<div class="api-note"><p class="title">Note</p><ul><li>All 4 arguments are required.</li><li>In Troy the arguments of this method are: music faction key, a timer, instant change, sound event. Not confirmed for this game.</li></ul></div>
 </div>
 
 </div>
@@ -4521,7 +4522,7 @@ The campaign scripting interface (scripting.game_interface): commands and querie
 <div class="api-body">
 <p>Unlocks a technology for a faction. Applied at once.</p>
 <table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>faction_key</strong> (<em>string</em>) – Faction key (factions table).<br><strong>tech_key</strong> (<em>string</em>) – Technology key (technologies table).</td></tr></tbody></table>
-<div class="api-note"><p class="title">Note</p><ul><li>Unknown faction or technology key: nothing happens, no error.</li></ul></div>
+<div class="api-note"><p class="title">Note</p><ul><li>Unknown faction or technology key: nothing happens, no error.</li><li>Unlocks only this one technology. lock_technology() also locks the ones that follow it, so unlock each of them.</li></ul></div>
 </div>
 
 </div>

@@ -26,7 +26,7 @@
         {
           "name": "type?",
           "type": "integer",
-          "doc": "Marker type. Default 1."
+          "doc": "Marker type: 1 standard, 2 move, 3 attack, 4 defend, 5 artillery, 6 disembark, 7 notification. Default 1."
         },
         {
           "name": "waypoint?",
@@ -800,7 +800,8 @@
       ],
       "returns": [],
       "pitfalls": [
-        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old.",
+        "Names: `move forward`, `move forward fast`, `move backward`, `move left`, `move right`, `move up`, `move down`, `rotate left`, `rotate right`, `rotate up`, `rotate down`. With the mouse at the edge of the screen: `edge move forward`, `edge move backward`, `edge move left`, `edge move right`, `edge rotate left`, `edge rotate right`."
       ],
       "source": {
         "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_GLOBAL::register_input_handler",

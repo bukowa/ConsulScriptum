@@ -1532,12 +1532,12 @@
         {
           "name": "object_id",
           "type": "string",
-          "doc": "Shortcut object id."
+          "doc": "The `component` of the shortcut in `default_keys.xml`."
         },
         {
           "name": "function_id",
           "type": "string",
-          "doc": "Shortcut function id."
+          "doc": "The name of the shortcut in `default_keys.xml`."
         },
         {
           "name": "disable",
@@ -2627,7 +2627,8 @@
       ],
       "returns": [],
       "pitfalls": [
-        "Unknown faction or technology key: nothing happens and no error is raised."
+        "Unknown faction or technology key: nothing happens and no error is raised.",
+        "Every technology that follows it in the tree is locked too."
       ],
       "source": {
         "cxx_name": "EMPIRECAMPAIGN::SCRIPTING_INTERFACE::lock_technology",
@@ -2779,27 +2780,27 @@
     },
     {
       "name": "modify_next_autoresolve_battle",
-      "summary": "Sets the autoresolve result of the pending battle: win chances, losses, and whether the loser is wiped out.",
+      "summary": "Changes the autoresolve result of the pending battle: win chances, losses, and whether the loser is wiped out.",
       "params": [
         {
           "name": "attacker_win_chance",
           "type": "number",
-          "doc": "Attacker win chance."
+          "doc": "Added to the calculated chance, which goes from 0 to 1."
         },
         {
           "name": "defender_win_chance",
           "type": "number",
-          "doc": "Defender win chance."
+          "doc": "Added to the calculated chance, which goes from 0 to 1."
         },
         {
           "name": "attacker_losses",
           "type": "number",
-          "doc": "Attacker losses."
+          "doc": "See note."
         },
         {
           "name": "defender_losses",
           "type": "number",
-          "doc": "Defender losses."
+          "doc": "See note."
         },
         {
           "name": "wipe_out_loser",
@@ -2809,7 +2810,8 @@
       ],
       "returns": [],
       "pitfalls": [
-        "Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved."
+        "Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved.",
+        "The losses look broken: the game adds your number and then never lets the result go above 0. Not confirmed in game."
       ],
       "source": {
         "cxx_name": "EMPIRECAMPAIGN::SCRIPTING_INTERFACE::modify_next_autoresolve_battle",
@@ -2874,7 +2876,7 @@
         {
           "name": "attacker_win_chance",
           "type": "number",
-          "doc": "Attacker win chance."
+          "doc": "In percent, from 0 to 100."
         }
       ],
       "returns": [],
@@ -4400,16 +4402,18 @@
     },
     {
       "name": "steal_user_input",
-      "summary": "Turns the \"steal user input\" restriction on or off.",
+      "summary": "Takes the keyboard away from the interface and sends the keys to your script.",
       "params": [
         {
           "name": "disable",
           "type": "boolean",
-          "doc": "true to turn it on."
+          "doc": "true to take the keyboard, false to give it back."
         }
       ],
       "returns": [],
-      "pitfalls": [],
+      "pitfalls": [
+        "While it is on, the game calls your global function `OnKeyPressed(key, released)`: the name of the key, and `true` when the key goes up."
+      ],
       "source": {
         "cxx_name": "EMPIRECAMPAIGN::SCRIPTING_INTERFACE::steal_user_input",
         "address": "0x173e2b0"
@@ -4752,7 +4756,8 @@
       ],
       "returns": [],
       "pitfalls": [
-        "Unknown faction or technology key: nothing happens, no error."
+        "Unknown faction or technology key: nothing happens, no error.",
+        "Unlocks only this one technology. lock_technology() also locks the ones that follow it, so unlock each of them."
       ],
       "source": {
         "cxx_name": "EMPIRECAMPAIGN::SCRIPTING_INTERFACE::unlock_technology",

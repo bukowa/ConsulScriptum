@@ -264,6 +264,7 @@ An army in the battle: its units and ships, its commander and its faction.
 <div class="api-body">
 <p>The battle difficulty handicap of the army.</p>
 <table class="api-fields"><tbody><tr><th>Return type</th><td><em>integer</em></td></tr></tbody></table>
+<div class="api-note"><p class="title">Note</p><ul><li>In later Total War games 1 means easy, 0 normal, -1 hard and -2 very hard. Not confirmed for this game.</li></ul></div>
 </div>
 
 </div>
@@ -2810,7 +2811,7 @@ The battle itself: its armies, camera, music, timers and event handlers. Create 
 
 <div class="api-body">
 <p>Puts a ping marker on the battlefield.</p>
-<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>x</strong> (<em>number</em>)<br><strong>y</strong> (<em>number</em>)<br><strong>z</strong> (<em>number</em>)<br><strong>type</strong> (<em>integer</em>, optional) – Marker type. Default 1.<br><strong>waypoint</strong> (<em>boolean</em>, optional) – Default <code>false</code>.<br><strong>rotation</strong> (<em>number</em>, optional) – Default 0.</td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>x</strong> (<em>number</em>)<br><strong>y</strong> (<em>number</em>)<br><strong>z</strong> (<em>number</em>)<br><strong>type</strong> (<em>integer</em>, optional) – Marker type: 1 standard, 2 move, 3 attack, 4 defend, 5 artillery, 6 disembark, 7 notification. Default 1.<br><strong>waypoint</strong> (<em>boolean</em>, optional) – Default <code>false</code>.<br><strong>rotation</strong> (<em>number</em>, optional) – Default 0.</td></tr></tbody></table>
 <div class="api-note"><p class="title">Note</p><ul><li>The type counts only when you also pass <code>waypoint</code>.</li></ul></div>
 </div>
 
@@ -3250,7 +3251,7 @@ The battle itself: its armies, camera, music, timers and event handlers. Create 
 <div class="api-body">
 <p>Calls your function when the player moves the camera. It gets the name of the input, for example <code>rotate up</code>.</p>
 <table class="api-fields"><tbody><tr><th>Parameters</th><td><strong>function_name</strong> (<em>string</em>) – Name of a global function.</td></tr></tbody></table>
-<div class="api-note"><p class="title">Note</p><ul><li>The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old.</li></ul></div>
+<div class="api-note"><p class="title">Note</p><ul><li>The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old.</li><li>Names: <code>move forward</code>, <code>move forward fast</code>, <code>move backward</code>, <code>move left</code>, <code>move right</code>, <code>move up</code>, <code>move down</code>, <code>rotate left</code>, <code>rotate right</code>, <code>rotate up</code>, <code>rotate down</code>. With the mouse at the edge of the screen: <code>edge move forward</code>, <code>edge move backward</code>, <code>edge move left</code>, <code>edge move right</code>, <code>edge rotate left</code>, <code>edge rotate right</code>.</li></ul></div>
 </div>
 
 </div>

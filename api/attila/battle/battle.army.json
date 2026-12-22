@@ -14,7 +14,9 @@
           "doc": ""
         }
       ],
-      "pitfalls": [],
+      "pitfalls": [
+        "In later Total War games 1 means easy, 0 normal, -1 hard and -2 very hard. Not confirmed for this game."
+      ],
       "source": {
         "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::army_handicap",
         "address": "0xcbd0d0"

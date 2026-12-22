@@ -1281,8 +1281,8 @@ function GAME:disable_saving_game(disabled) end
 function GAME:disable_shopping_for_ai_under_shroud(flag) end
 
 ---Disables or enables a keyboard shortcut handler, identified by object id and function id.
----@param object_id string Shortcut object id.
----@param function_id string Shortcut function id.
+---@param object_id string The `component` of the shortcut in `default_keys.xml`.
+---@param function_id string The name of the shortcut in `default_keys.xml`.
 ---@param disable boolean true disables the shortcut, false enables it.
 function GAME:disable_shortcut(object_id, function_id, disable) end
 
@@ -1617,6 +1617,10 @@ function GAME:load_named_value(name, default, context) end
 ---Locks a technology for a faction. Applied at once.
 ---
 ---Note: Unknown faction or technology key: nothing happens and no error is raised.
+---
+---Note: Every technology that follows it in the tree is locked too.
+---
+---Note: Rome II has no method to unlock it again.
 ---@param faction_key string Faction key (factions table).
 ---@param technology_key string Technology key (technologies table).
 function GAME:lock_technology(faction_key, technology_key) end
@@ -1666,6 +1670,8 @@ function GAME:model() end
 ---Sets the autoresolve result of the pending battle: win chances, losses, and whether the loser is wiped out.
 ---
 ---Note: Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved.
+---
+---Note: In Attila the win chances are added to the calculated ones, which go from 0 to 1. Not checked in this game.
 ---@param attacker_win_chance number Attacker win chance.
 ---@param defender_win_chance number Defender win chance.
 ---@param attacker_losses number Attacker losses.
@@ -2019,8 +2025,10 @@ function GAME:shown_message() end
 ---@return boolean
 function GAME:speedup_active() end
 
----Turns the "steal user input" restriction on or off.
----@param disable boolean true to turn it on.
+---Takes the keyboard away from the interface and sends the keys to your script.
+---
+---Note: While it is on, the game calls your global function `OnKeyPressed(key, released)`: the name of the key, and `true` when the key goes up.
+---@param disable boolean true to take the keyboard, false to give it back.
 function GAME:steal_user_input(disable) end
 
 ---Cancels the current campaign camera movement.
@@ -3570,6 +3578,8 @@ function battle_armies:item(index) end
 local battle_army = {}
 
 ---The battle difficulty handicap of the army.
+---
+---Note: In later Total War games 1 means easy, 0 normal, -1 hard and -2 very hard. Not confirmed for this game.
 ---@return integer
 function battle_army:army_handicap() end
 
@@ -4918,6 +4928,8 @@ function empire_battle:register_command_handler(function_name) end
 ---Calls your function when the player moves the camera. It gets the name of the input, for example `rotate up`.
 ---
 ---Note: The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old.
+---
+---Note: Names: `move forward`, `move forward fast`, `move backward`, `move left`, `move right`, `move up`, `move down`, `rotate left`, `rotate right`, `rotate up`, `rotate down`. With the mouse at the edge of the screen: `edge move forward`, `edge move backward`, `edge move left`, `edge move right`, `edge rotate left`, `edge rotate right`.
 ---@param function_name string Name of a global function.
 function empire_battle:register_input_handler(function_name) end
 
