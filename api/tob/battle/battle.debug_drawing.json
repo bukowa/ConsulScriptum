@@ -1,0 +1,169 @@
+{
+  "interface": "battle.debug_drawing",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "Draws lines, circles and pegs on the ground for testing. Get it with empire_battle:debug_drawing(). Heights are ignored: everything follows the terrain.",
+  "methods": [
+    {
+      "name": "draw_circle_on_terrain",
+      "summary": "Draws a circle.",
+      "params": [
+        {
+          "name": "centre",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "How long it stays visible."
+        },
+        {
+          "name": "colour",
+          "type": "battle_colour",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x102167c0"
+      }
+    },
+    {
+      "name": "draw_line_on_terrain",
+      "summary": "Draws a line.",
+      "params": [
+        {
+          "name": "from",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "to",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "How long it stays visible."
+        },
+        {
+          "name": "colour",
+          "type": "battle_colour",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10216890"
+      }
+    },
+    {
+      "name": "draw_peg_on_terrain",
+      "summary": "Draws a peg.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "How long it stays visible."
+        },
+        {
+          "name": "colour",
+          "type": "battle_colour",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x102169e0"
+      }
+    },
+    {
+      "name": "draw_white_circle_on_terrain",
+      "summary": "Draws a white circle.",
+      "params": [
+        {
+          "name": "centre",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "How long it stays visible."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x102165e0"
+      }
+    },
+    {
+      "name": "draw_white_line_on_terrain",
+      "summary": "Draws a white line.",
+      "params": [
+        {
+          "name": "from",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "to",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "How long it stays visible."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10216670"
+      }
+    },
+    {
+      "name": "draw_white_peg_on_terrain",
+      "summary": "Draws a white peg.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "How long it stays visible."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10216720"
+      }
+    }
+  ]
+}

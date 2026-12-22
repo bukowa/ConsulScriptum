@@ -1,0 +1,375 @@
+{
+  "interface": "REGION_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "A region on the campaign map: its settlement, buildings, slots, owner and province.",
+  "methods": [
+    {
+      "name": "adjacent_region_list",
+      "summary": "The regions adjacent to this one.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a124f0"
+      }
+    },
+    {
+      "name": "building_exists",
+      "summary": "Whether a building with the given key stands in the region.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a12ff0"
+      }
+    },
+    {
+      "name": "building_superchain_exists",
+      "summary": "Whether a building of the given superchain stands in the region.",
+      "params": [
+        {
+          "name": "superchain_key",
+          "type": "string",
+          "doc": "Building superchain key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error.",
+        "Can crash the game if a building in the region has no chain data (not confirmed in game that this happens)."
+      ],
+      "source": {
+        "address": "0x10a130d0"
+      }
+    },
+    {
+      "name": "garrison_residence",
+      "summary": "The region's settlement, as a garrisoned place.",
+      "params": [],
+      "returns": [
+        {
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+          "doc": "The same settlement that settlement() returns."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a16ea0"
+      }
+    },
+    {
+      "name": "last_building_constructed_key",
+      "summary": "Key of the last building built in the region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19200"
+      }
+    },
+    {
+      "name": "majority_religion",
+      "summary": "The most common religion in the region's province, as counted at the start of the turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Religion key; \"\" if there is none."
+        }
+      ],
+      "pitfalls": [
+        "Not checked that the region belongs to a province; the result for such a region is not confirmed in game."
+      ],
+      "source": {
+        "address": "0x10a19410"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19aa0"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The region's key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1a5a0"
+      }
+    },
+    {
+      "name": "num_buildings",
+      "summary": "Number of buildings in the region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b2a0"
+      }
+    },
+    {
+      "name": "owning_faction",
+      "summary": "The faction that owns the region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "If the region has no owner, the result is an empty faction object, not NULL_SCRIPT_INTERFACE; calling methods on it can crash the game."
+      ],
+      "source": {
+        "address": "0x10a1b930"
+      }
+    },
+    {
+      "name": "province_name",
+      "summary": "The key of the region's province.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1c180"
+      }
+    },
+    {
+      "name": "public_order",
+      "summary": "Current public order in the region's province.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1c1f0"
+      }
+    },
+    {
+      "name": "region_wealth",
+      "summary": "The region's wealth.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1e7b0"
+      }
+    },
+    {
+      "name": "region_wealth_change_percent",
+      "summary": "The region's wealth change, in percent.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1e7f0"
+      }
+    },
+    {
+      "name": "resource_exists",
+      "summary": "Meant to tell whether the region has a resource; broken, always returns false.",
+      "params": [
+        {
+          "name": "resource_key",
+          "type": "string",
+          "doc": "Resource key (resources table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always false, even if the resource exists. Do not use it."
+      ],
+      "source": {
+        "address": "0x10a1e940"
+      }
+    },
+    {
+      "name": "sanitation",
+      "summary": "Total sanitation of the region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1ed80"
+      }
+    },
+    {
+      "name": "settlement",
+      "summary": "The region's settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SETTLEMENT_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1eee0"
+      }
+    },
+    {
+      "name": "slot_list",
+      "summary": "All building slots of the region, including empty ones.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SLOT_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1f360"
+      }
+    },
+    {
+      "name": "slot_type_exists",
+      "summary": "Whether the region has a slot of the given slot type.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Slot type key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a1f6c0"
+      }
+    },
+    {
+      "name": "squalor",
+      "summary": "Total squalor of the region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1f8d0"
+      }
+    },
+    {
+      "name": "tax_income",
+      "summary": "Tax income from the region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a20bc0"
+      }
+    },
+    {
+      "name": "town_wealth_growth",
+      "summary": "The region's town wealth growth.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a24c70"
+      }
+    }
+  ]
+}

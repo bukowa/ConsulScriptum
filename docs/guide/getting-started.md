@@ -1,4 +1,6 @@
 ---
+title: "Getting Started"
+description: "Install Consul Scriptum, open the console and run your first Lua script in Rome II, Attila or Thrones of Britannia."
 next:
   text: Installation
   link: /guide/installation-guide

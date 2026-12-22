@@ -1,0 +1,46 @@
+{
+  "interface": "battle.assault_equipment",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "The siege vehicles on the battlefield. Get it with empire_battle:assault_equipment().",
+  "methods": [
+    {
+      "name": "vehicle_count",
+      "summary": "Number of vehicles.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10231b00"
+      }
+    },
+    {
+      "name": "vehicle_item",
+      "summary": "The vehicle at a 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to vehicle_count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.vehicle",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "address": "0x10231b30"
+      }
+    }
+  ]
+}

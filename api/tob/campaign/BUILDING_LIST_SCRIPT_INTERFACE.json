@@ -1,0 +1,61 @@
+{
+  "interface": "BUILDING_LIST_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A list of buildings (BUILDING_SCRIPT_INTERFACE). Iterate with num_items() and item_at(0 .. num_items() - 1).",
+  "methods": [
+    {
+      "name": "is_empty",
+      "summary": "Whether the list has no items.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837610"
+      }
+    },
+    {
+      "name": "item_at",
+      "summary": "The item at a 0-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 0 to num_items() - 1."
+        }
+      ],
+      "returns": [
+        {
+          "type": "BUILDING_SCRIPT_INTERFACE|nil",
+          "doc": "nil for a negative index or a wrong argument."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game, or returns a broken object, for an index of num_items() or more: there is no upper bound check. Loop from 0 to num_items() - 1."
+      ],
+      "source": {
+        "address": "0x10837dd0"
+      }
+    },
+    {
+      "name": "num_items",
+      "summary": "Number of items in the list.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10840280"
+      }
+    }
+  ]
+}

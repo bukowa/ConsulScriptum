@@ -1,0 +1,132 @@
+{
+  "interface": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A member of a faction's family tree, with links to the parents.",
+  "methods": [
+    {
+      "name": "come_of_age",
+      "summary": "Whether the family member has come of age.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE::come_of_age",
+        "address": "0x158ff30"
+      }
+    },
+    {
+      "name": "father",
+      "summary": "The family member's father.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With no father the result is an empty object, not NULL_SCRIPT_INTERFACE, and its methods are unsafe to call. Check has_father() first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE::father",
+        "address": "0x158fd00"
+      }
+    },
+    {
+      "name": "has_father",
+      "summary": "Whether the family member has a father.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE::has_father",
+        "address": "0x158fc60"
+      }
+    },
+    {
+      "name": "has_mother",
+      "summary": "Whether the family member has a mother.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE::has_mother",
+        "address": "0x158fcb0"
+      }
+    },
+    {
+      "name": "has_trait",
+      "summary": "Whether the family member has the given trait.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key or a wrong argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE::has_trait",
+        "address": "0x158fe00"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b35c0"
+      }
+    },
+    {
+      "name": "mother",
+      "summary": "The family member's mother.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With no mother the result is an empty object, not NULL_SCRIPT_INTERFACE, and its methods are unsafe to call. Check has_mother() first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FAMILY_MEMBER_SCRIPT_INTERFACE::mother",
+        "address": "0x158fd80"
+      }
+    }
+  ]
+}

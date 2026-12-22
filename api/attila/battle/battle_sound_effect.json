@@ -1,0 +1,69 @@
+{
+  "interface": "battle_sound_effect",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "A sound you can play in the battle. Create it with battle_sound_effect:new(), then load() and play3D().",
+  "methods": [
+    {
+      "name": "is_playing",
+      "summary": "Whether the sound is playing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SOUND_EFFECT::is_playing",
+        "address": "0xcb1160"
+      }
+    },
+    {
+      "name": "load",
+      "summary": "Chooses the sound to play.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SOUND_EFFECT::load",
+        "address": "0xcb0ed0"
+      }
+    },
+    {
+      "name": "play3D",
+      "summary": "Plays the sound at a position on the battlefield.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SOUND_EFFECT::play3D",
+        "address": "0xcb0fc0"
+      }
+    },
+    {
+      "name": "stop",
+      "summary": "Stops the sound.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SOUND_EFFECT::stop",
+        "address": "0xcb10f0"
+      }
+    }
+  ]
+}

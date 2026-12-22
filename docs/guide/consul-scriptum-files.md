@@ -1,4 +1,6 @@
 ---
+title: "Local Files and Logs"
+description: "The config, log and history files Consul Scriptum creates, and what they are for."
 next:
   text: Debugging The World
   link: /guide/debugging-the-world

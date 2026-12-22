@@ -1,0 +1,1355 @@
+{
+  "interface": "empire_battle",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "The battle itself: its armies, camera, music, timers and event handlers. Create it with empire_battle:new().",
+  "methods": [
+    {
+      "name": "add_ping_icon",
+      "summary": "Puts a ping marker on the battlefield.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "type?",
+          "type": "integer",
+          "doc": "Marker type. Default 1."
+        },
+        {
+          "name": "waypoint?",
+          "type": "boolean",
+          "doc": "Default `false`."
+        },
+        {
+          "name": "rotation?",
+          "type": "number",
+          "doc": "Default 0."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The type counts only when you also pass `waypoint`."
+      ],
+      "source": {
+        "address": "0x101ac990"
+      }
+    },
+    {
+      "name": "advice_finished",
+      "summary": "Whether the advisor has stopped talking.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac8f0"
+      }
+    },
+    {
+      "name": "alliances",
+      "summary": "The alliances in the battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.alliances",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac460"
+      }
+    },
+    {
+      "name": "assault_equipment",
+      "summary": "The siege vehicles.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.assault_equipment",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac4a0"
+      }
+    },
+    {
+      "name": "buildings",
+      "summary": "The buildings.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.buildings",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac480"
+      }
+    },
+    {
+      "name": "camera",
+      "summary": "The camera.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.camera",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac4e0"
+      }
+    },
+    {
+      "name": "change_conflict_time_update_overridden",
+      "summary": "Stops or restarts the battle clock.",
+      "params": [
+        {
+          "name": "stopped",
+          "type": "boolean",
+          "doc": "`true` stops the clock."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac6f0"
+      }
+    },
+    {
+      "name": "change_victory_countdown_limit",
+      "summary": "Sets the time between the victory and the end of the battle.",
+      "params": [
+        {
+          "name": "seconds",
+          "type": "number",
+          "doc": "Time in seconds. A negative number: the battle does not end by itself."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac790"
+      }
+    },
+    {
+      "name": "cindy_playback",
+      "summary": "Plays a cinematic scene, including its camera.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": "Path of the scene file."
+        },
+        {
+          "name": "clear_scenes",
+          "type": "boolean",
+          "doc": "Remove the animated scenes when it ends."
+        },
+        {
+          "name": "expire_camera?",
+          "type": "boolean",
+          "doc": "Release the camera when it ends. Default `false`."
+        },
+        {
+          "name": "queued?",
+          "type": "boolean",
+          "doc": "`false` starts it at once instead of through the command queue."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "When you pass the fourth argument, the third one is ignored and counts as `false`."
+      ],
+      "source": {
+        "address": "0x101aca90"
+      }
+    },
+    {
+      "name": "cindy_playback_no_camera",
+      "summary": "Plays a cinematic scene without its camera.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": "Path of the scene file."
+        },
+        {
+          "name": "clear_scenes",
+          "type": "boolean",
+          "doc": "Remove the animated scenes when it ends."
+        },
+        {
+          "name": "queued?",
+          "type": "boolean",
+          "doc": "`false` starts it at once instead of through the command queue."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acaa0"
+      }
+    },
+    {
+      "name": "close_advisor",
+      "summary": "Closes the current advice.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aca50"
+      }
+    },
+    {
+      "name": "create_ui_attack_group",
+      "summary": "Shows a group of units with a target to attack in the interface.",
+      "params": [
+        {
+          "name": "target",
+          "type": "battle.unit",
+          "doc": ""
+        },
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "The units of the group."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acba0"
+      }
+    },
+    {
+      "name": "create_ui_defend_group",
+      "summary": "Shows a group of units with a place to defend in the interface.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "...",
+          "type": "battle.unit",
+          "doc": "The units of the group."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acbb0"
+      }
+    },
+    {
+      "name": "debug_drawing",
+      "summary": "Drawing on the ground, for testing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.debug_drawing",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac4c0"
+      }
+    },
+    {
+      "name": "disable_shortcut",
+      "summary": "Disables or enables a keyboard shortcut.",
+      "params": [
+        {
+          "name": "shortcut",
+          "type": "string",
+          "doc": "Name of the shortcut, for example `toggle_pause`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "`true` disables it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac8e0"
+      }
+    },
+    {
+      "name": "enable_cinematic_camera",
+      "summary": "Switches to the cinematic camera or back to the previous one.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing without exactly one argument."
+      ],
+      "source": {
+        "address": "0x101ac970"
+      }
+    },
+    {
+      "name": "enable_cinematic_ui",
+      "summary": "Hides the battle interface for a cinematic, or brings it back.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "show_cursor",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "show_borders?",
+          "type": "boolean",
+          "doc": "Black borders. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing with fewer than two or more than three arguments."
+      ],
+      "source": {
+        "address": "0x101ac960"
+      }
+    },
+    {
+      "name": "enable_tooltips",
+      "summary": "Turns tooltips on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac980"
+      }
+    },
+    {
+      "name": "end_benchmark",
+      "summary": "Makes the local player quit the battle.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "It does so in any battle, not only in a benchmark."
+      ],
+      "source": {
+        "address": "0x101acb90"
+      }
+    },
+    {
+      "name": "end_current_battle_phase",
+      "summary": "Ends the current phase for the local player, for example deployment.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac9f0"
+      }
+    },
+    {
+      "name": "error",
+      "summary": "Meant to report an error.",
+      "params": [
+        {
+          "name": "message",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing with the message: nothing is shown or logged."
+      ],
+      "source": {
+        "address": "0x101ac430"
+      }
+    },
+    {
+      "name": "fade_volume",
+      "summary": "Fades a volume to a new level.",
+      "params": [
+        {
+          "name": "type",
+          "type": "integer",
+          "doc": "0 music, 1 effects, 2 advisor, 3 voices, 4 interface, 5 movies, 6 voice chat, 7 master."
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "doc": "Rounded to a whole number."
+        },
+        {
+          "name": "fade_time",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac880"
+      }
+    },
+    {
+      "name": "get_volume",
+      "summary": "The volume set by scripts.",
+      "params": [
+        {
+          "name": "type",
+          "type": "integer",
+          "doc": "0 music, 1 effects, 2 advisor, 3 voices, 4 interface, 5 movies, 6 voice chat, 7 master."
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac860"
+      }
+    },
+    {
+      "name": "highlight_component",
+      "summary": "Highlights a part of the interface, or removes the highlight.",
+      "params": [
+        {
+          "name": "parent",
+          "type": "string",
+          "doc": "Name of a parent component."
+        },
+        {
+          "name": "component",
+          "type": "string",
+          "doc": "Name of the component."
+        },
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "square?",
+          "type": "boolean",
+          "doc": "Use a square highlight. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Without a boolean at the end the names are not read at all."
+      ],
+      "source": {
+        "address": "0x101aca10"
+      }
+    },
+    {
+      "name": "is_battle_over",
+      "summary": "Whether the battle has ended and the screen is frozen.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac9d0"
+      }
+    },
+    {
+      "name": "is_benchmarking_mode",
+      "summary": "Whether the game runs a benchmark.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb80"
+      }
+    },
+    {
+      "name": "is_movie_playing",
+      "summary": "Whether a movie is playing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aca00"
+      }
+    },
+    {
+      "name": "is_music_playing",
+      "summary": "Meant to tell whether a piece of music is playing.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Does not work: it always returns false."
+      ],
+      "source": {
+        "address": "0x101ac850"
+      }
+    },
+    {
+      "name": "local_alliance",
+      "summary": "The 1-based index of the local player's alliance, for battle.alliances item().",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aca20"
+      }
+    },
+    {
+      "name": "local_army",
+      "summary": "The 1-based index of the local player's army, for battle.armies item().",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aca30"
+      }
+    },
+    {
+      "name": "modify_battle_speed",
+      "summary": "Changes the battle speed and remembers the old one for restore_battle_speed().",
+      "params": [
+        {
+          "name": "speed",
+          "type": "number",
+          "doc": "A multiplier: 1 is normal speed, 2 is twice as fast."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Calling it twice in a row overwrites the remembered speed."
+      ],
+      "source": {
+        "address": "0x101ac590"
+      }
+    },
+    {
+      "name": "out",
+      "summary": "Meant to print a text.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Prints nothing: the text is prepared and then thrown away."
+      ],
+      "source": {
+        "address": "0x101ac380"
+      }
+    },
+    {
+      "name": "place_naval_mine",
+      "summary": "Places a naval mine.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac910"
+      }
+    },
+    {
+      "name": "play_movie",
+      "summary": "Plays a movie.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "play_audio",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing without exactly two arguments."
+      ],
+      "source": {
+        "address": "0x101ac9e0"
+      }
+    },
+    {
+      "name": "play_music",
+      "summary": "Plays a piece of music.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac810"
+      }
+    },
+    {
+      "name": "play_music_custom_fade",
+      "summary": "Plays a piece of music with a fade.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "fade_time",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac820"
+      }
+    },
+    {
+      "name": "random_number",
+      "summary": "A random number from 0 to 1.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac540"
+      }
+    },
+    {
+      "name": "register_battle_phase_handler",
+      "summary": "Calls your function when the battle phase changes. It gets a battle.commandevent whose get_name() is the phase.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "address": "0x101acb30"
+      }
+    },
+    {
+      "name": "register_command_handler",
+      "summary": "Calls your function for battle commands, such as unit orders. It gets a battle.commandevent.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "address": "0x101acb10"
+      }
+    },
+    {
+      "name": "register_input_handler",
+      "summary": "Calls your function when the player moves the camera. It gets the name of the input, for example `rotate up`.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old.",
+        "Names: `move forward`, `move forward fast`, `move backward`, `move left`, `move right`, `move up`, `move down`, `rotate left`, `rotate right`, `rotate up`, `rotate down`. With the mouse at the edge of the screen: `edge move forward`, `edge move backward`, `edge move left`, `edge move right`, `edge rotate left`, `edge rotate right`."
+      ],
+      "source": {
+        "address": "0x101acad0"
+      }
+    },
+    {
+      "name": "register_repeating_timer",
+      "summary": "Calls your function again and again. It gets the battle time in milliseconds. Stop it with unregister_timer().",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        },
+        {
+          "name": "interval_ms?",
+          "type": "integer",
+          "doc": "Time in milliseconds of battle time. Default 1000."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised.",
+        "One timer per function name: registering the same name again resets the timer.",
+        "Battle time moves in steps of 100 ms, so shorter times are not more precise."
+      ],
+      "source": {
+        "address": "0x101aca70"
+      }
+    },
+    {
+      "name": "register_singleshot_timer",
+      "summary": "Calls your function once after a delay. It gets the battle time in milliseconds.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        },
+        {
+          "name": "interval_ms?",
+          "type": "integer",
+          "doc": "Time in milliseconds of battle time. Default 1000."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised.",
+        "One timer per function name: registering the same name again resets the timer.",
+        "Battle time moves in steps of 100 ms, so shorter times are not more precise."
+      ],
+      "source": {
+        "address": "0x101aca60"
+      }
+    },
+    {
+      "name": "register_unit_selection_handler",
+      "summary": "Calls your function when a unit is selected or deselected. It gets the battle.unit and a boolean: true for selected.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "Name of a global function."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The function must already exist, or a Lua error is raised. There is one handler: a new one replaces the old."
+      ],
+      "source": {
+        "address": "0x101acaf0"
+      }
+    },
+    {
+      "name": "release_escape_key",
+      "summary": "Gives the Escape key back to the game after steal_escape_key().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac8b0"
+      }
+    },
+    {
+      "name": "release_input_focus",
+      "summary": "Gives the shortcuts and the interface back to the player after steal_input_focus().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac8d0"
+      }
+    },
+    {
+      "name": "remaining_conflict_time",
+      "summary": "Time left on the battle clock.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "If the battle length is set to a negative number, you get that number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac550"
+      }
+    },
+    {
+      "name": "remove_ping_icon",
+      "summary": "Removes a ping marker.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Also accepts one battle_vector instead of three numbers."
+      ],
+      "source": {
+        "address": "0x101ac9a0"
+      }
+    },
+    {
+      "name": "restore_battle_speed",
+      "summary": "Goes back to the speed from before modify_battle_speed().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac640"
+      }
+    },
+    {
+      "name": "set_banners_enabled",
+      "summary": "Shows or hides the unit banners.",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac9c0"
+      }
+    },
+    {
+      "name": "set_music_auto_playback",
+      "summary": "Sets whether the game chooses music by itself.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac7f0"
+      }
+    },
+    {
+      "name": "set_music_loop",
+      "summary": "Sets whether music loops.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac800"
+      }
+    },
+    {
+      "name": "set_volume",
+      "summary": "Sets a volume at once.",
+      "params": [
+        {
+          "name": "type",
+          "type": "integer",
+          "doc": "0 music, 1 effects, 2 advisor, 3 voices, 4 interface, 5 movies, 6 voice chat, 7 master."
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "doc": "Rounded to a whole number."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac870"
+      }
+    },
+    {
+      "name": "show_objective",
+      "summary": "Shows an objective on the screen.",
+      "params": [
+        {
+          "name": "objective_key",
+          "type": "string",
+          "doc": "Key from the `scripted_objectives` table."
+        },
+        {
+          "name": "duration_ms?",
+          "type": "number",
+          "doc": "Default 5000."
+        },
+        {
+          "name": "fade_ms?",
+          "type": "number",
+          "doc": "Default 2000."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Takes one or three arguments; two raise a Lua error.",
+        "An unknown key shows an empty text."
+      ],
+      "source": {
+        "address": "0x101ac9b0"
+      }
+    },
+    {
+      "name": "start_lighting_environment_cross_fade",
+      "summary": "Starts a cross-fade of the lighting.",
+      "params": [
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac950"
+      }
+    },
+    {
+      "name": "start_terrain_effect",
+      "summary": "Starts a named effect placed on the map.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac930"
+      }
+    },
+    {
+      "name": "steal_escape_key",
+      "summary": "Takes the Escape key from the game, so that it does not open the menu. The game calls your global function Esc_Key_Pressed() instead.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac8a0"
+      }
+    },
+    {
+      "name": "steal_input_focus",
+      "summary": "Takes the shortcuts and the interface away from the player. Pause and the Escape menu still work.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac8c0"
+      }
+    },
+    {
+      "name": "stop_cindy_playback",
+      "summary": "Stops a cinematic scene.",
+      "params": [
+        {
+          "name": "clear_scenes?",
+          "type": "boolean",
+          "doc": "Remove its animated scenes. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acab0"
+      }
+    },
+    {
+      "name": "stop_cindy_playback_no_camera",
+      "summary": "Stops a scene started with cindy_playback_no_camera().",
+      "params": [
+        {
+          "name": "clear_scenes?",
+          "type": "boolean",
+          "doc": "Remove its animated scenes. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acac0"
+      }
+    },
+    {
+      "name": "stop_music",
+      "summary": "Stops the music.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac830"
+      }
+    },
+    {
+      "name": "stop_music_custom_fade",
+      "summary": "Stops the music with a fade.",
+      "params": [
+        {
+          "name": "fade_time",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac840"
+      }
+    },
+    {
+      "name": "stop_terrain_effect",
+      "summary": "Stops an effect started with start_terrain_effect().",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac940"
+      }
+    },
+    {
+      "name": "subtitles",
+      "summary": "The subtitles.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.subtitles",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac520"
+      }
+    },
+    {
+      "name": "suppress_unit_musicians",
+      "summary": "Silences the musicians of the units.",
+      "params": [
+        {
+          "name": "suppress",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb70"
+      }
+    },
+    {
+      "name": "suppress_unit_voices",
+      "summary": "Silences the voices of the units.",
+      "params": [
+        {
+          "name": "suppress",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb60"
+      }
+    },
+    {
+      "name": "suspend_contextual_advice",
+      "summary": "Pauses or resumes advice about the current situation.",
+      "params": [
+        {
+          "name": "suspend",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101aca40"
+      }
+    },
+    {
+      "name": "trigger_projectile_launch",
+      "summary": "Fires a projectile from one place to another.",
+      "params": [
+        {
+          "name": "projectile_key",
+          "type": "string",
+          "doc": "Key from the `projectiles` table."
+        },
+        {
+          "name": "from",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "to",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown key does nothing."
+      ],
+      "source": {
+        "address": "0x101ac920"
+      }
+    },
+    {
+      "name": "ui_component",
+      "summary": "Finds a part of the interface by name.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "userdata|nil",
+          "doc": "nil if there is no such component. Wrap the result with `UIComponent()` before using it."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb50"
+      }
+    },
+    {
+      "name": "unlock_achievement",
+      "summary": "Unlocks an achievement for the player.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac890"
+      }
+    },
+    {
+      "name": "unregister_battle_phase_handler",
+      "summary": "Removes the function set with register_battle_phase_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb40"
+      }
+    },
+    {
+      "name": "unregister_command_handler",
+      "summary": "Removes the function set with register_command_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb20"
+      }
+    },
+    {
+      "name": "unregister_input_handler",
+      "summary": "Removes the function set with register_input_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acae0"
+      }
+    },
+    {
+      "name": "unregister_timer",
+      "summary": "Stops a timer.",
+      "params": [
+        {
+          "name": "function_name",
+          "type": "string",
+          "doc": "The name used to register it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error if there is no such timer."
+      ],
+      "source": {
+        "address": "0x101aca80"
+      }
+    },
+    {
+      "name": "unregister_unit_selection_handler",
+      "summary": "Removes the function set with register_unit_selection_handler().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101acb00"
+      }
+    },
+    {
+      "name": "vo_finished",
+      "summary": "Meant to tell whether the voice line has ended.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Does not work: it always returns true."
+      ],
+      "source": {
+        "address": "0x101ac900"
+      }
+    },
+    {
+      "name": "weather",
+      "summary": "The weather.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.weather",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac500"
+      }
+    }
+  ]
+}

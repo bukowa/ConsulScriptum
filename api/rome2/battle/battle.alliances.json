@@ -1,0 +1,46 @@
+{
+  "interface": "battle.alliances",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "The alliances in the battle. Get it with empire_battle:alliances().",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of alliances.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c62f0"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "The alliance at a 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.alliance",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101c6270"
+      }
+    }
+  ]
+}

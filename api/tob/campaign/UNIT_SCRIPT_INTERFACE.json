@@ -1,0 +1,275 @@
+{
+  "interface": "UNIT_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A unit in a military force on the campaign map.",
+  "methods": [
+    {
+      "name": "can_upgrade_unit",
+      "summary": "Whether a technology upgrade can be applied to the unit right now.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "false does not mean there is no upgrade: it is also false when the faction lacks money, the army is in the wrong stance, or it is outside its own territory. The reason is not returned."
+      ],
+      "source": {
+        "address": "0x108205c0"
+      }
+    },
+    {
+      "name": "can_upgrade_unit_equipment",
+      "summary": "Whether an equipment upgrade can be applied to the unit right now.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "false does not mean there is no upgrade: it is also false for lack of money, wrong stance, damaged equipment or being outside own territory. The reason is not returned."
+      ],
+      "source": {
+        "address": "0x10820600"
+      }
+    },
+    {
+      "name": "cqi",
+      "summary": "The unit's command queue index: a number that identifies it.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10824d50"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if there were no owner, so is_null_interface() cannot detect that case. Not confirmed in game that it happens."
+      ],
+      "source": {
+        "address": "0x1082d780"
+      }
+    },
+    {
+      "name": "force_commander",
+      "summary": "The general of the force the unit belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when there is none; check has_force_commander() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a force commander the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "address": "0x10830270"
+      }
+    },
+    {
+      "name": "has_force_commander",
+      "summary": "Whether the unit's force has a commander.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833ca0"
+      }
+    },
+    {
+      "name": "has_unit_commander",
+      "summary": "Whether the unit itself is led by a character.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x108347b0"
+      }
+    },
+    {
+      "name": "is_land_unit",
+      "summary": "Whether the unit is a land unit; the exact opposite of is_naval_unit().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837920"
+      }
+    },
+    {
+      "name": "is_naval_unit",
+      "summary": "Whether the unit is not a land unit; the exact opposite of is_land_unit().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837a10"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "military_force",
+      "summary": "The army or navy the unit belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game for a unit that does not belong to a force: this is not checked. Not confirmed in game that script can reach such units."
+      ],
+      "source": {
+        "address": "0x1083d1d0"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1083d620"
+      }
+    },
+    {
+      "name": "percentage_proportion_of_full_strength",
+      "summary": "The unit's current strength as a percentage of full strength.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 to 100."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10841fd0"
+      }
+    },
+    {
+      "name": "unit_category",
+      "summary": "The unit's category key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085ba80"
+      }
+    },
+    {
+      "name": "unit_class",
+      "summary": "The unit's class key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085bac0"
+      }
+    },
+    {
+      "name": "unit_commander",
+      "summary": "The character who leads this unit.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the unit has no commander; check has_unit_commander() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a unit commander the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "address": "0x1085bb00"
+      }
+    },
+    {
+      "name": "unit_key",
+      "summary": "The unit's key (main_units table).",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1085be50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "interface": "battle.weather",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "Weather and lighting. Get it with empire_battle:weather().",
+  "methods": [
+    {
+      "name": "add_dust",
+      "summary": "Adds dust to the weather.",
+      "params": [
+        {
+          "name": "level",
+          "type": "number",
+          "doc": "How strong it is."
+        },
+        {
+          "name": "start_delta",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4f20"
+      }
+    },
+    {
+      "name": "add_rain",
+      "summary": "Adds rain to the weather.",
+      "params": [
+        {
+          "name": "level",
+          "type": "number",
+          "doc": "How strong it is."
+        },
+        {
+          "name": "start_delta",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4e40"
+      }
+    },
+    {
+      "name": "add_snow",
+      "summary": "Adds snow to the weather.",
+      "params": [
+        {
+          "name": "level",
+          "type": "number",
+          "doc": "How strong it is."
+        },
+        {
+          "name": "start_delta",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c5000"
+      }
+    },
+    {
+      "name": "change_lighting",
+      "summary": "Loads another lighting file.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c50e0"
+      }
+    },
+    {
+      "name": "clear_weather",
+      "summary": "Clears the weather.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4db0"
+      }
+    },
+    {
+      "name": "enable_random_lightning",
+      "summary": "Turns random lightning on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c5150"
+      }
+    },
+    {
+      "name": "trigger_lightning_sheet",
+      "summary": "Triggers sheet lightning at a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c51f0"
+      }
+    },
+    {
+      "name": "trigger_lightning_strike",
+      "summary": "Triggers a lightning strike at a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c52d0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "interface": "SLOT_LIST_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A list of building slots (SLOT_SCRIPT_INTERFACE). Iterate with num_items() and item_at(0 .. num_items() - 1).",
+  "methods": [
+    {
+      "name": "buliding_type_exists",
+      "summary": "Whether any slot in the list holds a building with the given key.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "The name is misspelled in the game: call buliding_type_exists, not building_type_exists.",
+        "A wrong argument returns false, the same as \"not found\", without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_LIST_SCRIPT_INTERFACE::buliding_type_exists",
+        "address": "0x1592dd0"
+      }
+    },
+    {
+      "name": "is_empty",
+      "summary": "Whether the list has no items.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::LIST_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_LIST_SCRIPT_INTERFACE, EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE, EMPIRECAMPAIGN::REGION_SLOT>::is_empty",
+        "address": "0x15b2310"
+      }
+    },
+    {
+      "name": "item_at",
+      "summary": "The item at a 0-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 0 to num_items() - 1."
+        }
+      ],
+      "returns": [
+        {
+          "type": "SLOT_SCRIPT_INTERFACE|nil",
+          "doc": "nil for a negative index or a wrong argument."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game, or returns a broken object, for an index of num_items() or more: there is no upper bound check. Loop from 0 to num_items() - 1."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::LIST_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_LIST_SCRIPT_INTERFACE, EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE, EMPIRECAMPAIGN::REGION_SLOT>::item_at",
+        "address": "0x15b22a0"
+      }
+    },
+    {
+      "name": "num_items",
+      "summary": "Number of items in the list.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::LIST_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_LIST_SCRIPT_INTERFACE, EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_SCRIPT_INTERFACE, EMPIRECAMPAIGN::REGION_SLOT>::num_items",
+        "address": "0x15b2280"
+      }
+    },
+    {
+      "name": "slot_type_exists",
+      "summary": "Whether any slot in the list has the given slot type key.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Slot type key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false, the same as \"not found\", without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::SLOT_LIST_SCRIPT_INTERFACE::slot_type_exists",
+        "address": "0x1592ca0"
+      }
+    }
+  ]
+}

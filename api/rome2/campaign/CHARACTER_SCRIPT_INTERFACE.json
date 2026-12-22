@@ -1,0 +1,1197 @@
+{
+  "interface": "CHARACTER_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "A character on the campaign map (general, agent or other), with its statistics, traits, family and position.",
+  "methods": [
+    {
+      "name": "action_points_per_turn",
+      "summary": "The character's action points per turn (movement range).",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a11ad0"
+      }
+    },
+    {
+      "name": "action_points_remaining_percent",
+      "summary": "Meant to be the share of action points left, in percent; broken (see note).",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Only values near 0 or near 100; 0 when the character has no action points per turn."
+        }
+      ],
+      "pitfalls": [
+        "Broken: the division is done on whole numbers, so the result jumps between about 0 and about 100. Compute it yourself from action_points_per_turn() if you need a real percentage.",
+        "Which action point value the engine reads here is not fully known."
+      ],
+      "source": {
+        "address": "0x10a11b10"
+      }
+    },
+    {
+      "name": "age",
+      "summary": "The character's age.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a12690"
+      }
+    },
+    {
+      "name": "battles_fought",
+      "summary": "Number of battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a12d50"
+      }
+    },
+    {
+      "name": "battles_won",
+      "summary": "Number of battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a12d90"
+      }
+    },
+    {
+      "name": "body_guard_casulties",
+      "summary": "Share of the character's bodyguard unit lost in the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "From 0 to 1 (not a percentage); 0 when the character is not in the pending battle or it has no results yet."
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game when the character does not lead a unit in the pending battle. Only call it for a character who does.",
+        "Can crash the game, or give a wrong value, for a character in a reinforcing army: it reads the wrong army's data.",
+        "It does not check that the battle is still pending: it can read results left over from an earlier battle.",
+        "A bodyguard unit that started with 0 soldiers gives inf or NaN instead of a number."
+      ],
+      "source": {
+        "address": "0x10a12dd0"
+      }
+    },
+    {
+      "name": "character_type",
+      "summary": "Whether the character is of the given agent type.",
+      "params": [
+        {
+          "name": "agent_type",
+          "type": "string",
+          "doc": "Agent type key; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "It compares, it does not return the type. A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a138f0"
+      }
+    },
+    {
+      "name": "cqi",
+      "summary": "The character's index number (command queue index), used to refer to it in campaign commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a13bd0"
+      }
+    },
+    {
+      "name": "defensive_ambush_battles_fought",
+      "summary": "Number of defensive ambush battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a144c0"
+      }
+    },
+    {
+      "name": "defensive_ambush_battles_won",
+      "summary": "Number of defensive ambush battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14500"
+      }
+    },
+    {
+      "name": "defensive_battles_fought",
+      "summary": "Number of defensive battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14540"
+      }
+    },
+    {
+      "name": "defensive_battles_won",
+      "summary": "Number of defensive battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14580"
+      }
+    },
+    {
+      "name": "defensive_naval_battles_fought",
+      "summary": "Number of defensive naval battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a145c0"
+      }
+    },
+    {
+      "name": "defensive_naval_battles_won",
+      "summary": "Number of defensive naval battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14600"
+      }
+    },
+    {
+      "name": "defensive_sieges_fought",
+      "summary": "Number of defensive sieges the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14640"
+      }
+    },
+    {
+      "name": "defensive_sieges_won",
+      "summary": "Number of defensive sieges the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14680"
+      }
+    },
+    {
+      "name": "display_position_x",
+      "summary": "X position on the campaign map where the character is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Decimal number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14790"
+      }
+    },
+    {
+      "name": "display_position_y",
+      "summary": "Y position on the campaign map where the character is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Decimal number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a14850"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction the character belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if the character has no faction, so that case cannot be detected."
+      ],
+      "source": {
+        "address": "0x10a15d50"
+      }
+    },
+    {
+      "name": "forename",
+      "summary": "Whether the character's first name is the given localisation key.",
+      "params": [
+        {
+          "name": "db_key",
+          "type": "string",
+          "doc": "Localisation key of a first name; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the character has no first name."
+        }
+      ],
+      "pitfalls": [
+        "It compares, it does not return the name (use get_forename()). A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a16c00"
+      }
+    },
+    {
+      "name": "fought_in_battle",
+      "summary": "Whether the character's unit fought (in melee or with missiles) in the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when there is no pending battle, the character is not in it, or it has no results yet."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a16cb0"
+      }
+    },
+    {
+      "name": "garrison_residence",
+      "summary": "The settlement or other garrisoned place the character is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the character is not in a garrison residence."
+        }
+      ],
+      "pitfalls": [
+        "Check has_garrison_residence() before calling methods on the result."
+      ],
+      "source": {
+        "address": "0x10a16de0"
+      }
+    },
+    {
+      "name": "get_forename",
+      "summary": "The localisation key of the character's first name.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The key, not the displayed text; \"\" if the character has no first name."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a170f0"
+      }
+    },
+    {
+      "name": "get_political_party_id",
+      "summary": "The key of the character's political party, and whether the character leads it.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Party key; \"\" when the character has no party."
+        },
+        {
+          "type": "boolean",
+          "doc": "true when the character is the party leader."
+        }
+      ],
+      "pitfalls": [
+        "Returns two values: `local party, is_leader = character:get_political_party_id()`."
+      ],
+      "source": {
+        "address": "0x10a177f0"
+      }
+    },
+    {
+      "name": "get_surname",
+      "summary": "The localisation key of the character's family name.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The key, not the displayed text; \"\" if the character has no family name."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a178c0"
+      }
+    },
+    {
+      "name": "has_ancillary",
+      "summary": "Whether the character has the given ancillary.",
+      "params": [
+        {
+          "name": "ancillary_key",
+          "type": "string",
+          "doc": "Ancillary key (ancillaries table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key or a wrong argument."
+      ],
+      "source": {
+        "address": "0x10a17a40"
+      }
+    },
+    {
+      "name": "has_garrison_residence",
+      "summary": "Whether the character is in a settlement or other garrisoned place.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a17e40"
+      }
+    },
+    {
+      "name": "has_military_force",
+      "summary": "Whether the character commands an army or navy.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a17f80"
+      }
+    },
+    {
+      "name": "has_recruited_mercenaries",
+      "summary": "Whether the character has ever recruited mercenaries.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18030"
+      }
+    },
+    {
+      "name": "has_region",
+      "summary": "Whether the character is in a region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false while the campaign is still being set up."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18080"
+      }
+    },
+    {
+      "name": "has_skill",
+      "summary": "Whether the given skill is among the character's active skills.",
+      "params": [
+        {
+          "name": "skill_key",
+          "type": "string",
+          "doc": "Skill key; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a18120"
+      }
+    },
+    {
+      "name": "has_spouse",
+      "summary": "Whether the character is married.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18260"
+      }
+    },
+    {
+      "name": "has_trait",
+      "summary": "Whether the character has the given trait.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key or a wrong argument."
+      ],
+      "source": {
+        "address": "0x10a183a0"
+      }
+    },
+    {
+      "name": "in_port",
+      "summary": "Whether the character is in a settlement or garrisoned place whose region has a port.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "It checks whether the region has a port, not whether the character is in the port itself."
+      ],
+      "source": {
+        "address": "0x10a18640"
+      }
+    },
+    {
+      "name": "in_settlement",
+      "summary": "Whether the character is in a settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a186b0"
+      }
+    },
+    {
+      "name": "is_ambushing",
+      "summary": "Whether the character is laying an ambush.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18780"
+      }
+    },
+    {
+      "name": "is_besieging",
+      "summary": "Whether the character is laying siege.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18820"
+      }
+    },
+    {
+      "name": "is_blockading",
+      "summary": "Whether the character is blockading.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18870"
+      }
+    },
+    {
+      "name": "is_carrying_troops",
+      "summary": "Whether the character's army or navy is carrying another army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game for a character without an army or navy (agents, characters not leading a force). Call it only when has_military_force() is true."
+      ],
+      "source": {
+        "address": "0x10a188c0"
+      }
+    },
+    {
+      "name": "is_deployed",
+      "summary": "Whether the character is deployed (meaning not documented by the engine).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18930"
+      }
+    },
+    {
+      "name": "is_embedded_in_military_force",
+      "summary": "Whether the character is carried inside a military force.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18980"
+      }
+    },
+    {
+      "name": "is_faction_leader",
+      "summary": "Whether the character is the faction leader.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18a10"
+      }
+    },
+    {
+      "name": "is_hidden",
+      "summary": "Whether the given faction cannot see the character.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction that is looking; \"rebels\" for the rebel faction."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false (\"not hidden\"), without an error, for an unknown faction key or a wrong argument."
+      ],
+      "source": {
+        "address": "0x10a18a60"
+      }
+    },
+    {
+      "name": "is_male",
+      "summary": "Whether the character is male.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18bf0"
+      }
+    },
+    {
+      "name": "is_polititian",
+      "summary": "Whether the character is a politician. The name is misspelled in the game.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18db0"
+      }
+    },
+    {
+      "name": "logical_position_x",
+      "summary": "X of the character's logical position on the campaign map (whole number). display_position_x() gives where it is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19260"
+      }
+    },
+    {
+      "name": "logical_position_y",
+      "summary": "Y of the character's logical position on the campaign map (whole number). display_position_y() gives where it is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19300"
+      }
+    },
+    {
+      "name": "military_force",
+      "summary": "The army or navy the character commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the character commands no force."
+        }
+      ],
+      "pitfalls": [
+        "Check has_military_force() before calling methods on the result."
+      ],
+      "source": {
+        "address": "0x10a19490"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19870"
+      }
+    },
+    {
+      "name": "number_of_traits",
+      "summary": "Number of traits the character has.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b700"
+      }
+    },
+    {
+      "name": "offensive_ambush_battles_fought",
+      "summary": "Number of offensive ambush battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b730"
+      }
+    },
+    {
+      "name": "offensive_ambush_battles_won",
+      "summary": "Number of offensive ambush battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b770"
+      }
+    },
+    {
+      "name": "offensive_battles_fought",
+      "summary": "Number of offensive battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b7b0"
+      }
+    },
+    {
+      "name": "offensive_battles_won",
+      "summary": "Number of offensive battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b7f0"
+      }
+    },
+    {
+      "name": "offensive_naval_battles_fought",
+      "summary": "Number of offensive naval battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b830"
+      }
+    },
+    {
+      "name": "offensive_naval_battles_won",
+      "summary": "Number of offensive naval battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b870"
+      }
+    },
+    {
+      "name": "offensive_sieges_fought",
+      "summary": "Number of offensive sieges the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b8b0"
+      }
+    },
+    {
+      "name": "offensive_sieges_won",
+      "summary": "Number of offensive sieges the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b8f0"
+      }
+    },
+    {
+      "name": "percentage_of_own_alliance_killed",
+      "summary": "Meant to be the share of soldiers the character's side lost in the current pending battle, in percent; broken (see note).",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 when there are no results or the character is not in the battle."
+        }
+      ],
+      "pitfalls": [
+        "Broken: the division is done on whole numbers, so the result is 100 if the side lost any soldier and 0 if it lost none."
+      ],
+      "source": {
+        "address": "0x10a1bce0"
+      }
+    },
+    {
+      "name": "performed_action_this_turn",
+      "summary": "Whether the character has performed an action this turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1be40"
+      }
+    },
+    {
+      "name": "rank",
+      "summary": "The character's rank (stars).",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1e100"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the character is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the character is not in a region."
+        }
+      ],
+      "pitfalls": [
+        "Check has_region() before calling methods on the result."
+      ],
+      "source": {
+        "address": "0x10a1e1b0"
+      }
+    },
+    {
+      "name": "routed_in_battle",
+      "summary": "Whether the character's unit routed in the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when the character is not in the pending battle or it has no results yet."
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game, or give a wrong value, for a character in a reinforcing army: it reads the wrong army's data.",
+        "It does not check that the battle is still pending: it can read results left over from an earlier battle."
+      ],
+      "source": {
+        "address": "0x10a1ec60"
+      }
+    },
+    {
+      "name": "spouse",
+      "summary": "The character's husband or wife.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when there is none."
+        }
+      ],
+      "pitfalls": [
+        "Check has_spouse() before calling methods on the result."
+      ],
+      "source": {
+        "address": "0x10a1f860"
+      }
+    },
+    {
+      "name": "surname",
+      "summary": "Whether the character's family name is the given localisation key.",
+      "params": [
+        {
+          "name": "db_key",
+          "type": "string",
+          "doc": "Localisation key of a family name; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the character has no family name."
+        }
+      ],
+      "pitfalls": [
+        "It compares, it does not return the name (use get_surname()). A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a20aa0"
+      }
+    },
+    {
+      "name": "trait_level",
+      "summary": "The level of the given trait on the character.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "-1 if the character does not have the trait, the key is unknown, or the argument is wrong."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns -1 without an error."
+      ],
+      "source": {
+        "address": "0x10a252a0"
+      }
+    },
+    {
+      "name": "trait_points",
+      "summary": "The points the character has in the given trait.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 if the character does not have the trait or the key is unknown."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns 0 without an error. 0 cannot tell a missing trait from one with 0 points."
+      ],
+      "source": {
+        "address": "0x10a25360"
+      }
+    },
+    {
+      "name": "turns_at_sea",
+      "summary": "Number of turns the character has been at sea.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a25a30"
+      }
+    },
+    {
+      "name": "turns_in_enemy_regions",
+      "summary": "Number of turns the character has been in enemy territory.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a25a70"
+      }
+    },
+    {
+      "name": "turns_in_own_regions",
+      "summary": "Number of turns the character has been in its own territory.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a25ab0"
+      }
+    },
+    {
+      "name": "turns_without_battle_in_home_lands",
+      "summary": "Number of turns the character has spent in their own lands without a battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "When the count starts again was not checked."
+      ],
+      "source": {
+        "address": "0x10a25af0"
+      }
+    },
+    {
+      "name": "won_battle",
+      "summary": "Whether the character is on the winning side of the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when there is no pending battle or it is already complete."
+        }
+      ],
+      "pitfalls": [
+        "Becomes false once the battle is complete, so read it while the battle is still pending."
+      ],
+      "source": {
+        "address": "0x10a25fc0"
+      }
+    }
+  ]
+}

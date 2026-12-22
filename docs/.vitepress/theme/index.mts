@@ -8,6 +8,7 @@ import HeroDemo from './components/HeroDemo.vue'
 import MediaModal from './components/MediaModal.vue'
 import GameSwitcher from './components/GameSwitcher.vue'
 import GameLink from './components/GameLink.vue'
+import { installApiPopup } from './api-popup'
 
 // Home page playlist for the hero section
 export const HOME_PLAYLIST = [
@@ -107,6 +108,8 @@ export default {
     enhanceAppWithTabs(app)
 
     if (typeof window !== 'undefined') {
+      installApiPopup()
+
       // Global click handler for media (videos and images)
       document.addEventListener('click', (e) => {
         const target = e.target as HTMLElement
@@ -165,6 +168,19 @@ export default {
           state.isModalOpen = true
         }
       })
+
+      // Long outlines are taller than the screen; keep the active entry in view.
+      new MutationObserver((mutations) => {
+        const box = document.querySelector('.aside-container') as HTMLElement | null
+        if (!box || !mutations.some(m => box.contains(m.target) && (m.target as HTMLElement).classList.contains('outline-link'))) return
+        const link = box.querySelector('.outline-link.active')
+        if (!link) {
+          box.scrollTop = 0
+          return
+        }
+        const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top
+        if (top < 80 || top > box.clientHeight - 80) box.scrollTop += top - box.clientHeight / 3
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'], subtree: true })
 
       // Close sidebar on anchor link click (mobile)
       document.addEventListener('click', (e) => {

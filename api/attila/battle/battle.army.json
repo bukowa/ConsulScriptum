@@ -1,0 +1,188 @@
+{
+  "interface": "battle.army",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "An army in the battle: its units and ships, its commander and its faction.",
+  "methods": [
+    {
+      "name": "army_handicap",
+      "summary": "The battle difficulty handicap of the army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "In later Total War games 1 means easy, 0 normal, -1 hard and -2 very hard. Not confirmed for this game."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::army_handicap",
+        "address": "0xcbd0d0"
+      }
+    },
+    {
+      "name": "change_faction",
+      "summary": "Changes the faction of the army.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key from the `factions` table."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::change_faction",
+        "address": "0xcbd2b0"
+      }
+    },
+    {
+      "name": "create_unit_controller",
+      "summary": "Creates an empty unit controller for this army. Add units to it, then give them orders.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.unit_controller|nil",
+          "doc": "nil if the army has no units."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::create_unit_controller",
+        "address": "0xcbcf90"
+      }
+    },
+    {
+      "name": "enable_army_destruction_morale_effect",
+      "summary": "Sets whether the morale of the army can break as a whole.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::enable_army_destruction_morale_effect",
+        "address": "0xcbd3a0"
+      }
+    },
+    {
+      "name": "get_reinforcement_ships",
+      "summary": "The ships of the army that reinforces this one.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ships",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With several reinforcing armies you get the last one.",
+        "Without reinforcements the result is not nil but a meaningless value. Check get_reinforcement_units() first: it does return nil."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::get_reinforcement_ships",
+        "address": "0xcbd1e0"
+      }
+    },
+    {
+      "name": "get_reinforcement_units",
+      "summary": "The units of the army that reinforces this one.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.units|nil",
+          "doc": "nil without reinforcements."
+        }
+      ],
+      "pitfalls": [
+        "With several reinforcing armies you get only the first one."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::get_reinforcement_units",
+        "address": "0xcbd130"
+      }
+    },
+    {
+      "name": "is_commander_alive",
+      "summary": "Whether the commander of the army is alive.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::is_commander_alive",
+        "address": "0xcbd000"
+      }
+    },
+    {
+      "name": "is_commander_invincible",
+      "summary": "Whether the commander of the army was set up as invincible.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::is_commander_invincible",
+        "address": "0xcbd060"
+      }
+    },
+    {
+      "name": "quit_battle",
+      "summary": "Makes the army leave the battle, as if its player quit.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::quit_battle",
+        "address": "0xcbd420"
+      }
+    },
+    {
+      "name": "ships",
+      "summary": "The ships of the army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ships",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::ships",
+        "address": "0xcdb700"
+      }
+    },
+    {
+      "name": "units",
+      "summary": "The land units of the army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.units",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMY::units",
+        "address": "0xcdb6a0"
+      }
+    }
+  ]
+}

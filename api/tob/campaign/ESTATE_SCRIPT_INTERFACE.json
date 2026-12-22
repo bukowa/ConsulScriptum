@@ -1,0 +1,68 @@
+{
+  "interface": "ESTATE_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "An estate that can be given to a character. Passed by the CharacterAssignedEstate and CharacterStrippedOfEstate events.",
+  "methods": [
+    {
+      "name": "estate_record_key",
+      "summary": "The key of the estate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Estate key (estates table)."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1082d250"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Whether this is a null object.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "owner",
+      "summary": "The character who holds the estate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10841ad0"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the estate is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10848440"
+      }
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "interface": "GARRISON_RESIDENCE_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A place that can hold a garrison: a settlement or another region slot.",
+  "methods": [
+    {
+      "name": "army",
+      "summary": "The army garrisoned here.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when there is no army; check has_army() first."
+        }
+      ],
+      "pitfalls": [
+        "Without an army the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::army",
+        "address": "0x1591b10"
+      }
+    },
+    {
+      "name": "buildings",
+      "summary": "The buildings here: for a settlement, the buildings in all its slots; for another slot, its one building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "BUILDING_LIST_SCRIPT_INTERFACE",
+          "doc": "Empty slots are skipped."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::buildings",
+        "address": "0x1591ca0"
+      }
+    },
+    {
+      "name": "can_assault",
+      "summary": "Whether the besieger can assault this place now.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when it is not under siege."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::can_assault",
+        "address": "0x1592100"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns this place.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::faction",
+        "address": "0x1591a80"
+      }
+    },
+    {
+      "name": "has_army",
+      "summary": "Whether an army is garrisoned here.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::has_army",
+        "address": "0x1591950"
+      }
+    },
+    {
+      "name": "has_navy",
+      "summary": "Whether a navy is garrisoned here.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::has_navy",
+        "address": "0x15919a0"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3720"
+      }
+    },
+    {
+      "name": "is_settlement",
+      "summary": "Whether this place is a settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::is_settlement",
+        "address": "0x1591ea0"
+      }
+    },
+    {
+      "name": "is_slot",
+      "summary": "Whether this place is a region slot.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::is_slot",
+        "address": "0x1591f00"
+      }
+    },
+    {
+      "name": "is_under_siege",
+      "summary": "Whether this place is under siege.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::is_under_siege",
+        "address": "0x1591e40"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::model",
+        "address": "0x15919f0"
+      }
+    },
+    {
+      "name": "navy",
+      "summary": "The navy garrisoned here.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when there is no navy; check has_navy() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a navy the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::navy",
+        "address": "0x1591b90"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region this place is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::region",
+        "address": "0x1591c10"
+      }
+    },
+    {
+      "name": "settlement_interface",
+      "summary": "This place as a settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SETTLEMENT_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when this place is not a settlement; check is_settlement() first."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::settlement_interface",
+        "address": "0x1591f60"
+      }
+    },
+    {
+      "name": "slot_interface",
+      "summary": "This place as a region slot.",
+      "params": [],
+      "returns": [
+        {
+          "type": "SLOT_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when this place is not a slot; check is_slot() first."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::slot_interface",
+        "address": "0x1592030"
+      }
+    },
+    {
+      "name": "unit_count",
+      "summary": "Number of units in the garrisoned army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 when there is no army."
+        }
+      ],
+      "pitfalls": [
+        "Counts only the army; units of a garrisoned navy are not included."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::GARRISON_RESIDENCE_SCRIPT_INTERFACE::unit_count",
+        "address": "0x1591de0"
+      }
+    }
+  ]
+}

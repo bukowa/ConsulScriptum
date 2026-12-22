@@ -1,0 +1,84 @@
+{
+  "interface": "UNIT_LIST_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A list of units (UNIT_SCRIPT_INTERFACE). Iterate with num_items() and item_at(0 .. num_items() - 1).",
+  "methods": [
+    {
+      "name": "has_unit",
+      "summary": "Whether any unit in the list has the given unit key.",
+      "params": [
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "Unit key (main_units table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false, the same as \"not found\", without an error."
+      ],
+      "source": {
+        "address": "0x10834710"
+      }
+    },
+    {
+      "name": "is_empty",
+      "summary": "Whether the list has no items.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10837610"
+      }
+    },
+    {
+      "name": "item_at",
+      "summary": "The item at a 0-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 0 to num_items() - 1."
+        }
+      ],
+      "returns": [
+        {
+          "type": "UNIT_SCRIPT_INTERFACE|nil",
+          "doc": "nil for a negative index or a wrong argument."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game, or returns a broken object, for an index of num_items() or more: there is no upper bound check. Loop from 0 to num_items() - 1."
+      ],
+      "source": {
+        "address": "0x10838000"
+      }
+    },
+    {
+      "name": "num_items",
+      "summary": "Number of items in the list.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10840280"
+      }
+    }
+  ]
+}

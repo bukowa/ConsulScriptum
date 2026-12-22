@@ -1,4 +1,6 @@
 ---
+title: "Debugging the Game UI"
+description: "Inspect and change Total War UI components from Lua with Consul Scriptum."
 next:
   text: Scripting Manual
   link: /guide/scripting-manual
@@ -206,10 +208,10 @@ Once you have a wrapped UIComponent, these are the most commonly used methods fo
 | Category | Method | What It Does |
 | :--- | :--- | :--- |
 | **Identity** | `Id()` | Returns the component's string ID |
-| **Hierarchy** | `Find("id")` | Finds a child by ID (**returns raw!**) |
+| **Hierarchy** | `Find("id")` | Finds a component by ID at any depth (**returns raw!**) |
 | **Hierarchy** | `Parent()` | Returns the parent component (**raw!**) |
 | **Hierarchy** | `ChildCount()` | Number of direct children |
-| **Visibility** | `Visible()` | Is the component visible? |
+| **Visibility** | `Visible()` | Is the component set to be shown? `Visible(true)` also checks its parents |
 | **Visibility** | `SetVisible(bool)` | Show or hide the component |
 | **State** | `CurrentState()` | Current visual state name |
 | **State** | `SetState("state")` | Switch to a different visual state |
@@ -224,7 +226,7 @@ Once you have a wrapped UIComponent, these are the most commonly used methods fo
 | **Layout** | `Resize(w, h)` | Resize the component |
 
 > [!NOTE]
-> Methods like `Find()` and `Parent()` return **raw** component pointers. Remember to wrap them with `UIComponent(...)` before calling further methods. See the [full method list](#further-reading-uicomponent-api) for your game below.
+> Methods like `Find()` and `Parent()` return **raw** component pointers. Remember to wrap them with `UIComponent(...)` before calling further methods. See the [full list of methods](#further-reading-uicomponent-api) for your game below.
 
 ## Technical Overview
 
@@ -234,26 +236,11 @@ chain. The resulting unified report is then pretty-printed to both the visual co
 
 ## Further Reading: UIComponent API
 
-The UIComponent methods in the ConsulScriptum API reference are **raw engine dumps** — they list which methods exist but don't include parameter documentation. For detailed descriptions of what each method does and its expected arguments, refer to the **Troy** documentation linked below.
+Every `UIComponent` method of your game, with arguments, return values and pitfalls:
 
-> [!IMPORTANT]
-> The Troy docs cover a **superset** of methods. Not all methods listed there are available in Rome II or Attila. Always check your game's API reference first to confirm a method exists before using it.
+- [Rome II](../reference/rome2-uicomponent)
+- [Attila](../reference/attila-uicomponent)
+- [Thrones of Britannia](../reference/tob-uicomponent)
 
-:::tabs key:game
-
-== Rome II
-- **Your game's methods**: [Rome II — UIComponent Reference](../reference/rome2-api#uicomponent)
-- **Detailed docs (Troy)**: [Troy — UIComponent Documentation](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#)
-
-== Attila
-- **Your game's methods**: [Attila — UIComponent Reference](../reference/attila-api#uicomponent)
-- **Detailed docs (Troy)**: [Troy — UIComponent Documentation](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#)
-
-== ToB
-- **Your game's methods**: [ToB — UIComponent Reference](../reference/tob-api#uicomponent)
-- **Detailed docs (Troy)**: [Troy — UIComponent Documentation](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#)
-
-:::
-
-> [!TIP]
-> **Workflow**: First check your game's reference to confirm the method exists, then look it up in the Troy docs for the full description and parameter details.
+> [!WARNING]
+> Creative Assembly's documentation for later games, such as [Troy](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#), lists methods these games do not have, and some arguments are in a different order.

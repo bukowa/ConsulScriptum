@@ -1,0 +1,99 @@
+{
+  "interface": "cinematic_script",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "Plays cinematic scenes on the campaign map. Obtained from game_interface:cinematic().",
+  "methods": [
+    {
+      "name": "cindy_playback",
+      "summary": "Plays a cinematic scene, including its camera.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": "Path of the scene file."
+        },
+        {
+          "name": "clear_scenes",
+          "type": "boolean",
+          "doc": "Remove the animated scenes when it ends."
+        },
+        {
+          "name": "expire_camera?",
+          "type": "boolean",
+          "doc": "Release the camera when it ends. Default `false`."
+        },
+        {
+          "name": "queued?",
+          "type": "boolean",
+          "doc": "`false` starts it at once instead of through the command queue."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "When you pass the fourth argument, the third one is ignored and counts as `false`."
+      ],
+      "source": {
+        "address": "0x10d408b0"
+      }
+    },
+    {
+      "name": "cindy_playback_no_camera",
+      "summary": "Plays a cinematic scene without its camera.",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "doc": "Path of the scene file."
+        },
+        {
+          "name": "clear_scenes",
+          "type": "boolean",
+          "doc": "Remove the animated scenes when it ends."
+        },
+        {
+          "name": "queued?",
+          "type": "boolean",
+          "doc": "`false` starts it at once instead of through the command queue."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10d40a40"
+      }
+    },
+    {
+      "name": "stop_cindy_playback",
+      "summary": "Stops a cinematic scene.",
+      "params": [
+        {
+          "name": "clear_scenes?",
+          "type": "boolean",
+          "doc": "Remove its animated scenes. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c23e0"
+      }
+    },
+    {
+      "name": "stop_cindy_playback_no_camera",
+      "summary": "Stops a scene started with cindy_playback_no_camera().",
+      "params": [
+        {
+          "name": "clear_scenes?",
+          "type": "boolean",
+          "doc": "Remove its animated scenes. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c2470"
+      }
+    }
+  ]
+}

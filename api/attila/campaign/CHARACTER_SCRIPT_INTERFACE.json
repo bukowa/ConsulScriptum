@@ -1,0 +1,1351 @@
+{
+  "interface": "CHARACTER_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A character on the campaign map (general, agent or other), with its statistics, traits, family and position.",
+  "methods": [
+    {
+      "name": "action_points_per_turn",
+      "summary": "The character's action points per turn (movement range).",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::action_points_per_turn",
+        "address": "0x158e350"
+      }
+    },
+    {
+      "name": "action_points_remaining_percent",
+      "summary": "Meant to be the share of action points left, in percent; broken (see note).",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Only values near 0 or near 100; 0 when the character has no action points per turn."
+        }
+      ],
+      "pitfalls": [
+        "Broken: the division is done on whole numbers, so the result jumps between about 0 and about 100. Compute it yourself from action_points_per_turn() if you need a real percentage.",
+        "Which action point value the engine reads here is not fully known."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::action_points_remaining_percent",
+        "address": "0x158e270"
+      }
+    },
+    {
+      "name": "age",
+      "summary": "The character's age.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::age",
+        "address": "0x158e3f0"
+      }
+    },
+    {
+      "name": "battles_fought",
+      "summary": "Number of battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::battles_fought",
+        "address": "0x158e220"
+      }
+    },
+    {
+      "name": "battles_won",
+      "summary": "Number of battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::battles_won",
+        "address": "0x158ec00"
+      }
+    },
+    {
+      "name": "body_guard_casulties",
+      "summary": "Share of the character's bodyguard unit lost in the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "From 0 to 1 (not a percentage); 0 when the character is not in the pending battle or it has no results yet."
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game when the character does not lead a unit in the pending battle. Only call it for a character who does.",
+        "Can crash the game, or give a wrong value, for a character in a reinforcing army: it reads the wrong army's data.",
+        "It does not check that the battle is still pending: it can read results left over from an earlier battle.",
+        "A bodyguard unit that started with 0 soldiers gives inf or NaN instead of a number."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::body_guard_casulties",
+        "address": "0x158f580"
+      }
+    },
+    {
+      "name": "character_type",
+      "summary": "Whether the character is of the given agent type.",
+      "params": [
+        {
+          "name": "agent_type",
+          "type": "string",
+          "doc": "Agent type key; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "It compares, it does not return the type. A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::character_type",
+        "address": "0x158de60"
+      }
+    },
+    {
+      "name": "command_queue_index",
+      "summary": "The character's index number, used to refer to it in campaign commands. Same as cqi().",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::command_queue_index",
+        "address": "0x158fbf0"
+      }
+    },
+    {
+      "name": "cqi",
+      "summary": "The character's index number (command queue index), used to refer to it in campaign commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::cqi",
+        "address": "0x158f010"
+      }
+    },
+    {
+      "name": "defensive_ambush_battles_fought",
+      "summary": "Number of defensive ambush battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_ambush_battles_fought",
+        "address": "0x158efc0"
+      }
+    },
+    {
+      "name": "defensive_ambush_battles_won",
+      "summary": "Number of defensive ambush battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_ambush_battles_won",
+        "address": "0x158ef70"
+      }
+    },
+    {
+      "name": "defensive_battles_fought",
+      "summary": "Number of defensive battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_battles_fought",
+        "address": "0x158ed40"
+      }
+    },
+    {
+      "name": "defensive_battles_won",
+      "summary": "Number of defensive battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_battles_won",
+        "address": "0x158ecf0"
+      }
+    },
+    {
+      "name": "defensive_naval_battles_fought",
+      "summary": "Number of defensive naval battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_naval_battles_fought",
+        "address": "0x158ee80"
+      }
+    },
+    {
+      "name": "defensive_naval_battles_won",
+      "summary": "Number of defensive naval battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_naval_battles_won",
+        "address": "0x158ee30"
+      }
+    },
+    {
+      "name": "defensive_sieges_fought",
+      "summary": "Number of defensive sieges the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_sieges_fought",
+        "address": "0x158e670"
+      }
+    },
+    {
+      "name": "defensive_sieges_won",
+      "summary": "Number of defensive sieges the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::defensive_sieges_won",
+        "address": "0x158e6c0"
+      }
+    },
+    {
+      "name": "display_position_x",
+      "summary": "X position on the campaign map where the character is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Decimal number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::display_position_x",
+        "address": "0x158eb40"
+      }
+    },
+    {
+      "name": "display_position_y",
+      "summary": "Y position on the campaign map where the character is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Decimal number."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::display_position_y",
+        "address": "0x158eba0"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction the character belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if the character has no faction, so is_null_interface() cannot detect that case."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::faction",
+        "address": "0x158d800"
+      }
+    },
+    {
+      "name": "family_member",
+      "summary": "The character's entry in the family tree.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a family member object, even if the character has none, so is_null_interface() cannot detect that case."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::family_member",
+        "address": "0x158fb70"
+      }
+    },
+    {
+      "name": "father",
+      "summary": "The character's father.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With no father the result is an empty object, not NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect it. Check has_father() first.",
+        "Unsafe on a character without family data: it is not checked first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::father",
+        "address": "0x158fa50"
+      }
+    },
+    {
+      "name": "forename",
+      "summary": "Whether the character's first name is the given localisation key.",
+      "params": [
+        {
+          "name": "db_key",
+          "type": "string",
+          "doc": "Localisation key of a first name; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the character has no first name."
+        }
+      ],
+      "pitfalls": [
+        "It compares, it does not return the name (use get_forename()). A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::forename",
+        "address": "0x158d9b0"
+      }
+    },
+    {
+      "name": "fought_in_battle",
+      "summary": "Whether the character's unit fought (in melee or with missiles) in the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when there is no pending battle, the character is not in it, or it has no results yet."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::fought_in_battle",
+        "address": "0x158e7b0"
+      }
+    },
+    {
+      "name": "garrison_residence",
+      "summary": "The settlement or other garrisoned place the character is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the character is not in a garrison residence."
+        }
+      ],
+      "pitfalls": [
+        "Check has_garrison_residence() or is_null_interface() before calling methods on the result."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::garrison_residence",
+        "address": "0x158d780"
+      }
+    },
+    {
+      "name": "get_forename",
+      "summary": "The localisation key of the character's first name.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The key, not the displayed text; \"\" if the character has no first name."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::get_forename",
+        "address": "0x158db50"
+      }
+    },
+    {
+      "name": "get_surname",
+      "summary": "The localisation key of the character's family name.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The key, not the displayed text; \"\" if the character has no family name."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::get_surname",
+        "address": "0x158dbe0"
+      }
+    },
+    {
+      "name": "gravitas",
+      "summary": "The character's political gravitas.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::gravitas",
+        "address": "0x158f8f0"
+      }
+    },
+    {
+      "name": "has_ancillary",
+      "summary": "Whether the character has the given ancillary.",
+      "params": [
+        {
+          "name": "ancillary_key",
+          "type": "string",
+          "doc": "Ancillary key (ancillaries table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key or a wrong argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_ancillary",
+        "address": "0x158e120"
+      }
+    },
+    {
+      "name": "has_father",
+      "summary": "Whether the character has a father.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Unsafe on a character without family data: it is not checked first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_father",
+        "address": "0x158f990"
+      }
+    },
+    {
+      "name": "has_garrison_residence",
+      "summary": "Whether the character is in a settlement or other garrisoned place.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_garrison_residence",
+        "address": "0x158d5b0"
+      }
+    },
+    {
+      "name": "has_military_force",
+      "summary": "Whether the character commands an army or navy.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_military_force",
+        "address": "0x158d690"
+      }
+    },
+    {
+      "name": "has_mother",
+      "summary": "Whether the character has a mother.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Unsafe on a character without family data: it is not checked first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_mother",
+        "address": "0x158f9f0"
+      }
+    },
+    {
+      "name": "has_recruited_mercenaries",
+      "summary": "Whether the character has ever recruited mercenaries.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_recruited_mercenaries",
+        "address": "0x158f3d0"
+      }
+    },
+    {
+      "name": "has_region",
+      "summary": "Whether the character is in a region.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false while the campaign is still being set up."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_region",
+        "address": "0x158d600"
+      }
+    },
+    {
+      "name": "has_skill",
+      "summary": "Whether the given skill is among the character's active skills.",
+      "params": [
+        {
+          "name": "skill_key",
+          "type": "string",
+          "doc": "Skill key; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_skill",
+        "address": "0x158f0c0"
+      }
+    },
+    {
+      "name": "has_trait",
+      "summary": "Whether the character has the given trait.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key or a wrong argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::has_trait",
+        "address": "0x158df20"
+      }
+    },
+    {
+      "name": "in_port",
+      "summary": "Whether the character is in a settlement or garrisoned place whose region has a port.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "It checks whether the region has a port, not whether the character is in the port itself."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::in_port",
+        "address": "0x158dce0"
+      }
+    },
+    {
+      "name": "in_settlement",
+      "summary": "Whether the character is in a settlement.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::in_settlement",
+        "address": "0x158dc70"
+      }
+    },
+    {
+      "name": "is_ambushing",
+      "summary": "Whether the character is laying an ambush.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_ambushing",
+        "address": "0x158e490"
+      }
+    },
+    {
+      "name": "is_besieging",
+      "summary": "Whether the character is laying siege.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_besieging",
+        "address": "0x158dd50"
+      }
+    },
+    {
+      "name": "is_blockading",
+      "summary": "Whether the character is blockading.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_blockading",
+        "address": "0x158dda0"
+      }
+    },
+    {
+      "name": "is_carrying_troops",
+      "summary": "Whether the character's army or navy is carrying another army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game for a character without an army or navy (agents, characters not leading a force). Call it only when has_military_force() is true."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_carrying_troops",
+        "address": "0x158ddf0"
+      }
+    },
+    {
+      "name": "is_deployed",
+      "summary": "Whether the character is deployed (meaning not documented by the engine).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_deployed",
+        "address": "0x158f380"
+      }
+    },
+    {
+      "name": "is_embedded_in_military_force",
+      "summary": "Whether the character is carried inside a military force.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_embedded_in_military_force",
+        "address": "0x158f060"
+      }
+    },
+    {
+      "name": "is_faction_leader",
+      "summary": "Whether the character is the faction leader.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_faction_leader",
+        "address": "0x158e5d0"
+      }
+    },
+    {
+      "name": "is_hidden",
+      "summary": "Whether the given faction cannot see the character.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction that is looking; \"rebels\" for the rebel faction."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false (\"not hidden\"), without an error, for an unknown faction key or a wrong argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_hidden",
+        "address": "0x158f250"
+      }
+    },
+    {
+      "name": "is_male",
+      "summary": "Whether the character is male.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_male",
+        "address": "0x158e3a0"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3510"
+      }
+    },
+    {
+      "name": "is_politician",
+      "summary": "Whether the character is a politician.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::is_politician",
+        "address": "0x158f8a0"
+      }
+    },
+    {
+      "name": "logical_position_x",
+      "summary": "X of the character's logical position on the campaign map (whole number). display_position_x() gives where it is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::logical_position_x",
+        "address": "0x158eaa0"
+      }
+    },
+    {
+      "name": "logical_position_y",
+      "summary": "Y of the character's logical position on the campaign map (whole number). display_position_y() gives where it is drawn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::logical_position_y",
+        "address": "0x158eaf0"
+      }
+    },
+    {
+      "name": "loyalty",
+      "summary": "The character's loyalty.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::loyalty",
+        "address": "0x158f940"
+      }
+    },
+    {
+      "name": "military_force",
+      "summary": "The army or navy the character commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the character commands no force."
+        }
+      ],
+      "pitfalls": [
+        "Check has_military_force() or is_null_interface() before calling methods on the result."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::military_force",
+        "address": "0x158d920"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::model",
+        "address": "0x158d6f0"
+      }
+    },
+    {
+      "name": "mother",
+      "summary": "The character's mother.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With no mother the result is an empty object, not NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect it. Check has_mother() first.",
+        "Unsafe on a character without family data: it is not checked first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::mother",
+        "address": "0x158fae0"
+      }
+    },
+    {
+      "name": "number_of_traits",
+      "summary": "Number of traits the character has.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::number_of_traits",
+        "address": "0x158f710"
+      }
+    },
+    {
+      "name": "offensive_ambush_battles_fought",
+      "summary": "Number of offensive ambush battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_ambush_battles_fought",
+        "address": "0x158ef20"
+      }
+    },
+    {
+      "name": "offensive_ambush_battles_won",
+      "summary": "Number of offensive ambush battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_ambush_battles_won",
+        "address": "0x158eed0"
+      }
+    },
+    {
+      "name": "offensive_battles_fought",
+      "summary": "Number of offensive battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_battles_fought",
+        "address": "0x158eca0"
+      }
+    },
+    {
+      "name": "offensive_battles_won",
+      "summary": "Number of offensive battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_battles_won",
+        "address": "0x158ec50"
+      }
+    },
+    {
+      "name": "offensive_naval_battles_fought",
+      "summary": "Number of offensive naval battles the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_naval_battles_fought",
+        "address": "0x158ede0"
+      }
+    },
+    {
+      "name": "offensive_naval_battles_won",
+      "summary": "Number of offensive naval battles the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_naval_battles_won",
+        "address": "0x158ed90"
+      }
+    },
+    {
+      "name": "offensive_sieges_fought",
+      "summary": "Number of offensive sieges the character has fought.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_sieges_fought",
+        "address": "0x158e710"
+      }
+    },
+    {
+      "name": "offensive_sieges_won",
+      "summary": "Number of offensive sieges the character has won.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::offensive_sieges_won",
+        "address": "0x158e760"
+      }
+    },
+    {
+      "name": "percentage_of_own_alliance_killed",
+      "summary": "Meant to be the share of soldiers the character's side lost in the current pending battle, in percent; broken (see note).",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 when there are no results or the character is not in the battle."
+        }
+      ],
+      "pitfalls": [
+        "Broken: the division is done on whole numbers, so the result is 100 if the side lost any soldier and 0 if it lost none."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::percentage_of_own_alliance_killed",
+        "address": "0x158e9b0"
+      }
+    },
+    {
+      "name": "performed_action_this_turn",
+      "summary": "Whether the character has performed an action this turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::performed_action_this_turn",
+        "address": "0x158e440"
+      }
+    },
+    {
+      "name": "rank",
+      "summary": "The character's rank (stars).",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::rank",
+        "address": "0x158e620"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the character is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the character is not in a region."
+        }
+      ],
+      "pitfalls": [
+        "Check has_region() or is_null_interface() before calling methods on the result."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::region",
+        "address": "0x158d890"
+      }
+    },
+    {
+      "name": "routed_in_battle",
+      "summary": "Whether the character's unit routed in the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when the character is not in the pending battle or it has no results yet."
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game, or give a wrong value, for a character in a reinforcing army: it reads the wrong army's data.",
+        "It does not check that the battle is still pending: it can read results left over from an earlier battle."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::routed_in_battle",
+        "address": "0x158f420"
+      }
+    },
+    {
+      "name": "surname",
+      "summary": "Whether the character's family name is the given localisation key.",
+      "params": [
+        {
+          "name": "db_key",
+          "type": "string",
+          "doc": "Localisation key of a family name; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the character has no family name."
+        }
+      ],
+      "pitfalls": [
+        "It compares, it does not return the name (use get_surname()). A wrong argument returns false without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::surname",
+        "address": "0x158da80"
+      }
+    },
+    {
+      "name": "trait_level",
+      "summary": "The level of the given trait on the character.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "-1 if the character does not have the trait, the key is unknown, or the argument is wrong."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns -1 without an error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::trait_level",
+        "address": "0x158f750"
+      }
+    },
+    {
+      "name": "trait_points",
+      "summary": "The points the character has in the given trait.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 if the character does not have the trait or the key is unknown."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns 0 without an error. 0 cannot tell a missing trait from one with 0 points."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::trait_points",
+        "address": "0x158e020"
+      }
+    },
+    {
+      "name": "turns_at_sea",
+      "summary": "Number of turns the character has been at sea.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::turns_at_sea",
+        "address": "0x158e4e0"
+      }
+    },
+    {
+      "name": "turns_in_enemy_regions",
+      "summary": "Number of turns the character has been in enemy territory.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::turns_in_enemy_regions",
+        "address": "0x158e580"
+      }
+    },
+    {
+      "name": "turns_in_own_regions",
+      "summary": "Number of turns the character has been in its own territory.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::turns_in_own_regions",
+        "address": "0x158e530"
+      }
+    },
+    {
+      "name": "won_battle",
+      "summary": "Whether the character is on the winning side of the current pending battle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when there is no pending battle or it is already complete."
+        }
+      ],
+      "pitfalls": [
+        "Becomes false once the battle is complete, so read it while the battle is still pending."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CHARACTER_SCRIPT_INTERFACE::won_battle",
+        "address": "0x158e910"
+      }
+    }
+  ]
+}

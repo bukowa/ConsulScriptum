@@ -2,10 +2,22 @@ import { defineConfig } from 'vitepress'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 
+const SITE = 'https://consulscriptum.com'
+
+// Copies of the home page (generate-aliases.js); only the home page itself should be indexed.
+const HOME_ALIASES = ['attila', 'rome2', 'tob']
+
 export default withMermaid(defineConfig({
     markdown: {
         config(md) {
             md.use(tabsMarkdownPlugin)
+            // The default label of a heading link repeats the heading's HTML tags as text.
+            md.core.ruler.push('plain_anchor_label', (state) => {
+                for (const token of state.tokens.flatMap(t => t.children ?? [])) {
+                    const label = token.type === 'link_open' && token.attrGet('aria-label')
+                    if (label) token.attrSet('aria-label', label.replace(/<[^>]*>| *\{#[^}]*\}/g, ''))
+                }
+            })
         }
     },
 
@@ -19,7 +31,25 @@ export default withMermaid(defineConfig({
     lastUpdated: true,
     cleanUrls: true,
     sitemap: {
-        hostname: 'https://consulscriptum.com/'
+        hostname: `${SITE}/`,
+        transformItems: (items) => items.filter(({url}) => !HOME_ALIASES.includes(url))
+    },
+    srcExclude: ['**/parts/**', 'todo.md'],
+
+    transformPageData(pageData, {siteConfig}) {
+        const path = pageData.relativePath.replace(/(^|index)\.md$|\.md$/, '')
+        const url = `${SITE}/${HOME_ALIASES.includes(path) ? '' : path}`
+        const title = pageData.title || siteConfig.site.title
+        const description = pageData.description || siteConfig.site.description
+        pageData.frontmatter.head ??= []
+        pageData.frontmatter.head.push(
+            ['link', {rel: 'canonical', href: url}],
+            ['meta', {property: 'og:url', content: url}],
+            ['meta', {property: 'og:title', content: title}],
+            ['meta', {property: 'og:description', content: description}],
+            ['meta', {name: 'twitter:title', content: title}],
+            ['meta', {name: 'twitter:description', content: description}]
+        )
     },
 
     head: [
@@ -34,21 +64,10 @@ export default withMermaid(defineConfig({
 
         // Open Graph
         ['meta', {property: 'og:type', content: 'website'}],
-        ['meta', {property: 'og:title', content: 'Consul Scriptum'}],
-        ['meta', {
-            property: 'og:description',
-            content: 'An in-game Lua console and script runner for Total War: Rome II, Attila, and ToB.'
-        }],
         ['meta', {property: 'og:image', content: 'https://consulscriptum.com/logo.png'}],
-        ['meta', {property: 'og:url', content: 'https://consulscriptum.com/'}],
 
         // Twitter
         ['meta', {name: 'twitter:card', content: 'summary'}],
-        ['meta', {name: 'twitter:title', content: 'Consul Scriptum'}],
-        ['meta', {
-            name: 'twitter:description',
-            content: 'An in-game Lua console and script runner for Total War: Rome II, Attila, and ToB.'
-        }],
         ['meta', {name: 'twitter:image', content: 'https://consulscriptum.com/logo.png'}],
     ],
 
@@ -59,6 +78,15 @@ export default withMermaid(defineConfig({
         nav: [
             { text: 'Getting started', link: '/guide/getting-started' },
             { text: 'Scripting Manual', link: '/guide/scripting-manual' },
+            {
+                text: 'LUA API',
+                activeMatch: '^/reference/(rome2|attila|tob)-',
+                items: [
+                    { text: 'Rome II', link: '/reference/rome2-api' },
+                    { text: 'Attila', link: '/reference/attila-api' },
+                    { text: 'Thrones of Britannia', link: '/reference/tob-api' },
+                ]
+            },
             {
                 text: 'DOWNLOAD',
                 items: [
@@ -73,9 +101,9 @@ export default withMermaid(defineConfig({
                 items: [
                     {text: 'Changelog', link: '/guide/changelog'},
                     {text: 'GitHub', link: 'https://github.com/bukowa/ConsulScriptum'},
+                    {text: 'Credits', link: '/credits'},
                 ]
             },
-            { text: 'Credits', link: '/credits' }
         ],
 
         sidebar: [
@@ -103,7 +131,6 @@ export default withMermaid(defineConfig({
                     {text: 'Debugging The World', link: '/guide/debugging-the-world'},
                     {text: 'Debugging The UI', link: '/guide/debugging-the-ui'},
                     {text: 'HTML UI Debugger', link: '/guide/html-ui-debugger'},
-                    {text: 'Scripting Manual', link: '/guide/scripting-manual'},
                     {text: 'Battle mode', link: '/guide/battle-mode-scripting'},
                     {text: 'Tips & Tricks', link: '/guide/tips-and-tricks'},
                 ]
@@ -116,22 +143,59 @@ export default withMermaid(defineConfig({
                 ]
             },
             {
+                text: 'Game Scripting',
+                items: [
+                    {text: 'Scripting Manual', link: '/guide/scripting-manual'},
+                    {text: 'Custom battle scripts', link: '/guide/custom-battle-scripts'},
+                ]
+            },
+            {
+                text: 'Lua API',
+                items: [
+                    {
+                        text: 'Rome II',
+                        link: '/reference/rome2-api',
+                        docFooterText: 'Rome II API',
+                        collapsed: true,
+                        items: [
+                            {text: 'Campaign', link: '/reference/rome2-campaign-api', docFooterText: 'Rome II Campaign API'},
+                            {text: 'Battle', link: '/reference/rome2-battle-api', docFooterText: 'Rome II Battle API'},
+                            {text: 'UIComponent', link: '/reference/rome2-uicomponent', docFooterText: 'Rome II UIComponent'},
+                            {text: 'Events', link: '/reference/rome2-events', docFooterText: 'Rome II Events'},
+                        ]
+                    },
+                    {
+                        text: 'Attila',
+                        link: '/reference/attila-api',
+                        docFooterText: 'Attila API',
+                        collapsed: true,
+                        items: [
+                            {text: 'Campaign', link: '/reference/attila-campaign-api', docFooterText: 'Attila Campaign API'},
+                            {text: 'Battle', link: '/reference/attila-battle-api', docFooterText: 'Attila Battle API'},
+                            {text: 'UIComponent', link: '/reference/attila-uicomponent', docFooterText: 'Attila UIComponent'},
+                            {text: 'Events', link: '/reference/attila-events', docFooterText: 'Attila Events'},
+                        ]
+                    },
+                    {
+                        text: 'Thrones of Britannia',
+                        link: '/reference/tob-api',
+                        docFooterText: 'Thrones of Britannia API',
+                        collapsed: true,
+                        items: [
+                            {text: 'Campaign', link: '/reference/tob-campaign-api', docFooterText: 'Thrones of Britannia Campaign API'},
+                            {text: 'Battle', link: '/reference/tob-battle-api', docFooterText: 'Thrones of Britannia Battle API'},
+                            {text: 'UIComponent', link: '/reference/tob-uicomponent', docFooterText: 'Thrones of Britannia UIComponent'},
+                            {text: 'Events', link: '/reference/tob-events', docFooterText: 'Thrones of Britannia Events'},
+                        ]
+                    },
+                ]
+            },
+            {
                 text: 'Consul Reference',
                 items: [
                     {text: 'Consul API', link: '/reference/internal-lua-api'},
                     {text: 'Consul scripts', link: '/reference/consul-scripts-reference'},
                     {text: 'Console commands', link: '/reference/console-commands'},
-                ]
-            },
-            {
-                text: 'Game Reference',
-                items: [
-                    { text: 'Rome II API Reference', link: '/reference/rome2-api' },
-                    { text: 'Rome II Event Reference', link: '/reference/rome2-events' },
-                    { text: 'Attila API Reference', link: '/reference/attila-api' },
-                    { text: 'Attila Event Reference', link: '/reference/attila-events' },
-                    { text: 'ToB API Reference', link: '/reference/tob-api' },
-                    { text: 'ToB Event Reference', link: '/reference/tob-events' },
                 ]
             },
             {

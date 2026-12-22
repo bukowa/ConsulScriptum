@@ -1,0 +1,48 @@
+{
+  "interface": "battle.alliances",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "The alliances in the battle. Get it with empire_battle:alliances().",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of alliances.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCES::count",
+        "address": "0xcbd990"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "The alliance at a 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.alliance",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ALLIANCES::item",
+        "address": "0xcbd8f0"
+      }
+    }
+  ]
+}

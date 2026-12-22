@@ -1,0 +1,334 @@
+{
+  "interface": "MILITARY_FORCE_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "An army or a navy on the campaign map, with its general, units and (for hordes) buildings.",
+  "methods": [
+    {
+      "name": "active_stance",
+      "summary": "The stance the force is in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The full stance name, e.g. \"MILITARY_FORCE_ACTIVE_STANCE_TYPE_AMBUSH\". Possible endings: DEFAULT, MARCH, AMBUSH, LAND_RAID, SET_CAMP, MUSTER, DOUBLE_TIME, SEA_RAID, PATROL, ASSEMBLE_FLEET, SETTLE."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::active_stance",
+        "address": "0x1593990"
+      }
+    },
+    {
+      "name": "building_exists",
+      "summary": "Whether one of the horde's buildings has the given building level key.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building level key (building_levels table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for a force that is not a horde or a wrong argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::building_exists",
+        "address": "0x1593bb0"
+      }
+    },
+    {
+      "name": "buildings",
+      "summary": "The buildings in the horde's slots.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_BUILDING_LIST_SCRIPT_INTERFACE",
+          "doc": "Empty list for a force that is not a horde; empty slots are skipped."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::buildings",
+        "address": "0x1593d10"
+      }
+    },
+    {
+      "name": "can_activate_stance",
+      "summary": "Whether the force can switch to the given stance now.",
+      "params": [
+        {
+          "name": "stance",
+          "type": "string",
+          "doc": "Full stance name as returned by active_stance(), e.g. \"MILITARY_FORCE_ACTIVE_STANCE_TYPE_AMBUSH\"; exact, case-sensitive."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for a short or lower-case name (e.g. \"AMBUSH\") or a wrong argument."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::can_activate_stance",
+        "address": "0x1593a20"
+      }
+    },
+    {
+      "name": "character_list",
+      "summary": "The characters in the force.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::character_list",
+        "address": "0x1593610"
+      }
+    },
+    {
+      "name": "command_queue_index",
+      "summary": "The force's index number (CQI), used to refer to it in campaign commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::command_queue_index",
+        "address": "0x1593b10"
+      }
+    },
+    {
+      "name": "contains_mercenaries",
+      "summary": "Whether any unit of the force was recruited as a mercenary.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::contains_mercenaries",
+        "address": "0x15938b0"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the force.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if there were no owner, so is_null_interface() cannot detect that case. Not confirmed in game that it happens."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::faction",
+        "address": "0x1593750"
+      }
+    },
+    {
+      "name": "garrison_residence",
+      "summary": "The settlement or fort the force is garrisoned in.",
+      "params": [],
+      "returns": [
+        {
+          "type": "GARRISON_RESIDENCE_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the force is not in a garrison; check has_garrison_residence() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a garrison the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::garrison_residence",
+        "address": "0x1593830"
+      }
+    },
+    {
+      "name": "general_character",
+      "summary": "The force's general.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when the force has no general; check has_general() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a general the result is NULL_SCRIPT_INTERFACE: calling any method other than is_null_interface() on it raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::general_character",
+        "address": "0x15936c0"
+      }
+    },
+    {
+      "name": "has_garrison_residence",
+      "summary": "Whether the force is garrisoned in a settlement or fort.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::has_garrison_residence",
+        "address": "0x15937e0"
+      }
+    },
+    {
+      "name": "has_general",
+      "summary": "Whether the force has a general.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::has_general",
+        "address": "0x15933d0"
+      }
+    },
+    {
+      "name": "is_army",
+      "summary": "Whether the force is a land force; the exact opposite of is_navy().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::is_army",
+        "address": "0x1593430"
+      }
+    },
+    {
+      "name": "is_horde",
+      "summary": "Whether the force is a horde (it has building slots).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::is_horde",
+        "address": "0x1593b60"
+      }
+    },
+    {
+      "name": "is_navy",
+      "summary": "Whether the force is a naval force.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::is_navy",
+        "address": "0x1593480"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b39e0"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::model",
+        "address": "0x15934d0"
+      }
+    },
+    {
+      "name": "unit_list",
+      "summary": "The force's units.",
+      "params": [],
+      "returns": [
+        {
+          "type": "UNIT_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::unit_list",
+        "address": "0x1593560"
+      }
+    },
+    {
+      "name": "upkeep",
+      "summary": "The force's upkeep, with all upkeep effects applied.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::MILITARY_FORCE_SCRIPT_INTERFACE::upkeep",
+        "address": "0x1593940"
+      }
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "interface": "battle.camera",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "The battle camera. Get it with empire_battle:camera(). Angles are in degrees.",
+  "methods": [
+    {
+      "name": "change_depth_of_field",
+      "summary": "Changes the depth of field blur. With only a duration it goes back to normal.",
+      "params": [
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": "Length of the transition in seconds."
+        },
+        {
+          "name": "focus_distance?",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "focal_length?",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "blur_size?",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Takes either one argument or all four; anything else raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101abb60"
+      }
+    },
+    {
+      "name": "change_height_range",
+      "summary": "Limits how low and how high the camera can go.",
+      "params": [
+        {
+          "name": "min_height",
+          "type": "number",
+          "doc": "Lowest height. A negative number: the default."
+        },
+        {
+          "name": "max_height",
+          "type": "number",
+          "doc": "Highest height. A negative number: the default."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abd20"
+      }
+    },
+    {
+      "name": "disable_anchor_to_army",
+      "summary": "Lets the camera move freely, away from the army.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abe70"
+      }
+    },
+    {
+      "name": "disable_functionality",
+      "summary": "Turns off one way of moving the camera.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "`camera_all_functions`, or a source (`keys`, `mouse`, `edge`, `ui`) followed by `_height_up_down`, `_pan_left_right`, `_pitch_up_down`, `_forward_backwards`, `_strafe_left_right`, `_follow_camera`, `_zoom_camera`, `_context_camera` or `_all_functions`, e.g. `mouse_zoom_camera`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name raises a Lua error, and so do capital letters."
+      ],
+      "source": {
+        "address": "0x101aba90"
+      }
+    },
+    {
+      "name": "disable_shake",
+      "summary": "Turns off camera shake.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abe00"
+      }
+    },
+    {
+      "name": "enable_anchor_to_army",
+      "summary": "Keeps the camera near the army.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing in battles where the anchor is permanently off."
+      ],
+      "source": {
+        "address": "0x101abe30"
+      }
+    },
+    {
+      "name": "enable_functionality",
+      "summary": "Turns one way of moving the camera back on.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Same names as for disable_functionality()."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name raises a Lua error, and so do capital letters."
+      ],
+      "source": {
+        "address": "0x101ab9c0"
+      }
+    },
+    {
+      "name": "enable_shake",
+      "summary": "Turns on camera shake.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abdd0"
+      }
+    },
+    {
+      "name": "fade",
+      "summary": "Fades the screen to black or back.",
+      "params": [
+        {
+          "name": "to_black",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": "Length of the transition in seconds."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abc70"
+      }
+    },
+    {
+      "name": "look_at",
+      "summary": "Moves the camera so that it looks at a position.",
+      "params": [
+        {
+          "name": "target",
+          "type": "battle_vector",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": "Length of the transition in seconds. 0 moves the camera at once."
+        },
+        {
+          "name": "angle?",
+          "type": "number",
+          "doc": "Direction to look from. Pass `false` to let the game choose."
+        },
+        {
+          "name": "linear?",
+          "type": "boolean",
+          "doc": "Linear movement. Default `false`."
+        },
+        {
+          "name": "fov?",
+          "type": "number",
+          "doc": "Field of view."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ab620"
+      }
+    },
+    {
+      "name": "move_to",
+      "summary": "Moves the camera to a position, looking at a target.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector",
+          "doc": "Where the camera goes."
+        },
+        {
+          "name": "target",
+          "type": "battle_vector",
+          "doc": "What it looks at."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": "Length of the transition in seconds. 0 moves the camera at once."
+        },
+        {
+          "name": "linear?",
+          "type": "boolean",
+          "doc": "Linear movement. Default `false`."
+        },
+        {
+          "name": "fov?",
+          "type": "number",
+          "doc": "Field of view."
+        },
+        {
+          "name": "near?",
+          "type": "number",
+          "doc": "Near clip distance."
+        },
+        {
+          "name": "far?",
+          "type": "number",
+          "doc": "Far clip distance."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ab7a0"
+      }
+    },
+    {
+      "name": "position",
+      "summary": "Where the camera is.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ab9a0"
+      }
+    },
+    {
+      "name": "target",
+      "summary": "The point the camera looks at.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ab9b0"
+      }
+    }
+  ]
+}

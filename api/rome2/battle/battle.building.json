@@ -1,0 +1,215 @@
+{
+  "interface": "battle.building",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "A building on the battlefield.",
+  "methods": [
+    {
+      "name": "alliance_owner_id",
+      "summary": "The internal id of the alliance that owns the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "4294967295 if nobody owns it."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4410"
+      }
+    },
+    {
+      "name": "capacity",
+      "summary": "Meant to return how many men fit in the building.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Does not work: the engine has no code behind it and the result is meaningless."
+      ],
+      "source": {
+        "address": "0x101c4a80"
+      }
+    },
+    {
+      "name": "central_position",
+      "summary": "The centre of the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4340"
+      }
+    },
+    {
+      "name": "change_immune_to_catching_fire",
+      "summary": "Sets whether the building can catch fire.",
+      "params": [
+        {
+          "name": "flammable",
+          "type": "boolean",
+          "doc": "`true`: it can catch fire. `false`: it cannot."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Works the opposite way to its name: pass `false` to make the building immune."
+      ],
+      "source": {
+        "address": "0x101c4820"
+      }
+    },
+    {
+      "name": "change_immune_to_fire_damage",
+      "summary": "Sets whether fire can damage the building.",
+      "params": [
+        {
+          "name": "immune",
+          "type": "boolean",
+          "doc": "`true` protects it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4730"
+      }
+    },
+    {
+      "name": "change_is_destructible",
+      "summary": "Sets whether the building can be destroyed.",
+      "params": [
+        {
+          "name": "destructible",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4930"
+      }
+    },
+    {
+      "name": "change_on_fire",
+      "summary": "Sets the building on fire or puts the fire out.",
+      "params": [
+        {
+          "name": "on_fire?",
+          "type": "boolean",
+          "doc": "Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4620"
+      }
+    },
+    {
+      "name": "currently_garrisoned",
+      "summary": "Meant to return the garrison of the building.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Does not work: the engine has no code behind it and the result is meaningless."
+      ],
+      "source": {
+        "address": "0x101c4a80"
+      }
+    },
+    {
+      "name": "destroy",
+      "summary": "Destroys the building.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c49e0"
+      }
+    },
+    {
+      "name": "health",
+      "summary": "Health of the most damaged piece of the building, where 1 is undamaged.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4a90"
+      }
+    },
+    {
+      "name": "hide",
+      "summary": "Hides the building.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c44d0"
+      }
+    },
+    {
+      "name": "is_garrisoned",
+      "summary": "Meant to return whether the building is garrisoned.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Does not work: the engine has no code behind it and the result is meaningless."
+      ],
+      "source": {
+        "address": "0x101c4a80"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The model key of the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4480"
+      }
+    },
+    {
+      "name": "position",
+      "summary": "The position of the building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c42a0"
+      }
+    },
+    {
+      "name": "show",
+      "summary": "Shows the building again after hide().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c4570"
+      }
+    }
+  ]
+}

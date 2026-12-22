@@ -1,3 +1,8 @@
+---
+title: "Credits"
+description: "The people and projects behind Consul Scriptum."
+---
+
 # Credits & Acknowledgments
 
 Consul Scriptum would not be possible without the incredible help and support of the community. Thank you!

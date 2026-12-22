@@ -1,0 +1,156 @@
+{
+  "interface": "REGION_MANAGER_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "Looks up regions, settlements and building slots.",
+  "methods": [
+    {
+      "name": "faction_region_list",
+      "summary": "The regions owned by the given faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE|nil",
+          "doc": "nil when the faction key is unknown or the argument is wrong."
+        }
+      ],
+      "pitfalls": [
+        "Returns nil (not an empty list) for an unknown faction key or a wrong argument; calling :num_items() on nil raises a Lua error. Check for nil."
+      ],
+      "source": {
+        "address": "0x10a16450"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19800"
+      }
+    },
+    {
+      "name": "region_by_key",
+      "summary": "The region with the given key.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no region has this key."
+        }
+      ],
+      "pitfalls": [
+        "An unknown key returns NULL_SCRIPT_INTERFACE. It has no methods; see NULL_SCRIPT_INTERFACE for how to recognise it.",
+        "A wrong argument returns NULL_SCRIPT_INTERFACE without an error."
+      ],
+      "source": {
+        "address": "0x10a1e280"
+      }
+    },
+    {
+      "name": "region_list",
+      "summary": "All regions.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1e5a0"
+      }
+    },
+    {
+      "name": "resource_exists_anywhere",
+      "summary": "Meant to tell whether a resource exists in any region; broken, always returns false.",
+      "params": [
+        {
+          "name": "resource_key",
+          "type": "string",
+          "doc": "Resource key (resources table); ignored."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always false, even if the resource exists. Check the regions yourself instead."
+      ],
+      "source": {
+        "address": "0x10a1eab0"
+      }
+    },
+    {
+      "name": "settlement_by_key",
+      "summary": "The settlement with the given key.",
+      "params": [
+        {
+          "name": "settlement_key",
+          "type": "string",
+          "doc": "Settlement key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "SETTLEMENT_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no settlement has this key."
+        }
+      ],
+      "pitfalls": [
+        "An unknown key returns NULL_SCRIPT_INTERFACE. It has no methods; see NULL_SCRIPT_INTERFACE for how to recognise it.",
+        "A wrong argument returns NULL_SCRIPT_INTERFACE without an error."
+      ],
+      "source": {
+        "address": "0x10a1ef50"
+      }
+    },
+    {
+      "name": "slot_by_key",
+      "summary": "The building slot with the given key.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Slot key, as returned by slot:name()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "SLOT_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no slot has this key."
+        }
+      ],
+      "pitfalls": [
+        "An unknown key returns NULL_SCRIPT_INTERFACE. It has no methods; see NULL_SCRIPT_INTERFACE for how to recognise it.",
+        "A wrong argument returns NULL_SCRIPT_INTERFACE without an error."
+      ],
+      "source": {
+        "address": "0x10a1f1b0"
+      }
+    }
+  ]
+}

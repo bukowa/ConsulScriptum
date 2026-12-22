@@ -1,0 +1,191 @@
+{
+  "interface": "battle.ship",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "A ship and its crew.",
+  "methods": [
+    {
+      "name": "bearing",
+      "summary": "The direction the ship faces, in degrees from 0 to 360.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::bearing",
+        "address": "0xcb1940"
+      }
+    },
+    {
+      "name": "deploy_reinforcement",
+      "summary": "Sets whether a reinforcement ship deploys by itself or waits for manual deployment.",
+      "params": [
+        {
+          "name": "deploy",
+          "type": "boolean",
+          "doc": "`true` deploys by itself, `false` waits."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::deploy_reinforcement",
+        "address": "0xcb1d00"
+      }
+    },
+    {
+      "name": "hull_damage",
+      "summary": "Damage to the hull: the average over its 8 parts.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::hull_damage",
+        "address": "0xcb1ad0"
+      }
+    },
+    {
+      "name": "is_routing",
+      "summary": "Whether the ship is routing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::is_routing",
+        "address": "0xcb1bd0"
+      }
+    },
+    {
+      "name": "is_surrendered",
+      "summary": "Whether the ship has surrendered.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::is_surrendered",
+        "address": "0xcb1c30"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The script name of the ship. A ship without one returns its 1-based index in the army as text.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::name",
+        "address": "0xcb1680"
+      }
+    },
+    {
+      "name": "number_of_men_alive",
+      "summary": "Number of men alive on the ship: marines, seamen, gunners and officers.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::number_of_men_alive",
+        "address": "0xcb1c90"
+      }
+    },
+    {
+      "name": "position",
+      "summary": "The position of the ship.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::position",
+        "address": "0xcb1870"
+      }
+    },
+    {
+      "name": "sail_damage",
+      "summary": "Damage to the sails.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::sail_damage",
+        "address": "0xcb1b70"
+      }
+    },
+    {
+      "name": "ship_in_range",
+      "summary": "Whether this ship can shoot at another ship.",
+      "params": [
+        {
+          "name": "ship",
+          "type": "battle.ship",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::ship_in_range",
+        "address": "0xcb1a10"
+      }
+    },
+    {
+      "name": "type",
+      "summary": "The unit key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_SHIP::type",
+        "address": "0xcb1810"
+      }
+    }
+  ]
+}

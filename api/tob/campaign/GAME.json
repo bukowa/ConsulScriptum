@@ -1,0 +1,4894 @@
+{
+  "interface": "GAME",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "The campaign scripting interface (scripting.game_interface): commands and queries for the whole campaign.",
+  "methods": [
+    {
+      "name": "add_agent_experience",
+      "summary": "Adds agent experience points to a character. Applied at once.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "points",
+          "type": "integer",
+          "doc": "Agent experience points to add."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "A character who commands a unit gets nothing unless they are a general.",
+        "A character commanding a garrison, rebel, pirate or transport force gets nothing unless they govern a province."
+      ],
+      "source": {
+        "address": "0x107457e0"
+      }
+    },
+    {
+      "name": "add_attack_of_opportunity_overrides",
+      "summary": "Adds an attack-of-opportunity override for a character.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "attack",
+          "type": "boolean",
+          "doc": "The override's attack setting."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "Each call appends a new override; this function does not replace an earlier one for the same character."
+      ],
+      "source": {
+        "address": "0x10745a70"
+      }
+    },
+    {
+      "name": "add_building_model_override",
+      "summary": "Shows a building in a slot with a different 3D model.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Region slot key, searched in every region."
+        },
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "doc": "Path of the model to show."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The override is added even when the slot or building key is unknown; it then has no effect. Check the keys first.",
+        "If several regions have a slot with this key, the last one found is used."
+      ],
+      "source": {
+        "address": "0x107454e0"
+      }
+    },
+    {
+      "name": "add_circle_area_trigger",
+      "summary": "Adds a named circular area trigger. It fires AreaEntered and AreaExited when characters enter or leave the circle, with the trigger name in context.string.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Centre x."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Centre y."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": "Radius; 0 or less becomes 0.01."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Trigger name."
+        },
+        {
+          "name": "filter_string",
+          "type": "string",
+          "doc": "Filter for which characters count."
+        },
+        {
+          "name": "trigger_on_enter",
+          "type": "boolean",
+          "doc": "Fire when a character enters."
+        },
+        {
+          "name": "trigger_on_exit",
+          "type": "boolean",
+          "doc": "Fire when a character leaves."
+        },
+        {
+          "name": "trigger_once_only",
+          "type": "boolean",
+          "doc": "Fire only once."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "All 8 arguments are required. A missing or wrong argument logs a Lua error, but the trigger is still added with wrong values."
+      ],
+      "source": {
+        "address": "0x107486b0"
+      }
+    },
+    {
+      "name": "add_custom_battlefield",
+      "summary": "Makes campaign battles fought inside a circle around (x, y) use your script, loading screen or battle.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Id, used to remove it later."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Centre x on the campaign map, as display_position_x() gives it."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Centre y, as display_position_y() gives it."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": "Radius."
+        },
+        {
+          "name": "dump_campaign",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "loading_screen_override",
+          "type": "string",
+          "doc": "Loading screen to show. \"\" keeps the normal one."
+        },
+        {
+          "name": "script_path_override",
+          "type": "string",
+          "doc": "Lua file to run in the battle. \"\" for none."
+        },
+        {
+          "name": "battle_path",
+          "type": "string",
+          "doc": "Path of the battle to use."
+        },
+        {
+          "name": "human_alliance",
+          "type": "integer",
+          "doc": ""
+        },
+        {
+          "name": "launch_battle_immediately",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_land_battle",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If several entries cover the same place, the one added first is used.",
+        "Entries are stored in the save game. Adding the same id twice keeps both, so call remove_custom_battlefield() first."
+      ],
+      "source": {
+        "address": "0x10741fe0"
+      }
+    },
+    {
+      "name": "add_development_points_to_region",
+      "summary": "Adds development points to the province of a region. Applied at once.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "num_points",
+          "type": "integer",
+          "doc": "Points to add."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown region key: nothing happens.",
+        "Not checked that the region's owner has a province manager; the result in that case is not confirmed in game."
+      ],
+      "source": {
+        "address": "0x1074a9f0"
+      }
+    },
+    {
+      "name": "add_event_restricted_building_record",
+      "summary": "Blocks a building for all factions until the restriction is lifted. Calling it again for the same key updates the entry.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The key is not checked: an unknown key is stored and has no effect."
+      ],
+      "source": {
+        "address": "0x1074a380"
+      }
+    },
+    {
+      "name": "add_event_restricted_building_record_for_faction",
+      "summary": "Blocks a building for one faction until the restriction is lifted. Calling it again for the same key updates the entry.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Neither key is checked: unknown keys are stored and have no effect."
+      ],
+      "source": {
+        "address": "0x1074a440"
+      }
+    },
+    {
+      "name": "add_event_restricted_unit_record",
+      "summary": "Blocks a unit from recruitment for all factions until the restriction is lifted.",
+      "params": [
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "Unit key (main_units table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The key is not checked: an unknown key is stored and has no effect."
+      ],
+      "source": {
+        "address": "0x1074a1c0"
+      }
+    },
+    {
+      "name": "add_event_restricted_unit_record_for_faction",
+      "summary": "Blocks a unit from recruitment for one faction until the restriction is lifted.",
+      "params": [
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "Unit key (main_units table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Neither key is checked: unknown keys are stored and have no effect."
+      ],
+      "source": {
+        "address": "0x1074a280"
+      }
+    },
+    {
+      "name": "add_exclusion_zone",
+      "summary": "Adds a rectangle that the AI's armies, navies and/or agents are told to stay out of, optionally for one faction only.",
+      "params": [
+        {
+          "name": "left",
+          "type": "number",
+          "doc": "Minimum x."
+        },
+        {
+          "name": "top",
+          "type": "number",
+          "doc": "Maximum y."
+        },
+        {
+          "name": "right",
+          "type": "number",
+          "doc": "Maximum x."
+        },
+        {
+          "name": "bottom",
+          "type": "number",
+          "doc": "Minimum y."
+        },
+        {
+          "name": "exclude_armies",
+          "type": "boolean",
+          "doc": "Keep armies out."
+        },
+        {
+          "name": "exclude_navies",
+          "type": "boolean",
+          "doc": "Keep navies out."
+        },
+        {
+          "name": "exclude_agents",
+          "type": "boolean",
+          "doc": "Keep agents out."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction the zone applies to; pass false or nil for all factions."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Always pass 8 arguments: with only 7 the arguments shift and exclude_agents is lost. Pass false or nil as the 8th argument for all factions.",
+        "Unknown faction key: the zone is added for no faction."
+      ],
+      "source": {
+        "address": "0x10742ee0"
+      }
+    },
+    {
+      "name": "add_location_trigger",
+      "summary": "Adds a location trigger for a faction. It fires the LocationEntered event.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Ignored (see note)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Ignored (see note)."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": "Radius."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "x and y are ignored: the trigger is placed at 0, 0. Do not rely on it firing at (x, y).",
+        "Unknown faction key: the trigger is still added, with no faction."
+      ],
+      "source": {
+        "address": "0x10742220"
+      }
+    },
+    {
+      "name": "add_marker",
+      "summary": "Shows a marker (ping) on the campaign map.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Marker id, used to remove it."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "doc": "Ignored."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "X position."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Y position (see note)."
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": "Z position (see note)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "model is ignored.",
+        "y and z are swapped inside the game: the y argument is used as z, and z as y."
+      ],
+      "source": {
+        "address": "0x10746f90"
+      }
+    },
+    {
+      "name": "add_outline_area_trigger",
+      "summary": "Adds a named area trigger with a polygon outline, given as {x, y} point tables after the fixed arguments. It fires AreaEntered and AreaExited, with the trigger name in context.string.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Trigger name."
+        },
+        {
+          "name": "filter_string",
+          "type": "string",
+          "doc": "Filter for which characters count."
+        },
+        {
+          "name": "trigger_on_enter",
+          "type": "boolean",
+          "doc": "Fire when a character enters."
+        },
+        {
+          "name": "trigger_on_exit",
+          "type": "boolean",
+          "doc": "Fire when a character leaves."
+        },
+        {
+          "name": "trigger_once_only",
+          "type": "boolean",
+          "doc": "Fire only once."
+        },
+        {
+          "name": "...",
+          "type": "table",
+          "doc": "Any number of point tables {x, y}."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The points are used in reverse order.",
+        "A point without a number at [1] or [2] uses 0 for it."
+      ],
+      "source": {
+        "address": "0x10748a00"
+      },
+      "params_note": "5 fixed arguments, then any number of point tables."
+    },
+    {
+      "name": "add_prestige",
+      "summary": "Adds prestige of a given type to a faction. Applied at once.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "prestige_type_key",
+          "type": "string",
+          "doc": "One of PRESTIGE_TYPE_MILITARY, PRESTIGE_TYPE_NAVAL, PRESTIGE_TYPE_ENLIGHTENMENT, PRESTIGE_TYPE_ECONOMIC, PRESTIGE_TYPE_BONUS."
+        },
+        {
+          "name": "value",
+          "type": "integer",
+          "doc": "Amount to add."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens.",
+        "A misspelled or unknown type does not fail: the prestige is added as PRESTIGE_TYPE_REGIONS instead."
+      ],
+      "source": {
+        "address": "0x1074c2b0"
+      }
+    },
+    {
+      "name": "add_restricted_building_level_record",
+      "summary": "Forbids a building for every faction.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown building key: nothing happens.",
+        "Calling it twice adds the key twice."
+      ],
+      "source": {
+        "address": "0x10741e20"
+      }
+    },
+    {
+      "name": "add_restricted_building_level_record_for_faction",
+      "summary": "Forbids a building for one faction. Calling it again for the same key updates the entry.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Neither key is checked before it is stored: unknown keys have no effect."
+      ],
+      "source": {
+        "address": "0x10741ee0"
+      }
+    },
+    {
+      "name": "add_settlement_model_override",
+      "summary": "Shows a settlement with a different 3D model.",
+      "params": [
+        {
+          "name": "settlement_key",
+          "type": "string",
+          "doc": "Settlement key (campaign_map_settlements table)."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "doc": "Path of the model to show."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The override is added even when no settlement matches; it then has no effect."
+      ],
+      "source": {
+        "address": "0x107453f0"
+      }
+    },
+    {
+      "name": "add_time_trigger",
+      "summary": "Starts a named timer. When the time is up, the TimeTrigger event fires once, with the timer name in context.string.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Timer name."
+        },
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "Time in seconds."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10743150"
+      }
+    },
+    {
+      "name": "add_unit_model_overrides",
+      "summary": "Changes the 3D model of a character. Applied at once.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "doc": "Path of the model to show."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x107459c0"
+      }
+    },
+    {
+      "name": "add_unit_to_force",
+      "summary": "Creates a unit and adds it to an army or navy. Applied at once.",
+      "params": [
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "main_units key."
+        },
+        {
+          "name": "force_cqi",
+          "type": "integer",
+          "doc": "CQI of the army or navy."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if: the CQI is 0 or unknown, the unit key is unknown, a land unit is added to a navy (or a naval unit to an army), or the force is full.",
+        "Does nothing for some rebel forces."
+      ],
+      "source": {
+        "address": "0x1074bfe0"
+      }
+    },
+    {
+      "name": "add_visibility_trigger",
+      "summary": "Adds a visibility trigger for a faction. It fires the LocationUnveiled event.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Ignored (see note)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Ignored (see note)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "x and y are ignored: the trigger is placed at 0, 0.",
+        "Unknown faction key: the trigger is still added, with no faction."
+      ],
+      "source": {
+        "address": "0x10742130"
+      }
+    },
+    {
+      "name": "advance_to_next_campaign",
+      "summary": "Marks the campaign as won.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10743130"
+      }
+    },
+    {
+      "name": "allow_player_to_embark_navies",
+      "summary": "Sets whether the player may embark navies.",
+      "params": [
+        {
+          "name": "permitted",
+          "type": "boolean",
+          "doc": "true to allow."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Always pass true or false: a missing or non-boolean argument stores a random value."
+      ],
+      "source": {
+        "address": "0x10749f40"
+      }
+    },
+    {
+      "name": "apply_effect_bundle",
+      "summary": "Applies an effect bundle to a faction for a number of turns. Applied at once.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "turns",
+          "type": "integer",
+          "doc": "Number of turns. 0: stays until removed."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Applying a bundle that is already active adds the turns to the ones left. If either number is 0, the bundle stays until removed.",
+        "Unknown bundle key or faction key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x10748db0"
+      }
+    },
+    {
+      "name": "apply_effect_bundle_to_characters_force",
+      "summary": "Applies an effect bundle to the army or navy a character commands.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "character_cqi",
+          "type": "integer",
+          "doc": "CQI of the character."
+        },
+        {
+          "name": "turns",
+          "type": "integer",
+          "doc": "Number of turns. 0: stays until removed."
+        },
+        {
+          "name": "use_command_queue",
+          "type": "boolean",
+          "doc": "true: queue the change (applied later); false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Applying a bundle that is already active adds the turns to the ones left. If either number is 0, the bundle stays until removed.",
+        "Unknown character, a character without a force, or unknown bundle key: nothing happens.",
+        "With use_command_queue true the bundle is not on the force right after the call.",
+        "All 4 arguments are required: with only 3, nothing happens."
+      ],
+      "source": {
+        "address": "0x10749120"
+      }
+    },
+    {
+      "name": "apply_effect_bundle_to_force",
+      "summary": "Applies an effect bundle to an army or navy. Applied at once.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "force_cqi",
+          "type": "integer",
+          "doc": "CQI of the army or navy."
+        },
+        {
+          "name": "turns",
+          "type": "integer",
+          "doc": "Number of turns. 0: stays until removed."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Applying a bundle that is already active adds the turns to the ones left. If either number is 0, the bundle stays until removed.",
+        "A CQI of 0 or unknown, or an unknown bundle key: nothing happens."
+      ],
+      "source": {
+        "address": "0x10748f80"
+      }
+    },
+    {
+      "name": "apply_effect_bundle_to_region",
+      "summary": "Applies an effect bundle to a region for a number of turns. Applied at once.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "turns",
+          "type": "integer",
+          "doc": "Number of turns. 0: stays until removed."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Applying a bundle that is already active adds the turns to the ones left. If either number is 0, the bundle stays until removed.",
+        "Unknown region key or bundle key: nothing happens."
+      ],
+      "source": {
+        "address": "0x107493c0"
+      }
+    },
+    {
+      "name": "appoint_character_to_most_expensive_force",
+      "summary": "Makes a character the general of their faction's most expensive army.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x1074b4e0"
+      }
+    },
+    {
+      "name": "attack",
+      "summary": "Orders a character to attack another character. If the target is in a settlement, the settlement is attacked instead.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Attacker; character lookup string, e.g. \"character_cqi:123\". character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "target_lookup",
+          "type": "string",
+          "doc": "Target; character lookup string. character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "command_queue",
+          "type": "boolean",
+          "doc": "true: queue the order (applied later); false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Nothing happens if either character is not found or the attacker's faction cannot be given movement orders.",
+        "With command_queue true the attack is only queued."
+      ],
+      "source": {
+        "address": "0x107475e0"
+      }
+    },
+    {
+      "name": "autosave_at_next_opportunity",
+      "summary": "Asks the game to autosave at the next opportunity.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a1a0"
+      }
+    },
+    {
+      "name": "award_experience_level",
+      "summary": "Raises the experience level of every unit in the army a character commands. Applied at once.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "level",
+          "type": "integer",
+          "doc": "Number of levels to add, 0 to 255. Stops at the highest level."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown character, or a character without an army: nothing happens.",
+        "Levels above 255 wrap around."
+      ],
+      "source": {
+        "address": "0x10745870"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_block_all_stances_but_that_specified_towards_target_faction",
+      "summary": "Tells the campaign AI of one faction to block every strategic stance towards a target faction except the given one.",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance_type",
+          "type": "string",
+          "doc": "Stance name: CAI_STRATEGIC_STANCE_BEST_FRIENDS, _VERY_FRIENDLY, _FRIENDLY, _NEUTRAL, _UNFRIENDLY, _VERY_UNFRIENDLY or _BITTER_ENEMIES."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key or stance name: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x1074ab60"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_clear_all_blocking_between_factions",
+      "summary": "Clears all stance blocking that one faction's campaign AI has towards a target faction.",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b040"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_clear_all_promotions_between_factions",
+      "summary": "Clears all stance promotions that one faction's campaign AI has towards a target faction.",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074af10"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_force_stance_update_between_factions",
+      "summary": "Forces the campaign AI of one faction to update its strategic stance towards a target faction.",
+      "params": [
+        {
+          "name": "update_attitude",
+          "type": "string",
+          "doc": "\"yes\" or \"YES\" allows an attitude update; any other string does not."
+        },
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Argument order differs from the other cai_strategic_stance_manager_* methods: update_attitude comes first, then the managing faction, then the target faction.",
+        "update_attitude is a string, not a boolean: only \"yes\" or \"YES\" count as true."
+      ],
+      "source": {
+        "address": "0x1074ad30"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_promote_specified_stance_towards_target_faction",
+      "summary": "Tells the campaign AI of one faction to promote the given strategic stance towards a target faction.",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance_type",
+          "type": "string",
+          "doc": "Stance name: CAI_STRATEGIC_STANCE_BEST_FRIENDS, _VERY_FRIENDLY, _FRIENDLY, _NEUTRAL, _UNFRIENDLY, _VERY_UNFRIENDLY or _BITTER_ENEMIES."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key or stance name: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x1074ac00"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_promote_specified_stance_towards_target_faction_by_number",
+      "summary": "Same as promote_specified_stance_towards_target_faction, with the stance given as a number.",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance_type",
+          "type": "integer",
+          "doc": "Stance as a number from 3 (best friends) to -3 (bitter enemies); 0 is neutral. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens, no error.",
+        "Out-of-range numbers are clamped to -3..3, not rejected."
+      ],
+      "source": {
+        "address": "0x1074aca0"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_set_stance_blocking_between_factions_for_a_given_stance",
+      "summary": "Blocks one strategic stance of a faction's campaign AI towards a target faction until a given round (inclusive).",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance_type",
+          "type": "integer",
+          "doc": "Stance as a number from 3 (best friends) to -3 (bitter enemies); 0 is neutral. Values outside -3..3 are clamped."
+        },
+        {
+          "name": "final_inclusive_blocking_round",
+          "type": "integer",
+          "doc": "Last round of the block, inclusive."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens, no error.",
+        "Out-of-range stance numbers are clamped to -3..3, not rejected."
+      ],
+      "source": {
+        "address": "0x1074af90"
+      }
+    },
+    {
+      "name": "cai_strategic_stance_manager_set_stance_promotion_between_factions_for_a_given_stance",
+      "summary": "Makes one faction's AI favour a stance towards another faction, growing from a start level at the start round to an end level at the end round.",
+      "params": [
+        {
+          "name": "stance_managing_faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI is changed."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance_type",
+          "type": "integer",
+          "doc": "Stance as a number from 3 (best friends) to -3 (bitter enemies); 0 is neutral. Values outside -3..3 are clamped."
+        },
+        {
+          "name": "start_round",
+          "type": "integer",
+          "doc": "Round the promotion starts."
+        },
+        {
+          "name": "start_level",
+          "type": "number",
+          "doc": "Strength at the start round."
+        },
+        {
+          "name": "end_round",
+          "type": "integer",
+          "doc": "Round the end level is reached."
+        },
+        {
+          "name": "end_level",
+          "type": "number",
+          "doc": "Strength from the end round on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens, no error.",
+        "Out-of-range stance numbers are clamped to -3..3, not rejected."
+      ],
+      "source": {
+        "address": "0x1074ae00"
+      }
+    },
+    {
+      "name": "cancel_actions_for",
+      "summary": "Cancels what the character of an event is currently doing (context:character()).",
+      "params": [
+        {
+          "name": "context",
+          "type": "userdata",
+          "doc": "The event context passed to an event callback."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Crashes the game when called with nil. A non-object argument raises a Lua error.",
+        "Pass only the context of an event that has a character: other objects are not rejected."
+      ],
+      "source": {
+        "address": "0x107430e0"
+      }
+    },
+    {
+      "name": "cancel_custom_mission",
+      "summary": "Cancels a mission of a faction by its mission key.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "mission_key",
+          "type": "string",
+          "doc": "Mission key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens."
+      ],
+      "source": {
+        "address": "0x107424c0"
+      }
+    },
+    {
+      "name": "compare_localised_string",
+      "summary": "Whether the current text of a UI component equals the localised string for a key.",
+      "params": [
+        {
+          "name": "component",
+          "type": "userdata",
+          "doc": "UI component."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "doc": "Localisation key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when the key has no text."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when component is nil and the key exists. Pass a valid component."
+      ],
+      "source": {
+        "address": "0x107431d0"
+      }
+    },
+    {
+      "name": "complete_scripted_mission_objective",
+      "summary": "Completes or fails one objective of a mission that a script controls.",
+      "params": [
+        {
+          "name": "mission_key",
+          "type": "string",
+          "doc": "Mission key (missions table)."
+        },
+        {
+          "name": "objective_id",
+          "type": "string",
+          "doc": "Id of the scripted objective."
+        },
+        {
+          "name": "success",
+          "type": "boolean",
+          "doc": "true: completed; false: failed."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown mission key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x1074aa70"
+      }
+    },
+    {
+      "name": "create_agent",
+      "summary": "Creates an agent for a faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "agent_key",
+          "type": "string",
+          "doc": "Agent key (agents table)."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Ignored (see note)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Ignored (see note)."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Id given to the agent."
+        },
+        {
+          "name": "command_queue",
+          "type": "boolean",
+          "doc": "true: queue the creation (applied later); false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "x and y are ignored: the agent is created at position 0, 0.",
+        "Unknown faction key: nothing happens.",
+        "With command_queue false an unknown agent key does nothing. With command_queue true the key is not checked and the creation is only queued."
+      ],
+      "source": {
+        "address": "0x10749580"
+      }
+    },
+    {
+      "name": "create_force",
+      "summary": "Creates an army for a faction in a region, at a map position.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "unit_list",
+          "type": "string",
+          "doc": "Comma-separated unit keys (main_units table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Logical map x (whole number)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Logical map y (whole number)."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Id given to the force."
+        },
+        {
+          "name": "exclude_unique",
+          "type": "boolean",
+          "doc": "true: characters marked with set_character_unique are not picked as the general."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key or region key: nothing happens.",
+        "Unknown unit keys in unit_list are skipped without an error.",
+        "Always queued: the army does not exist right after the call. The last argument is not command_queue, as it is in Attila."
+      ],
+      "source": {
+        "address": "0x10747c30"
+      }
+    },
+    {
+      "name": "create_force_with_existing_general",
+      "summary": "Creates an army for a faction and puts an existing character in command.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "unit_list",
+          "type": "string",
+          "doc": "Comma-separated unit keys (main_units table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Logical map x (whole number)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Logical map y (whole number)."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Id given to the force."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown character, faction or region: nothing happens.",
+        "Always queued: the army does not exist right after the call."
+      ],
+      "source": {
+        "address": "0x10748120"
+      }
+    },
+    {
+      "name": "create_force_with_general",
+      "summary": "Creates an army for a faction, led by a new character.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "unit_list",
+          "type": "string",
+          "doc": "Comma-separated unit keys (main_units table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Logical map x (whole number)."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Logical map y (whole number)."
+        },
+        {
+          "name": "forename_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "clan_name_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "family_name_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "other_name_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Id given to the force."
+        },
+        {
+          "name": "make_faction_leader",
+          "type": "boolean",
+          "doc": "true: the new general becomes the faction leader."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction or region key: nothing happens.",
+        "Always queued: the army and its general do not exist right after the call."
+      ],
+      "source": {
+        "address": "0x10747e10"
+      }
+    },
+    {
+      "name": "disable_elections",
+      "summary": "Sets whether elections are disabled.",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true disables elections."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Always pass true or false: a missing or non-boolean argument stores a random value."
+      ],
+      "source": {
+        "address": "0x10742360"
+      }
+    },
+    {
+      "name": "disable_end_turn",
+      "summary": "Sets whether ending the turn is disabled.",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true disables end turn. A missing or non-boolean argument gives false."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10748350"
+      }
+    },
+    {
+      "name": "disable_movement_for_ai_under_shroud",
+      "summary": "Takes away the movement points of an AI faction's characters that the player faction cannot see.",
+      "params": [
+        {
+          "name": "player_faction_key",
+          "type": "string",
+          "doc": "Player faction key."
+        },
+        {
+          "name": "ai_faction",
+          "type": "string|userdata",
+          "doc": "AI faction key, or an event context with a faction."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Crashes the game for an unknown player_faction_key.",
+        "An unknown AI faction key is not checked.",
+        "Crashes the game if the second argument is nil."
+      ],
+      "source": {
+        "address": "0x10743010"
+      },
+      "params_note": "2 arguments; the second can be a faction key or an event context."
+    },
+    {
+      "name": "disable_movement_for_character",
+      "summary": "Stops a character from moving. Applied at once.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "It can only disable movement; use enable_movement_for_character() to undo it."
+      ],
+      "source": {
+        "address": "0x10744640"
+      }
+    },
+    {
+      "name": "disable_movement_for_faction",
+      "summary": "Disables movement by script for every character the faction has at the time of the call.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Crashes the game for an unknown faction key. Pass only keys of factions that exist.",
+        "Only characters in the faction at the time of the call are changed; characters it gains later can still move."
+      ],
+      "source": {
+        "address": "0x107446a0"
+      }
+    },
+    {
+      "name": "disable_pathfinding_restriction",
+      "summary": "Removes the campaign pathfinder restriction with the given id.",
+      "params": [
+        {
+          "name": "id",
+          "type": "integer",
+          "doc": "Restriction id."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b140"
+      }
+    },
+    {
+      "name": "disable_rebellions_worldwide",
+      "summary": "Turns rebellions off for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disable",
+          "type": "boolean",
+          "doc": "true disables rebellions, false allows them."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10746570"
+      }
+    },
+    {
+      "name": "disable_saving_game",
+      "summary": "Stops the player from saving the game (true), or allows it again (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true disables saving, false allows it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107479c0"
+      }
+    },
+    {
+      "name": "disable_shopping_for_ai_under_shroud",
+      "summary": "Sets whether the AI's recruitment and construction is limited by what it cannot see (the AI's check_blocked_by_shroud setting).",
+      "params": [
+        {
+          "name": "flag",
+          "type": "boolean",
+          "doc": "true to turn it on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107453b0"
+      }
+    },
+    {
+      "name": "disable_shortcut",
+      "summary": "Disables or enables a keyboard shortcut handler, identified by object id and function id.",
+      "params": [
+        {
+          "name": "object_id",
+          "type": "string",
+          "doc": "The `component` of the shortcut in `default_keys.xml`."
+        },
+        {
+          "name": "function_id",
+          "type": "string",
+          "doc": "The name of the shortcut in `default_keys.xml`."
+        },
+        {
+          "name": "disable",
+          "type": "boolean",
+          "doc": "true disables the shortcut, false enables it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10748d20"
+      }
+    },
+    {
+      "name": "dismiss_advice",
+      "summary": "Closes the advice shown now.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107445c0"
+      }
+    },
+    {
+      "name": "dismiss_advice_at_end_turn",
+      "summary": "Sets whether advice is closed at the end of the turn.",
+      "params": [
+        {
+          "name": "dismiss",
+          "type": "boolean",
+          "doc": "true to close it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10748ce0"
+      }
+    },
+    {
+      "name": "display_turns",
+      "summary": "Shows or hides the turn number.",
+      "params": [
+        {
+          "name": "show",
+          "type": "boolean",
+          "doc": "true to show."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10744e70"
+      }
+    },
+    {
+      "name": "enable_auto_generated_missions",
+      "summary": "Turns automatically generated missions on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": "true to turn them on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10745940"
+      }
+    },
+    {
+      "name": "enable_movement_for_character",
+      "summary": "Enables movement by script again for one character.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x10747b40"
+      }
+    },
+    {
+      "name": "enable_movement_for_faction",
+      "summary": "Enables movement by script again for every character the faction has at the time of the call.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Crashes the game for an unknown faction key. Pass only keys of factions that exist."
+      ],
+      "source": {
+        "address": "0x10747ba0"
+      }
+    },
+    {
+      "name": "enable_ui",
+      "summary": "Turns the whole UI on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": "false disables the UI root, true enables it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If the UI root does not exist yet, nothing happens."
+      ],
+      "source": {
+        "address": "0x10745980"
+      }
+    },
+    {
+      "name": "end_turn",
+      "summary": "Ends the current faction's turn.",
+      "params": [
+        {
+          "name": "forced",
+          "type": "boolean",
+          "doc": "false: end the turn now (queued); true: end it at the next opportunity."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With forced false the end turn is queued, not done at once.",
+        "With forced false end-turn warnings are not skipped."
+      ],
+      "source": {
+        "address": "0x10748390"
+      }
+    },
+    {
+      "name": "exempt_region_from_tax",
+      "summary": "Exempts the province of a region from tax, or ends the exemption.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "exempt",
+          "type": "boolean",
+          "doc": "true exempts, false removes the exemption."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "An unknown region key does nothing and raises no error."
+      ],
+      "source": {
+        "address": "0x10746490"
+      }
+    },
+    {
+      "name": "faction_offers_peace_to_other_faction",
+      "summary": "Makes one faction propose peace to another through a diplomacy negotiation. Only works when the receiving faction is human.",
+      "params": [
+        {
+          "name": "proposing_faction_key",
+          "type": "string",
+          "doc": "Faction that offers peace."
+        },
+        {
+          "name": "receiving_faction_key",
+          "type": "string",
+          "doc": "Faction that receives the offer; must be human."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, with no error, when a faction key is unknown, the receiver is not human, a negotiation is already open, or peace is not available between the two factions."
+      ],
+      "source": {
+        "address": "0x1074b0c0"
+      }
+    },
+    {
+      "name": "fade_volume",
+      "summary": "Changes a sound volume gradually.",
+      "params": [
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "Fade time."
+        },
+        {
+          "name": "volume",
+          "type": "integer",
+          "doc": "Target volume."
+        },
+        {
+          "name": "volume_type",
+          "type": "integer",
+          "doc": "Volume channel id."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The order is (time, volume, volume_type)."
+      ],
+      "source": {
+        "address": "0x1074ba10"
+      }
+    },
+    {
+      "name": "force_add_ancillary",
+      "summary": "Gives an ancillary to a character.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "ancillary_key",
+          "type": "string",
+          "doc": "Ancillary key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "The ancillary key is not checked."
+      ],
+      "source": {
+        "address": "0x10746d10"
+      }
+    },
+    {
+      "name": "force_add_skill",
+      "summary": "Adds a skill point to one of a character's skills. The skill must be one the character can take now or already has.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "skill_key",
+          "type": "string",
+          "doc": "Skill key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "If the skill is neither available to the character nor already active, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x10746df0"
+      }
+    },
+    {
+      "name": "force_add_trait",
+      "summary": "Adds 1 point of a trait to a character.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        },
+        {
+          "name": "show_message",
+          "type": "boolean",
+          "doc": "true to show a message."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "Always adds exactly 1 point; call it again for more. The trait key is not checked."
+      ],
+      "source": {
+        "address": "0x10746b10"
+      }
+    },
+    {
+      "name": "force_agent_action_success_for_human",
+      "summary": "Makes every agent action of human players succeed.",
+      "params": [
+        {
+          "name": "force_success",
+          "type": "boolean",
+          "doc": "true to turn it on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "force_agent_action_success_for_human, force_assassination_success_for_human and force_garrison_infiltration_success_for_human share one setting: turning one off also turns off the others."
+      ],
+      "source": {
+        "address": "0x10746360"
+      }
+    },
+    {
+      "name": "force_assassination_success_for_human",
+      "summary": "Makes assassinations by human players succeed (shares one setting with force_agent_action_success_for_human()).",
+      "params": [
+        {
+          "name": "force_success",
+          "type": "boolean",
+          "doc": "true to turn it on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "force_agent_action_success_for_human, force_assassination_success_for_human and force_garrison_infiltration_success_for_human share one setting: turning one off also turns off the others."
+      ],
+      "source": {
+        "address": "0x10746360"
+      }
+    },
+    {
+      "name": "force_break_alliance",
+      "summary": "Breaks both the defensive and the military alliance between two factions, if they have either.",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "If the factions are neither defensive nor military allies, nothing happens."
+      ],
+      "source": {
+        "address": "0x1074bb60"
+      }
+    },
+    {
+      "name": "force_break_defensive_alliance",
+      "summary": "Breaks the defensive alliance between two factions.",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "If the factions are not defensive allies, nothing happens."
+      ],
+      "source": {
+        "address": "0x1074bc40"
+      }
+    },
+    {
+      "name": "force_break_military_alliance",
+      "summary": "Breaks the military alliance between two factions.",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "If the factions are not military allies, nothing happens."
+      ],
+      "source": {
+        "address": "0x1074bd10"
+      }
+    },
+    {
+      "name": "force_break_non_aggression_pact",
+      "summary": "Meant to break the non-aggression pact between two factions; broken (see note).",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "Broken: it only acts when the two factions are military allies. Factions with only a non-aggression pact are left unchanged."
+      ],
+      "source": {
+        "address": "0x1074bde0"
+      }
+    },
+    {
+      "name": "force_change_cai_faction_personality",
+      "summary": "Changes a faction's AI personality at once.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "personality_key",
+          "type": "string",
+          "doc": "AI personality key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction or personality key: nothing happens and no error is raised.",
+        "The game does not check whether the change is safe."
+      ],
+      "source": {
+        "address": "0x10749f80"
+      }
+    },
+    {
+      "name": "force_character_force_into_stance",
+      "summary": "Switches the army or navy a character commands to a stance.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "stance",
+          "type": "string",
+          "doc": "Full stance name, e.g. \"MILITARY_FORCE_ACTIVE_STANCE_TYPE_MARCH\". Possible endings: DEFAULT, MARCH, AMBUSH, LAND_RAID, SET_CAMP, MUSTER, DOUBLE_TIME, SEA_RAID, PATROL, ASSEMBLE_FLEET, SETTLE."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "If the character commands no force, nothing happens.",
+        "An unknown stance name is not rejected: an invalid stance is sent and what happens is not known. Use only the names listed."
+      ],
+      "source": {
+        "address": "0x1074a660"
+      }
+    },
+    {
+      "name": "force_declare_war",
+      "summary": "Makes faction A declare war on faction B.",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "If the factions are already enemies, nothing happens."
+      ],
+      "source": {
+        "address": "0x107465b0"
+      }
+    },
+    {
+      "name": "force_diplomacy",
+      "summary": "Sets which diplomatic actions one faction may offer to, and accept from, another. Applied at once.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction whose relationship is changed."
+        },
+        {
+          "name": "target_key",
+          "type": "string",
+          "doc": "Other faction."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "doc": "One of: trade agreement, hard military access, cancel hard military access, military alliance, regions, technology, state gift, payments, vassal, peace, war, join war, break trade, break alliance, hostages, marriage, non aggression pact, soft military access, cancel soft military access, defensive alliance, client state, form confederation, break non aggression pact, break soft military access, break defensive alliance, break vassal, break client state, state gift unilateral."
+        },
+        {
+          "name": "offer",
+          "type": "boolean",
+          "doc": "true allows offering."
+        },
+        {
+          "name": "accept",
+          "type": "boolean",
+          "doc": "true allows accepting."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction keys or an unknown type string: nothing happens and no error is raised. The type must match exactly, with spaces.",
+        "Only one direction is changed; call it again with the keys swapped for the other direction.",
+        "Returns nothing usable; do not use the result."
+      ],
+      "source": {
+        "address": "0x10744a00"
+      }
+    },
+    {
+      "name": "force_garrison_infiltration_success_for_human",
+      "summary": "Makes garrison infiltrations by human players succeed (shares one setting with force_agent_action_success_for_human()).",
+      "params": [
+        {
+          "name": "force_success",
+          "type": "boolean",
+          "doc": "true to turn it on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "force_agent_action_success_for_human, force_assassination_success_for_human and force_garrison_infiltration_success_for_human share one setting: turning one off also turns off the others."
+      ],
+      "source": {
+        "address": "0x10746360"
+      }
+    },
+    {
+      "name": "force_make_peace",
+      "summary": "Makes peace between two factions at war, and moves their armies out of each other's regions.",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "If the factions are not enemies, nothing happens."
+      ],
+      "source": {
+        "address": "0x10746a30"
+      }
+    },
+    {
+      "name": "force_make_trade_agreement",
+      "summary": "Makes a trade agreement between two factions.",
+      "params": [
+        {
+          "name": "faction_a_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "faction_b_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If either faction key is unknown, nothing happens and no error is raised.",
+        "Does not check war or an existing agreement first."
+      ],
+      "source": {
+        "address": "0x107470e0"
+      }
+    },
+    {
+      "name": "force_make_vassal",
+      "summary": "Makes one faction the vassal of another. Makes peace first if they are at war, and moves their armies out of each other's regions.",
+      "params": [
+        {
+          "name": "proposer_key",
+          "type": "string",
+          "doc": "Faction that becomes the master."
+        },
+        {
+          "name": "recipient_key",
+          "type": "string",
+          "doc": "Faction that becomes the vassal."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "Does nothing if a key is unknown or both keys are the same faction.",
+        "If either faction already has a master, the vassal step is skipped, but the peace and the army moves still happen."
+      ],
+      "source": {
+        "address": "0x107466b0"
+      }
+    },
+    {
+      "name": "force_rebellion_in_region",
+      "summary": "Starts a rebellion in a region, with random or chosen units.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "units",
+          "type": "integer",
+          "doc": "Number of random rebel units. Not used when unit_list names any."
+        },
+        {
+          "name": "unit_list",
+          "type": "string",
+          "doc": "Comma-separated unit keys (main_units table). Empty string: random units."
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "doc": "Logical map x (whole number). 0 for both x and y: the game picks the place."
+        },
+        {
+          "name": "y",
+          "type": "integer",
+          "doc": "Logical map y (whole number)."
+        },
+        {
+          "name": "suppress_message",
+          "type": "boolean",
+          "doc": "true: the game does not report the rebellion."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "An unknown region key does nothing and raises no error.",
+        "x and y above 65535 give a wrong position."
+      ],
+      "source": {
+        "address": "0x10746820"
+      }
+    },
+    {
+      "name": "force_remove_trait",
+      "summary": "Removes a trait from a character.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x10746c20"
+      }
+    },
+    {
+      "name": "grant_faction_handover",
+      "summary": "Within a window of turns, may destroy one faction and hand its lands to another. Each call has a random chance; on the last turn of the window it always happens.",
+      "params": [
+        {
+          "name": "recipient_key",
+          "type": "string",
+          "doc": "Faction that receives the handover."
+        },
+        {
+          "name": "reward_faction_key",
+          "type": "string",
+          "doc": "Faction that is destroyed and handed over."
+        },
+        {
+          "name": "first_possible_turn",
+          "type": "integer",
+          "doc": "First turn (rounds played) of the window."
+        },
+        {
+          "name": "last_possible_turn",
+          "type": "integer",
+          "doc": "Last turn of the window; raised to first_possible_turn if lower."
+        },
+        {
+          "name": "context",
+          "type": "userdata",
+          "doc": "Ignored."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if a key is unknown, the reward faction is already dead, or the current turn is outside the window.",
+        "The chance per call is about 100 / (turns left in the window) percent, so call it once per turn.",
+        "Not queued: the faction is destroyed during the call."
+      ],
+      "source": {
+        "address": "0x10742c40"
+      }
+    },
+    {
+      "name": "grant_unit",
+      "summary": "Creates a unit at a settlement.",
+      "params": [
+        {
+          "name": "settlement_key",
+          "type": "string",
+          "doc": "Settlement key."
+        },
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "Unit key (main_units table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "Unknown settlement or unit key: nothing happens and no error is raised.",
+        "The unit joins the army in the settlement (the navy, for a ship). Nothing happens if there is none or it is full."
+      ],
+      "source": {
+        "address": "0x10746250"
+      }
+    },
+    {
+      "name": "hide_character",
+      "summary": "Hides a character (removes them from the map, marked as convalescing).",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "use_command_queue",
+          "type": "boolean",
+          "doc": "Default true: queue it. false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "With use_command_queue true (the default) the change is queued, not applied at once.",
+        "With use_command_queue false the character is removed during the call; do not use that character's script objects afterwards."
+      ],
+      "source": {
+        "address": "0x10748490"
+      }
+    },
+    {
+      "name": "infect_force_with_plague",
+      "summary": "Infects the army or navy a character commands with a plague. Applied at once.",
+      "params": [
+        {
+          "name": "plague_key",
+          "type": "string",
+          "doc": "Plague key (plagues table)."
+        },
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Argument order is (plague_key, character_lookup): the plague comes first.",
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "Nothing happens if the character commands no force, the force is a garrison, or the plague key is unknown."
+      ],
+      "source": {
+        "address": "0x1074b550"
+      }
+    },
+    {
+      "name": "infect_region_with_plague",
+      "summary": "Infects a region with a plague. Applied at once.",
+      "params": [
+        {
+          "name": "plague_key",
+          "type": "string",
+          "doc": "Plague key (plagues table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Argument order is (plague_key, region_key): the plague comes first.",
+        "Unknown region or plague key: nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x1074b650"
+      }
+    },
+    {
+      "name": "instant_set_building_health_percent",
+      "summary": "Sets the health of a building in a region, found by building key or chain key. 100 or more repairs it fully. Applied at once.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "building_level_or_chain_key",
+          "type": "string",
+          "doc": "Building key or building chain key."
+        },
+        {
+          "name": "health_percent",
+          "type": "integer",
+          "doc": "New health percent; 100 or more repairs the building."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Only the first matching building in the region is changed.",
+        "Below 100, nothing happens if the building cannot be damaged.",
+        "Unknown region or no matching building: nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x10749e50"
+      }
+    },
+    {
+      "name": "instantly_dismantle_building",
+      "summary": "Dismantles the building in a slot at once.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Slot key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown slot key does nothing and raises no error."
+      ],
+      "source": {
+        "address": "0x10749710"
+      }
+    },
+    {
+      "name": "instantly_repair_building",
+      "summary": "Repairs the building in a slot at once.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Slot key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown slot key does nothing and raises no error."
+      ],
+      "source": {
+        "address": "0x10749c40"
+      }
+    },
+    {
+      "name": "is_new_game",
+      "summary": "Whether this campaign was started as a new game (not loaded from a save).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10745380"
+      }
+    },
+    {
+      "name": "join_garrison",
+      "summary": "Moves a character into a settlement or building slot. Applied at once.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "garrison_key",
+          "type": "string",
+          "doc": "Settlement key or region slot key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown character or garrison key: nothing happens and no error is raised.",
+        "For a character carried in an army, the army's general is moved instead."
+      ],
+      "source": {
+        "address": "0x10747480"
+      }
+    },
+    {
+      "name": "kill_character",
+      "summary": "Kills a character, or with destroy_force also destroys the army they command.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "destroy_force",
+          "type": "boolean",
+          "doc": "true also destroys the army the character commands."
+        },
+        {
+          "name": "command_queue",
+          "type": "boolean",
+          "doc": "true: queue the kill (applied later); false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised.",
+        "With command_queue true the kill is queued, not applied at once.",
+        "With command_queue false the character is removed during the call; do not use that character's script objects afterwards.",
+        "With command_queue false, an immortal character dies with a different death type, and only a mortal general counts towards the faction's lost generals."
+      ],
+      "source": {
+        "address": "0x10749b00"
+      }
+    },
+    {
+      "name": "leave_garrison",
+      "summary": "Does nothing: no change is made.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Ignored."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Ignored."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Has no effect in this game version. Use move_to() to move a character out."
+      ],
+      "source": {
+        "address": "0x10747560"
+      }
+    },
+    {
+      "name": "load_named_value",
+      "summary": "Reads a value saved with save_named_value(). The type of the default (string, number or boolean) decides what type is read.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Name the value was saved under."
+        },
+        {
+          "name": "default",
+          "type": "string|integer|boolean",
+          "doc": "Returned when the value is missing or was saved with another type."
+        },
+        {
+          "name": "context",
+          "type": "userdata",
+          "doc": "The LoadingGame event context."
+        }
+      ],
+      "returns": [
+        {
+          "type": "string|integer|boolean",
+          "doc": "The saved value, or the default. Same type as the default."
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game if context is not the LoadingGame event context. Call it only from a LoadingGame handler.",
+        "Returns the default if the value is missing or was saved with another type.",
+        "Numbers are saved and loaded as whole numbers.",
+        "A default that is not a string, number or boolean gives an unpredictable result."
+      ],
+      "source": {
+        "address": "0x10745120"
+      },
+      "params_note": "3 arguments: name, default, context."
+    },
+    {
+      "name": "lock_technology",
+      "summary": "Locks a technology for a faction. Applied at once.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "technology_key",
+          "type": "string",
+          "doc": "Technology key (technologies table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction or technology key: nothing happens and no error is raised.",
+        "Every technology that follows it in the tree is locked too."
+      ],
+      "source": {
+        "address": "0x10749cb0"
+      }
+    },
+    {
+      "name": "make_neighbouring_regions_seen_in_shroud",
+      "summary": "For every faction, makes the regions next to its territory seen (but not visible) in its shroud.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10744890"
+      }
+    },
+    {
+      "name": "make_neighbouring_regions_visible_in_shroud",
+      "summary": "For every faction, makes the regions next to its territory visible in its shroud.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10744840"
+      }
+    },
+    {
+      "name": "make_region_seen_in_shroud",
+      "summary": "Makes a region seen (but not visible) in a faction's shroud.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if faction_key is not a faction in the campaign."
+      ],
+      "source": {
+        "address": "0x1074a960"
+      }
+    },
+    {
+      "name": "make_region_visible_in_shroud",
+      "summary": "Makes a region visible in a faction's shroud.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if faction_key is not a faction in the campaign."
+      ],
+      "source": {
+        "address": "0x1074a8d0"
+      }
+    },
+    {
+      "name": "make_sea_region_seen_in_shroud",
+      "summary": "Makes a sea region seen (but not visible) in every faction's shroud.",
+      "params": [
+        {
+          "name": "sea_region",
+          "type": "string",
+          "doc": "Sea region key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Applies to all factions; there is no faction argument."
+      ],
+      "source": {
+        "address": "0x10744970"
+      }
+    },
+    {
+      "name": "make_sea_region_visible_in_shroud",
+      "summary": "Makes a sea region visible in every faction's shroud.",
+      "params": [
+        {
+          "name": "sea_region",
+          "type": "string",
+          "doc": "Sea region key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Applies to all factions; there is no faction argument."
+      ],
+      "source": {
+        "address": "0x107448e0"
+      }
+    },
+    {
+      "name": "make_son_come_of_age",
+      "summary": "Does nothing: no change is made.",
+      "params": [
+        {
+          "name": "character_lookup_string",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Has no effect in this game version."
+      ],
+      "source": {
+        "address": "0x10749ee0"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a770"
+      }
+    },
+    {
+      "name": "modify_next_autoresolve_battle",
+      "summary": "Sets the autoresolve result of the pending battle: win chances, losses, and whether the loser is wiped out.",
+      "params": [
+        {
+          "name": "attacker_win_chance",
+          "type": "number",
+          "doc": "Attacker win chance."
+        },
+        {
+          "name": "defender_win_chance",
+          "type": "number",
+          "doc": "Defender win chance."
+        },
+        {
+          "name": "attacker_losses",
+          "type": "number",
+          "doc": "Attacker losses."
+        },
+        {
+          "name": "defender_losses",
+          "type": "number",
+          "doc": "Defender losses."
+        },
+        {
+          "name": "wipe_out_loser",
+          "type": "boolean",
+          "doc": "true to wipe out the losing side."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, unless the battle is still being set up. Call it from a pending battle event before the battle is resolved.",
+        "In Attila the win chances are added to the calculated ones, which go from 0 to 1. Not checked in this game."
+      ],
+      "source": {
+        "address": "0x10749820"
+      }
+    },
+    {
+      "name": "move_to",
+      "summary": "Moves a character to a logical map position. A character in a settlement leaves it to get there.",
+      "params": [
+        {
+          "name": "character_string",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "doc": "Logical map x position."
+        },
+        {
+          "name": "y",
+          "type": "integer",
+          "doc": "Logical map y position."
+        },
+        {
+          "name": "command_queue",
+          "type": "boolean",
+          "doc": "true: queue the move (applied later); false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With command_queue true the move is queued: the character has not moved when the call returns.",
+        "Does nothing, without an error, if the character is not found, the position is outside every region, or there is no valid position near it."
+      ],
+      "source": {
+        "address": "0x107471d0"
+      }
+    },
+    {
+      "name": "optional_extras_for_episodics",
+      "summary": "The \"optional extras\" text set for the campaign.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10745780"
+      }
+    },
+    {
+      "name": "override_attacker_win_chance_prediction",
+      "summary": "Changes the attacker's predicted win chance shown for the pending battle.",
+      "params": [
+        {
+          "name": "attacker_win_chance",
+          "type": "number",
+          "doc": "In percent, from 0 to 100."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, unless the battle is still being set up."
+      ],
+      "source": {
+        "address": "0x1074bb00"
+      }
+    },
+    {
+      "name": "override_mission_succeeded_status",
+      "summary": "Completes or cancels a faction's active mission. Works only for objectives that are completed by script.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "mission_key",
+          "type": "string",
+          "doc": "Mission key."
+        },
+        {
+          "name": "success_status",
+          "type": "boolean",
+          "doc": "true: completed; false: cancelled."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the faction is not found."
+      ],
+      "source": {
+        "address": "0x10742550"
+      }
+    },
+    {
+      "name": "override_ui",
+      "summary": "Turns a UI override on or off by id.",
+      "params": [
+        {
+          "name": "ui_override_id",
+          "type": "string",
+          "doc": "UI override id."
+        },
+        {
+          "name": "set",
+          "type": "boolean",
+          "doc": "true to turn it on, false to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10749a90"
+      }
+    },
+    {
+      "name": "pending_auto_show_messages",
+      "summary": "Whether the UI has a message waiting to pop up on its own.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "The answer comes from the game's UI; if the UI does not answer, the result is not defined."
+      ],
+      "source": {
+        "address": "0x107432a0"
+      }
+    },
+    {
+      "name": "play_movie_in_ui",
+      "summary": "Plays a movie for every human player.",
+      "params": [
+        {
+          "name": "movie",
+          "type": "string",
+          "doc": "Movie path."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Plays once per human faction."
+      ],
+      "source": {
+        "address": "0x1074b710"
+      }
+    },
+    {
+      "name": "play_sound",
+      "summary": "Plays a scripted sound event.",
+      "params": [
+        {
+          "name": "sound_event",
+          "type": "string",
+          "doc": "Sound event name."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b8a0"
+      }
+    },
+    {
+      "name": "register_instant_movie",
+      "summary": "Plays a movie at once.",
+      "params": [
+        {
+          "name": "movie",
+          "type": "string",
+          "doc": "Movie path."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Too early in the game the movie is not played: it is saved as the intro movie instead, replacing any earlier one."
+      ],
+      "source": {
+        "address": "0x10745b70"
+      }
+    },
+    {
+      "name": "register_movies",
+      "summary": "Same as register_instant_movie(), but an empty string does nothing.",
+      "params": [
+        {
+          "name": "movie",
+          "type": "string",
+          "doc": "Movie path."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Too early in the game the movie is not played: it is saved as the intro movie instead, replacing any earlier one.",
+        "Takes one movie string; \"\" does nothing."
+      ],
+      "source": {
+        "address": "0x10742e50"
+      }
+    },
+    {
+      "name": "register_outro_movie",
+      "summary": "Plays a movie and quits to the menu after it.",
+      "params": [
+        {
+          "name": "movie",
+          "type": "string",
+          "doc": "Movie path."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Too early in the game the movie is not played: it is saved as the intro movie instead, replacing any earlier one."
+      ],
+      "source": {
+        "address": "0x10745bf0"
+      }
+    },
+    {
+      "name": "remove_area_trigger",
+      "summary": "Removes every area trigger with the given name.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Area trigger name."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown names do nothing, without an error. The triggers are removed a bit later, not during the call."
+      ],
+      "source": {
+        "address": "0x10748c80"
+      }
+    },
+    {
+      "name": "remove_attack_of_opportunity_overrides",
+      "summary": "Removes an attack-of-opportunity override of a character.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Removes only one override per call; call it again if a character may have several.",
+        "Does nothing, without an error, if the character is not found."
+      ],
+      "source": {
+        "address": "0x10745b00"
+      }
+    },
+    {
+      "name": "remove_building_model_override",
+      "summary": "Removes a building model override from the first region that has a slot with the given key.",
+      "params": [
+        {
+          "name": "slot_key",
+          "type": "string",
+          "doc": "Region slot key."
+        },
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing if no region has a slot with this key.",
+        "An unknown building_key is not checked; the result is not confirmed in game."
+      ],
+      "source": {
+        "address": "0x107456b0"
+      }
+    },
+    {
+      "name": "remove_custom_battlefield",
+      "summary": "Removes a custom battlefield by id.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Custom battlefield id."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107420d0"
+      }
+    },
+    {
+      "name": "remove_effect_bundle",
+      "summary": "Removes an effect bundle from a faction.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the bundle key or the faction key is unknown."
+      ],
+      "source": {
+        "address": "0x10748eb0"
+      }
+    },
+    {
+      "name": "remove_effect_bundle_from_characters_force",
+      "summary": "Removes an effect bundle from the army or navy a character commands.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "character_cqi",
+          "type": "integer",
+          "doc": "CQI of the character."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the CQI is 0 or unknown, the character commands no force, or the bundle key is unknown."
+      ],
+      "source": {
+        "address": "0x107492e0"
+      }
+    },
+    {
+      "name": "remove_effect_bundle_from_force",
+      "summary": "Removes an effect bundle from an army or navy.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "force_cqi",
+          "type": "integer",
+          "doc": "CQI of the army or navy."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the CQI is 0 or unknown, or the bundle key is unknown."
+      ],
+      "source": {
+        "address": "0x10749060"
+      }
+    },
+    {
+      "name": "remove_effect_bundle_from_region",
+      "summary": "Removes an effect bundle from a region.",
+      "params": [
+        {
+          "name": "effect_bundle_key",
+          "type": "string",
+          "doc": "Effect bundle key (effect_bundles table)."
+        },
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the region key or the bundle key is unknown."
+      ],
+      "source": {
+        "address": "0x107494b0"
+      }
+    },
+    {
+      "name": "remove_event_restricted_building_record",
+      "summary": "Lifts an event restriction on a building for all factions.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Never fails: an unknown key is simply stored as allowed."
+      ],
+      "source": {
+        "address": "0x1074a3e0"
+      }
+    },
+    {
+      "name": "remove_event_restricted_building_record_for_faction",
+      "summary": "Lifts an event restriction on a building for one faction.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Keys are not checked: unknown keys are simply stored as allowed."
+      ],
+      "source": {
+        "address": "0x1074a4c0"
+      }
+    },
+    {
+      "name": "remove_event_restricted_unit_record",
+      "summary": "Lifts an event restriction on a unit.",
+      "params": [
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "Unit key (main_units table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a220"
+      }
+    },
+    {
+      "name": "remove_event_restricted_unit_record_for_faction",
+      "summary": "Lifts an event restriction on a unit for one faction.",
+      "params": [
+        {
+          "name": "unit_key",
+          "type": "string",
+          "doc": "Unit key."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Keys are not checked: unknown keys are simply stored as allowed."
+      ],
+      "source": {
+        "address": "0x1074a300"
+      }
+    },
+    {
+      "name": "remove_location_trigger",
+      "summary": "Does nothing: no trigger is removed.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "x position."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "y position."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "doc": "Radius."
+        },
+        {
+          "name": "faction",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Has no effect in this game version."
+      ],
+      "source": {
+        "address": "0x107422d0"
+      }
+    },
+    {
+      "name": "remove_marker",
+      "summary": "Removes a map marker by id.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Marker id."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747080"
+      }
+    },
+    {
+      "name": "remove_restricted_building_level_record",
+      "summary": "Allows a building again that add_restricted_building_level_record() forbade.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building level key (building_levels table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the key is unknown or not in the list. Removes only the first match."
+      ],
+      "source": {
+        "address": "0x10741e80"
+      }
+    },
+    {
+      "name": "remove_restricted_building_level_record_for_faction",
+      "summary": "Allows a building again for one faction.",
+      "params": [
+        {
+          "name": "building_key",
+          "type": "string",
+          "doc": "Building key (building_levels table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10741f60"
+      }
+    },
+    {
+      "name": "remove_settlement_model_override",
+      "summary": "Removes a settlement's model override.",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "doc": "Settlement key (campaign_map_settlements table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if no settlement has this key."
+      ],
+      "source": {
+        "address": "0x10745600"
+      }
+    },
+    {
+      "name": "remove_time_trigger",
+      "summary": "Removes a time trigger by id.",
+      "params": [
+        {
+          "name": "id",
+          "type": "string",
+          "doc": "Time trigger id."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107445e0"
+      }
+    },
+    {
+      "name": "remove_visibility_trigger",
+      "summary": "Does nothing: no trigger is removed.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "x position."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "y position."
+        },
+        {
+          "name": "faction",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Has no effect in this game version."
+      ],
+      "source": {
+        "address": "0x107421b0"
+      }
+    },
+    {
+      "name": "render_campaign_to_file",
+      "summary": "Renders the campaign view to image files (for videos).",
+      "params": [
+        {
+          "name": "output_folder",
+          "type": "string",
+          "doc": "Output folder."
+        },
+        {
+          "name": "frame_name",
+          "type": "string",
+          "doc": "Frame file name."
+        },
+        {
+          "name": "fps",
+          "type": "integer",
+          "doc": "Frames per second."
+        },
+        {
+          "name": "motion_blur_frames",
+          "type": "integer",
+          "doc": "Motion blur frames."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": "Duration."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a540"
+      }
+    },
+    {
+      "name": "replenish_action_points",
+      "summary": "Refills a character's action points (movement).",
+      "params": [
+        {
+          "name": "character_string",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if the character is not found."
+      ],
+      "source": {
+        "address": "0x107499c0"
+      }
+    },
+    {
+      "name": "restore_shroud_from_snapshot",
+      "summary": "Restores every faction's shroud from the snapshot taken by take_shroud_snapshot().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107447f0"
+      }
+    },
+    {
+      "name": "save_named_value",
+      "summary": "Saves a named boolean, number or string in the save file. Call it from a SavingGame handler.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "Name to save the value under."
+        },
+        {
+          "name": "value",
+          "type": "boolean|integer|string",
+          "doc": "Value to save. Numbers are saved as whole numbers."
+        },
+        {
+          "name": "context",
+          "type": "EVENT",
+          "doc": "The SavingGame event context."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Other types (nil, table, ...) save nothing, without an error.",
+        "Numbers are saved as whole numbers: decimals are lost. Save them as strings.",
+        "Pass the SavingGame event context: other values are not checked first. Call it only from a SavingGame handler.",
+        "Outside a save event nothing is written."
+      ],
+      "source": {
+        "address": "0x10744f30"
+      },
+      "params_note": "3 arguments: name, value, context."
+    },
+    {
+      "name": "scroll_camera",
+      "summary": "Moves the campaign camera along a path through the given points.",
+      "params": [
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "Duration of the move."
+        },
+        {
+          "name": "points",
+          "type": "table...",
+          "doc": "Two or more point tables {x, y, z}."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With two identical points the camera does not move.",
+        "time must be the first argument; a non-table value ends the point list."
+      ],
+      "source": {
+        "address": "0x107432e0"
+      },
+      "params_note": "time, then two or more point tables."
+    },
+    {
+      "name": "scroll_camera_with_direction",
+      "summary": "Moves the campaign camera along a path through the given points, with a direction in each point.",
+      "params": [
+        {
+          "name": "time",
+          "type": "number",
+          "doc": "Duration of the move."
+        },
+        {
+          "name": "points",
+          "type": "table...",
+          "doc": "Two or more point tables {x, y, z, w}."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With two identical points the camera does not move; it only looks at that point.",
+        "time must be the first argument; a non-table value ends the point list."
+      ],
+      "source": {
+        "address": "0x10743bf0"
+      },
+      "params_note": "time, then two or more point tables."
+    },
+    {
+      "name": "seek_exchange",
+      "summary": "Makes a character go to another character to exchange units.",
+      "params": [
+        {
+          "name": "source_character_string",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "target_character_string",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "show_ui",
+          "type": "boolean",
+          "doc": "true: show the exchange screen; false: merge automatically."
+        },
+        {
+          "name": "command_queue",
+          "type": "boolean",
+          "doc": "true: queue the order (applied later); false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With command_queue true the exchange is queued, not done at once.",
+        "Does nothing, without an error, if either character is not found."
+      ],
+      "source": {
+        "address": "0x10747810"
+      }
+    },
+    {
+      "name": "set_ai_uses_human_display_speed",
+      "summary": "Sets whether the AI uses the human display speed.",
+      "params": [
+        {
+          "name": "value",
+          "type": "boolean",
+          "doc": "New setting."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a790"
+      }
+    },
+    {
+      "name": "set_campaign_ai_force_all_factions_boardering_human_vassals_to_have_invasion_behaviour",
+      "summary": "Sets whether the campaign AI forces all factions bordering human vassals to have invasion behaviour.",
+      "params": [
+        {
+          "name": "force_all_factions_boardering_human_vassals_to_have_invasion_behaviour",
+          "type": "boolean",
+          "doc": "New setting."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10742e10"
+      }
+    },
+    {
+      "name": "set_campaign_ai_force_all_factions_boardering_humans_to_have_invasion_behaviour",
+      "summary": "Sets whether the campaign AI forces all factions bordering human factions to have invasion behaviour.",
+      "params": [
+        {
+          "name": "force_all_factions_boardering_humans_to_have_invasion_behaviour",
+          "type": "boolean",
+          "doc": "New setting."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10742dd0"
+      }
+    },
+    {
+      "name": "set_character_experience_disabled",
+      "summary": "Turns off character experience for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a0e0"
+      }
+    },
+    {
+      "name": "set_character_immortality",
+      "summary": "Sets whether a character is immortal.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "is_immortal",
+          "type": "boolean",
+          "doc": "true to make the character immortal."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x1074b180"
+      }
+    },
+    {
+      "name": "set_character_skill_tier_limit",
+      "summary": "Sets the highest skill tier characters can reach, for the whole campaign.",
+      "params": [
+        {
+          "name": "tier_limit",
+          "type": "integer",
+          "doc": "Highest tier."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a120"
+      }
+    },
+    {
+      "name": "set_character_unique",
+      "summary": "Marks a character as unique, so that create_force can leave them out when it picks a general.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "is_unique",
+          "type": "boolean",
+          "doc": "true to mark the character, false to remove the mark."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x1074b200"
+      }
+    },
+    {
+      "name": "set_event_generation_enabled",
+      "summary": "Turns random events (dilemmas, incidents, missions) on or off.",
+      "params": [
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "doc": "true to turn them on."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a160"
+      }
+    },
+    {
+      "name": "set_faction_name_override",
+      "summary": "Overrides a faction's displayed name with a localisation key.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "string_key",
+          "type": "string",
+          "doc": "Localisation key of the new text."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x1074bee0"
+      }
+    },
+    {
+      "name": "set_faction_summary_override",
+      "summary": "Overrides a faction's displayed summary with a localisation key.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "string_key",
+          "type": "string",
+          "doc": "Localisation key of the new text."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x1074bf60"
+      }
+    },
+    {
+      "name": "set_general_offered_dilemma_permitted",
+      "summary": "Sets whether the \"general offered\" dilemma can appear.",
+      "params": [
+        {
+          "name": "permitted",
+          "type": "boolean",
+          "doc": "true to allow it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10749e10"
+      }
+    },
+    {
+      "name": "set_ignore_end_of_turn_public_order",
+      "summary": "Sets whether public order is ignored at the end of the turn.",
+      "params": [
+        {
+          "name": "ignore",
+          "type": "boolean",
+          "doc": "true to ignore it."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074a0a0"
+      }
+    },
+    {
+      "name": "set_imperium_level_change_disabled",
+      "summary": "Turns off imperium level changes for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b4a0"
+      }
+    },
+    {
+      "name": "set_liberation_options_disabled",
+      "summary": "Turns off liberation options for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747ac0"
+      }
+    },
+    {
+      "name": "set_looting_options_disabled_for_human",
+      "summary": "Turns off looting options for human players for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747980"
+      }
+    },
+    {
+      "name": "set_non_scripted_ancillaries_disabled",
+      "summary": "Turns off ancillaries not given by script for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747a40"
+      }
+    },
+    {
+      "name": "set_non_scripted_traits_disabled",
+      "summary": "Turns off traits not given by script for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747a00"
+      }
+    },
+    {
+      "name": "set_only_allow_basic_recruit_stance",
+      "summary": "Sets whether only the basic recruitment stance is allowed.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": "true to allow only the basic stance."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b460"
+      }
+    },
+    {
+      "name": "set_public_order_disabled_for_province_for_region",
+      "summary": "Disables or enables public order changes for the province that contains a region.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "is_disabled",
+          "type": "boolean",
+          "doc": "true to stop public order changes."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown region key: nothing happens, no error.",
+        "Affects the whole province of the region, not only the region."
+      ],
+      "source": {
+        "address": "0x1074a850"
+      }
+    },
+    {
+      "name": "set_public_order_of_province_for_region",
+      "summary": "Sets the public order of the province that contains a region.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "value",
+          "type": "integer",
+          "doc": "New public order."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown region key: nothing happens, no error.",
+        "The value is not limited to the normal range."
+      ],
+      "source": {
+        "address": "0x1074a7d0"
+      }
+    },
+    {
+      "name": "set_region_abandoned",
+      "summary": "Abandons a region's settlement. Applied at once.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown region key or a region that is already abandoned: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x1074ba90"
+      }
+    },
+    {
+      "name": "set_tax_disabled",
+      "summary": "Turns off tax for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074c440"
+      }
+    },
+    {
+      "name": "set_tax_rate",
+      "summary": "Sets a faction's tax level.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "rate",
+          "type": "integer",
+          "doc": "Tax level from 0 to 4."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The change is queued, not applied at once: right after the call the game can still show the old value.",
+        "Values below 0 become 0 and above 4 become 4, without an error.",
+        "Unknown faction key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x107463a0"
+      }
+    },
+    {
+      "name": "set_technology_research_disabled",
+      "summary": "Turns off technology research for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747a80"
+      }
+    },
+    {
+      "name": "set_ui_notification_of_victory_disabled",
+      "summary": "Turns off the UI victory notification for the whole campaign (true), or back on (false).",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": "true to turn it off."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10747b00"
+      }
+    },
+    {
+      "name": "set_volume",
+      "summary": "Sets a sound volume.",
+      "params": [
+        {
+          "name": "volume",
+          "type": "integer",
+          "doc": "Volume (not negative)."
+        },
+        {
+          "name": "volume_type",
+          "type": "integer",
+          "doc": "Volume channel id; the valid values are not known."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b9a0"
+      }
+    },
+    {
+      "name": "set_zoom_limit",
+      "summary": "Sets how far the campaign camera can zoom. The order of the two values does not matter.",
+      "params": [
+        {
+          "name": "high_zoom",
+          "type": "number",
+          "doc": "One zoom limit."
+        },
+        {
+          "name": "low_zoom",
+          "type": "number",
+          "doc": "The other zoom limit."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The unit of the values is not known."
+      ],
+      "source": {
+        "address": "0x107423a0"
+      }
+    },
+    {
+      "name": "show_message_event",
+      "summary": "Shows a scripted message in a faction's event feed.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "doc": "Localisation key of the title."
+        },
+        {
+          "name": "primary_detail",
+          "type": "string",
+          "doc": "Localisation key of the main text."
+        },
+        {
+          "name": "secondary_detail",
+          "type": "string",
+          "doc": "Localisation key of the second text."
+        },
+        {
+          "name": "persistent",
+          "type": "boolean",
+          "doc": "true: the message stays; false: it disappears."
+        },
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "Event index (not negative)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: no message, no error."
+      ],
+      "source": {
+        "address": "0x10745ce0"
+      }
+    },
+    {
+      "name": "show_message_event_located",
+      "summary": "Shows a scripted message with a map location in a faction's event feed.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "doc": "Localisation key of the title."
+        },
+        {
+          "name": "primary_detail",
+          "type": "string",
+          "doc": "Localisation key of the main text."
+        },
+        {
+          "name": "secondary_detail",
+          "type": "string",
+          "doc": "Localisation key of the second text."
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "doc": "Logical map x (whole number)."
+        },
+        {
+          "name": "y",
+          "type": "integer",
+          "doc": "Logical map y (whole number)."
+        },
+        {
+          "name": "persistent",
+          "type": "boolean",
+          "doc": "true: the message stays; false: it disappears."
+        },
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "Event index (not negative)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: no message, no error.",
+        "x and y above 65535 give a wrong position."
+      ],
+      "source": {
+        "address": "0x10745f70"
+      }
+    },
+    {
+      "name": "show_shroud",
+      "summary": "Shows or hides the shroud (fog of war).",
+      "params": [
+        {
+          "name": "show",
+          "type": "boolean",
+          "doc": "true to show."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10744730"
+      }
+    },
+    {
+      "name": "shown_message",
+      "summary": "Does nothing: always returns false.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false."
+        }
+      ],
+      "pitfalls": [
+        "Cannot be used to check anything."
+      ],
+      "source": {
+        "address": "0x10743280"
+      }
+    },
+    {
+      "name": "shutdown",
+      "summary": "Closes the game at once.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "The game closes without saving."
+      ],
+      "source": {
+        "address": "0x10745c70"
+      }
+    },
+    {
+      "name": "spawn_character_into_family_tree",
+      "summary": "Adds a new family member to a faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "forename_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "family_name_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "clan_name_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "other_name_key",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "age",
+          "type": "integer",
+          "doc": "Age (not negative)."
+        },
+        {
+          "name": "male",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "father_lookup",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "mother_lookup",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "is_immortal",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "art_set_id",
+          "type": "string",
+          "doc": ""
+        },
+        {
+          "name": "make_heir",
+          "type": "boolean",
+          "doc": ""
+        },
+        {
+          "name": "is_attila_the_hun",
+          "type": "boolean",
+          "doc": "Made for Attila; pass false."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The arguments are not checked by this function; what happens with bad values is not known."
+      ],
+      "source": {
+        "address": "0x1074b280"
+      }
+    },
+    {
+      "name": "speedup_active",
+      "summary": "Whether the campaign speed-up is on.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10748460"
+      }
+    },
+    {
+      "name": "steal_user_input",
+      "summary": "Takes the keyboard away from the interface and sends the keys to your script.",
+      "params": [
+        {
+          "name": "disable",
+          "type": "boolean",
+          "doc": "true to take the keyboard, false to give it back."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "While it is on, the game calls your global function `OnKeyPressed(key, released)`: the name of the key, and `true` when the key goes up."
+      ],
+      "source": {
+        "address": "0x10744ef0"
+      }
+    },
+    {
+      "name": "stop_camera",
+      "summary": "Cancels the current campaign camera movement.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107445a0"
+      }
+    },
+    {
+      "name": "stop_sound",
+      "summary": "Stops a scripted sound event.",
+      "params": [
+        {
+          "name": "sound_event",
+          "type": "string",
+          "doc": "Sound event name."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1074b920"
+      }
+    },
+    {
+      "name": "stop_user_input",
+      "summary": "Blocks or unblocks the player's input.",
+      "params": [
+        {
+          "name": "disable",
+          "type": "boolean",
+          "doc": "true to block."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10744eb0"
+      }
+    },
+    {
+      "name": "take_shroud_snapshot",
+      "summary": "Saves every faction's current shroud, to restore it later with restore_shroud_from_snapshot().",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x107447a0"
+      }
+    },
+    {
+      "name": "technology_osmosis_for_playables_enable_all",
+      "summary": "Turns on technology osmosis for playable factions.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "This method can only turn it on."
+      ],
+      "source": {
+        "address": "0x10745c80"
+      }
+    },
+    {
+      "name": "technology_osmosis_for_playables_enable_culture",
+      "summary": "Turns on technology osmosis for a culture.",
+      "params": [
+        {
+          "name": "culture",
+          "type": "string",
+          "doc": "Culture key (cultures table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown culture key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x10745c90"
+      }
+    },
+    {
+      "name": "toggle_speedup",
+      "summary": "Switches the campaign speed-up on or off.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "It toggles, it does not set: call speedup_active() first if you need a known state."
+      ],
+      "source": {
+        "address": "0x10748440"
+      }
+    },
+    {
+      "name": "transfer_region_to_faction",
+      "summary": "Gives a region to a faction. Applied at once.",
+      "params": [
+        {
+          "name": "region_key",
+          "type": "string",
+          "doc": "Region key (regions table)."
+        },
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if: a key is unknown, the faction is dead or rebel, the faction cannot capture territory, or it already owns the region."
+      ],
+      "source": {
+        "address": "0x1074c360"
+      }
+    },
+    {
+      "name": "treasury_mod",
+      "summary": "Adds money to a faction's treasury, or takes it away. Applied at once.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "amount",
+          "type": "integer",
+          "doc": "Amount to add; a negative number takes money away."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x10749930"
+      }
+    },
+    {
+      "name": "trigger_custom_dilemma",
+      "summary": "Shows a dilemma to a faction at once, with the rewards of the two choices given by script.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "dilemma_key",
+          "type": "string",
+          "doc": "Dilemma key (dilemmas table)."
+        },
+        {
+          "name": "first_choice_payload",
+          "type": "string",
+          "doc": "Payload of the first choice (mission payload syntax)."
+        },
+        {
+          "name": "second_choice_payload",
+          "type": "string",
+          "doc": "Payload of the second choice."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Does nothing, without an error, if a key is unknown, the dilemma has no choices set up, or a payload cannot be parsed.",
+        "Give exactly one payload per string."
+      ],
+      "source": {
+        "address": "0x10742600"
+      }
+    },
+    {
+      "name": "trigger_custom_mission",
+      "summary": "Gives a faction a mission defined by a script string.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "mission_def",
+          "type": "string",
+          "doc": "Mission definition string."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction key, or a faction without a mission manager: nothing happens, no error.",
+        "An invalid mission_def is not reported back."
+      ],
+      "source": {
+        "address": "0x10742420"
+      }
+    },
+    {
+      "name": "trigger_dilemma",
+      "summary": "Triggers a dilemma for a faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "dilemma_key",
+          "type": "string",
+          "doc": "Dilemma key (dilemmas table)."
+        },
+        {
+          "name": "fire_immediately",
+          "type": "boolean",
+          "doc": "true: start it at once; false: after the delay set in the database."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "All 3 arguments are required: with only 2 (as in Attila), nothing happens.",
+        "Unknown faction or dilemma key: nothing happens, no error.",
+        "Nothing is returned, so the script cannot tell whether it fired."
+      ],
+      "source": {
+        "address": "0x107428e0"
+      }
+    },
+    {
+      "name": "trigger_incident",
+      "summary": "Triggers an incident for a faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "incident_key",
+          "type": "string",
+          "doc": "Incident key (incidents table)."
+        },
+        {
+          "name": "fire_immediately",
+          "type": "boolean",
+          "doc": "true: start it at once; false: after the delay set in the database."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "All 3 arguments are required: with only 2 (as in Attila), nothing happens.",
+        "Unknown faction or incident key: nothing happens, no error.",
+        "Nothing is returned, so the script cannot tell whether it fired."
+      ],
+      "source": {
+        "address": "0x10742a80"
+      }
+    },
+    {
+      "name": "trigger_incident_with_location",
+      "summary": "Triggers an incident for a faction, tied to a place on the map.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "incident_key",
+          "type": "string",
+          "doc": "Incident key (incidents table)."
+        },
+        {
+          "name": "fire_immediately",
+          "type": "boolean",
+          "doc": "true: start it at once; false: after the delay set in the database."
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "doc": "Logical map x."
+        },
+        {
+          "name": "y",
+          "type": "integer",
+          "doc": "Logical map y."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "x and y are used only when fire_immediately is true; with false the place is lost.",
+        "Unknown faction or incident key: nothing happens, no error.",
+        "Nothing is returned, so the script cannot tell whether it fired."
+      ],
+      "source": {
+        "address": "0x10742b50"
+      }
+    },
+    {
+      "name": "trigger_mission",
+      "summary": "Triggers a mission for a faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "mission_key",
+          "type": "string",
+          "doc": "Mission key (missions table)."
+        },
+        {
+          "name": "fire_immediately",
+          "type": "boolean",
+          "doc": "true: start it at once; false: after the delay set in the database."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "All 3 arguments are required: with only 2 (as in Attila), nothing happens.",
+        "Unknown faction or mission key: nothing happens, no error.",
+        "Nothing is returned, so the script cannot tell whether it fired."
+      ],
+      "source": {
+        "address": "0x107429b0"
+      }
+    },
+    {
+      "name": "trigger_music_state",
+      "summary": "Sends a state change to the campaign music.",
+      "params": [
+        {
+          "name": "state",
+          "type": "string",
+          "doc": "Name of the music state."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "doc": "Meaning not known; the game starts from 1."
+        },
+        {
+          "name": "flag",
+          "type": "boolean",
+          "doc": "Meaning not known; the game starts from false."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "doc": "Meaning not known."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "All 4 arguments are required.",
+        "In Troy the arguments of this method are: music faction key, a timer, instant change, sound event. Not confirmed for this game."
+      ],
+      "source": {
+        "address": "0x1074b7d0"
+      }
+    },
+    {
+      "name": "unhide_character",
+      "summary": "Brings a hidden character back onto the map at a position.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "doc": "Logical map x (whole number)."
+        },
+        {
+          "name": "y",
+          "type": "integer",
+          "doc": "Logical map y (whole number)."
+        },
+        {
+          "name": "use_command_queue",
+          "type": "boolean",
+          "doc": "Default true: queue it. false: do it now."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "With use_command_queue true the character comes back later, not during the call.",
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x10748580"
+      }
+    },
+    {
+      "name": "unlock_technology",
+      "summary": "Unlocks a technology for a faction. Applied at once.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        },
+        {
+          "name": "tech_key",
+          "type": "string",
+          "doc": "Technology key (technologies table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Unknown faction or technology key: nothing happens, no error.",
+        "Unlocks only this one technology. lock_technology() also locks the ones that follow it, so unlock each of them."
+      ],
+      "source": {
+        "address": "0x10749d60"
+      }
+    },
+    {
+      "name": "win_next_autoresolve_battle",
+      "summary": "Forces the result of the current pending battle: the given faction's side wins.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Affects only the battle that is pending now; call it only while a battle is pending. What happens with no pending battle is not confirmed in game.",
+        "Unknown faction key, or a faction not in the battle: nothing happens, no error."
+      ],
+      "source": {
+        "address": "0x10749780"
+      }
+    },
+    {
+      "name": "zero_action_points",
+      "summary": "Sets a character's action points (movement) to zero. Applied at once.",
+      "params": [
+        {
+          "name": "character_lookup",
+          "type": "string",
+          "doc": "Character lookup string, e.g. \"character_cqi:123\". Parts are joined with commas; known keys: character_cqi, faction, forename, surname, type, ability, garrison, x, y, r."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "If no character matches the lookup string, nothing happens and no error is raised."
+      ],
+      "source": {
+        "address": "0x10749a30"
+      }
+    }
+  ]
+}

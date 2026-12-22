@@ -1,0 +1,117 @@
+{
+  "interface": "SLOT_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "A building slot of a region or settlement.",
+  "methods": [
+    {
+      "name": "building",
+      "summary": "The building in the slot.",
+      "params": [],
+      "returns": [
+        {
+          "type": "BUILDING_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE for an empty slot; check has_building() first."
+        }
+      ],
+      "pitfalls": [
+        "Without a building the result is NULL_SCRIPT_INTERFACE: calling any method on it raises a Lua error."
+      ],
+      "source": {
+        "address": "0x10a12f40"
+      }
+    },
+    {
+      "name": "faction",
+      "summary": "The faction that owns the slot.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns a faction object, even if there were no owner, so that case cannot be detected. Not confirmed in game that it happens."
+      ],
+      "source": {
+        "address": "0x10a15dc0"
+      }
+    },
+    {
+      "name": "has_building",
+      "summary": "Whether the slot holds a building.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a17ba0"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19950"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The slot's key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1a600"
+      }
+    },
+    {
+      "name": "region",
+      "summary": "The region the slot belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1e210"
+      }
+    },
+    {
+      "name": "type",
+      "summary": "The slot's type key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1a600"
+      }
+    }
+  ]
+}

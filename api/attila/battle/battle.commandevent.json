@@ -1,0 +1,120 @@
+{
+  "interface": "battle.commandevent",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "What happened, passed to the functions registered with register_command_handler() and register_battle_phase_handler(). Which values are filled in depends on the event; for a battle phase only get_name() is.",
+  "methods": [
+    {
+      "name": "get_bool1",
+      "summary": "The true/false value of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_bool1",
+        "address": "0xcbe3c0"
+      }
+    },
+    {
+      "name": "get_building",
+      "summary": "The building of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.building|nil",
+          "doc": "nil if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_building",
+        "address": "0xcbe580"
+      }
+    },
+    {
+      "name": "get_name",
+      "summary": "The name of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_name",
+        "address": "0xcbe370"
+      }
+    },
+    {
+      "name": "get_position",
+      "summary": "The position of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": "(0, 0, 0) if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_position",
+        "address": "0xcbe410"
+      }
+    },
+    {
+      "name": "get_ship",
+      "summary": "The ship of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ship|nil",
+          "doc": "nil if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_ship",
+        "address": "0xcbe600"
+      }
+    },
+    {
+      "name": "get_string1",
+      "summary": "The text value of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Empty if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_string1",
+        "address": "0xcbe530"
+      }
+    },
+    {
+      "name": "get_unit",
+      "summary": "The unit of the event.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.unit|nil",
+          "doc": "nil if the event has none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_COMMAND_EVENT::get_unit",
+        "address": "0xcbe4a0"
+      }
+    }
+  ]
+}

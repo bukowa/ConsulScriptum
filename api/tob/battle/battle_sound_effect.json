@@ -1,0 +1,65 @@
+{
+  "interface": "battle_sound_effect",
+  "game": "tob",
+  "mode": "battle",
+  "summary": "A sound you can play in the battle. Create it with battle_sound_effect:new(), then load() and play3D().",
+  "methods": [
+    {
+      "name": "is_playing",
+      "summary": "Whether the sound is playing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac0b0"
+      }
+    },
+    {
+      "name": "load",
+      "summary": "Chooses the sound to play.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abeb0"
+      }
+    },
+    {
+      "name": "play3D",
+      "summary": "Plays the sound at a position on the battlefield.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101abf90"
+      }
+    },
+    {
+      "name": "stop",
+      "summary": "Stops the sound.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101ac100"
+      }
+    }
+  ]
+}

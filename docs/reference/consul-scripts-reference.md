@@ -1,4 +1,6 @@
 ---
+title: "Consul One-Click Scripts"
+description: "Every one-click Consul script for Rome II, Attila and Thrones of Britannia and what it does in the campaign."
 outline: deep
 ---
 

@@ -1,0 +1,201 @@
+{
+  "interface": "battle_vector",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "A point or direction on the battlefield; y is the height. Create it with battle_vector:new(x, y, z).",
+  "methods": [
+    {
+      "name": "distance",
+      "summary": "Distance to another vector.",
+      "params": [
+        {
+          "name": "other",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3cc0"
+      }
+    },
+    {
+      "name": "distance_xz",
+      "summary": "Distance to another vector, ignoring height.",
+      "params": [
+        {
+          "name": "other",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3e00"
+      }
+    },
+    {
+      "name": "get_x",
+      "summary": "The x coordinate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c39f0"
+      }
+    },
+    {
+      "name": "get_y",
+      "summary": "The y coordinate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3a40"
+      }
+    },
+    {
+      "name": "get_z",
+      "summary": "The z coordinate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3a90"
+      }
+    },
+    {
+      "name": "length",
+      "summary": "Length of the vector.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3bd0"
+      }
+    },
+    {
+      "name": "length_xz",
+      "summary": "Length of the vector, ignoring height.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3c50"
+      }
+    },
+    {
+      "name": "set",
+      "summary": "Sets all three coordinates.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Also accepts one battle_vector instead of three numbers. Any other number of arguments raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101c3f30"
+      }
+    },
+    {
+      "name": "set_x",
+      "summary": "Sets the x coordinate.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3ae0"
+      }
+    },
+    {
+      "name": "set_y",
+      "summary": "Sets the y coordinate.",
+      "params": [
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3b30"
+      }
+    },
+    {
+      "name": "set_z",
+      "summary": "Sets the z coordinate.",
+      "params": [
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c3b80"
+      }
+    }
+  ]
+}

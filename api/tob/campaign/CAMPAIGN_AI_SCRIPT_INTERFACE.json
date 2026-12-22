@@ -1,0 +1,373 @@
+{
+  "interface": "CAMPAIGN_AI_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "The campaign AI: read how one faction's AI feels about another, and the promotions and blocks scripts have set on that.",
+  "methods": [
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions",
+      "summary": "How the AI of one faction currently feels about another faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Also 0 when a faction is not found or has no stance."
+        }
+      ],
+      "pitfalls": [
+        "0 means both \"neutral\" and \"not found\". Call strategic_stance_between_factions_available() first to tell them apart.",
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer."
+      ],
+      "source": {
+        "address": "0x108515d0"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_available",
+      "summary": "Whether the AI of one faction has a known stance towards another faction.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false when a faction is not found or has no stance."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer."
+      ],
+      "source": {
+        "address": "0x10851640"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_is_being_blocked",
+      "summary": "Meant to tell whether a stance is blocked, but the check is inverted (see note).",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "true once the blocked-until round has passed; false while the block is still running, or when nothing is set for this pair."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried.",
+        "The result is inverted: true after the block has ended, false while it is active. Compare strategic_stance_between_factions_is_being_blocked_until() with the current round yourself instead."
+      ],
+      "source": {
+        "address": "0x108516b0"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_is_being_blocked_until",
+      "summary": "The round until which a stance is blocked.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 when nothing is set for this pair."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x10851730"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_current_level",
+      "summary": "The current strength of a stance promotion. It moves evenly from the start level to the end level between the start and end rounds.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 before the start round or when nothing is set; the end level after the end round."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x108517b0"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_end_level",
+      "summary": "The strength of a stance promotion at its end round and after.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 when nothing is set for this pair."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x10851830"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_end_round",
+      "summary": "The round on which a stance promotion reaches its end level.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 when nothing is set for this pair."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x108518b0"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_is_active",
+      "summary": "Whether a stance promotion currently has any effect.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false before the start round, when the current level is 0, or when nothing is set."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x10851930"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_or_blocking_is_set",
+      "summary": "Whether a script has set any stance promotion or block for this pair of factions.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Also false when a faction is not found."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer."
+      ],
+      "source": {
+        "address": "0x108519b0"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_start_level",
+      "summary": "The strength of a stance promotion at its start round.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 when nothing is set for this pair."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x10851a20"
+      }
+    },
+    {
+      "name": "strategic_stance_between_factions_promotion_start_round",
+      "summary": "The round on which a stance promotion starts.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key of the faction whose AI has the stance."
+        },
+        {
+          "name": "target_faction_key",
+          "type": "string",
+          "doc": "Key of the faction the stance is towards."
+        },
+        {
+          "name": "stance",
+          "type": "integer",
+          "doc": "Stance: 3 best friends, 2 very friendly, 1 friendly, 0 neutral, -1 unfriendly, -2 very unfriendly, -3 bitter enemies. Values outside -3..3 are clamped."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 when nothing is set for this pair."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error: the query runs with empty keys and gives the \"not found\" answer. If stance is not a number, a random stance is queried."
+      ],
+      "source": {
+        "address": "0x10851aa0"
+      }
+    }
+  ]
+}

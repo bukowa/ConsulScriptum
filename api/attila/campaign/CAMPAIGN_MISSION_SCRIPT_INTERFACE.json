@@ -1,0 +1,96 @@
+{
+  "interface": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A mission issued to a faction.",
+  "methods": [
+    {
+      "name": "faction",
+      "summary": "The faction the mission belongs to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Always returns an object, never NULL_SCRIPT_INTERFACE, so is_null_interface() cannot detect a missing value. Not confirmed in game that it can be missing."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CAMPAIGN_MISSION_SCRIPT_INTERFACE::faction",
+        "address": "0x1595820"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CAMPAIGN_MISSION_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3ca0"
+      }
+    },
+    {
+      "name": "mission_issuer_record_key",
+      "summary": "Key of who issued the mission.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game for a mission without an issuer: there is no check. Not confirmed in game that such missions exist."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CAMPAIGN_MISSION_SCRIPT_INTERFACE::mission_issuer_record_key",
+        "address": "0x15958f0"
+      }
+    },
+    {
+      "name": "mission_record_key",
+      "summary": "The mission's key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Can crash the game for a mission without mission data: there is no check. Not confirmed in game that such missions exist."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CAMPAIGN_MISSION_SCRIPT_INTERFACE::mission_record_key",
+        "address": "0x15958a0"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Reached through the mission's faction, which is not checked first."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::CAMPAIGN_MISSION_SCRIPT_INTERFACE::model",
+        "address": "0x1595790"
+      }
+    }
+  ]
+}

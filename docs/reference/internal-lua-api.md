@@ -1,4 +1,6 @@
 ---
+title: "Consul Lua API"
+description: "The consul.* functions your own scripts and mods can call in Total War: Rome II, Attila and Thrones of Britannia."
 outline: deep
 ---
 

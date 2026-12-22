@@ -1,0 +1,212 @@
+{
+  "interface": "battle_vector",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "A point or direction on the battlefield; y is the height. Create it with battle_vector:new(x, y, z).",
+  "methods": [
+    {
+      "name": "distance",
+      "summary": "Distance to another vector.",
+      "params": [
+        {
+          "name": "other",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::distance",
+        "address": "0xcca4e0"
+      }
+    },
+    {
+      "name": "distance_xz",
+      "summary": "Distance to another vector, ignoring height.",
+      "params": [
+        {
+          "name": "other",
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::distance_xz",
+        "address": "0xcca5c0"
+      }
+    },
+    {
+      "name": "get_x",
+      "summary": "The x coordinate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::get_x",
+        "address": "0xcca210"
+      }
+    },
+    {
+      "name": "get_y",
+      "summary": "The y coordinate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::get_y",
+        "address": "0xcca260"
+      }
+    },
+    {
+      "name": "get_z",
+      "summary": "The z coordinate.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::get_z",
+        "address": "0xcca2b0"
+      }
+    },
+    {
+      "name": "length",
+      "summary": "Length of the vector.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::length",
+        "address": "0xcca300"
+      }
+    },
+    {
+      "name": "length_xz",
+      "summary": "Length of the vector, ignoring height.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::length_xz",
+        "address": "0xcca380"
+      }
+    },
+    {
+      "name": "set",
+      "summary": "Sets all three coordinates.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Also accepts one battle_vector instead of three numbers. Any other number of arguments raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::set",
+        "address": "0xcca040"
+      }
+    },
+    {
+      "name": "set_x",
+      "summary": "Sets the x coordinate.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::set_x",
+        "address": "0xcca3f0"
+      }
+    },
+    {
+      "name": "set_y",
+      "summary": "Sets the y coordinate.",
+      "params": [
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::set_y",
+        "address": "0xcca440"
+      }
+    },
+    {
+      "name": "set_z",
+      "summary": "Sets the z coordinate.",
+      "params": [
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_VECTOR::set_z",
+        "address": "0xcca490"
+      }
+    }
+  ]
+}

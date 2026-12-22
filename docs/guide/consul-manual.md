@@ -1,4 +1,6 @@
 ---
+title: "One-Click Campaign Actions"
+description: "How to use the Consul list: click-to-run campaign actions for Rome II, Attila and Thrones of Britannia."
 outline: [2, 4]
 ---
 

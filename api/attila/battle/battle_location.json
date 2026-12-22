@@ -1,0 +1,53 @@
+{
+  "interface": "battle_location",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "A position that can be passed to unit orders instead of a battle_vector.",
+  "methods": [
+    {
+      "name": "get_position",
+      "summary": "The position.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_LOCATION::get_position",
+        "address": "0xcaf270"
+      }
+    },
+    {
+      "name": "set_position",
+      "summary": "Sets the position.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Also accepts one battle_vector instead of three numbers. Any other number of arguments raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_LOCATION::set_position",
+        "address": "0xcaf100"
+      }
+    }
+  ]
+}

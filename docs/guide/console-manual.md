@@ -20,7 +20,11 @@ For example, `/help` will list all built-in commands.
 
 
 ::: warning Input field truncates long text
-Pasting more than a few lines will silently cut the input and produce an `unfinished string near '<eof>'` error. Use **Scriptum** for anything longer than a short expression.
+The game cuts every paste to 100 characters, which produces an `unfinished string near '<eof>'` error. Save longer code to a file in the game root folder and run it with one short line:
+
+```lua
+dofile("my_script.lua")
+```
 :::
 
 ::: warning No Enter key

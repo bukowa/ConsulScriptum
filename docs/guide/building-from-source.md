@@ -1,3 +1,8 @@
+---
+title: "Build from Source"
+description: "Set up the tools and build the Consul Scriptum mod packs from source."
+---
+
 # Build from source
 
 This page explains how to use the project `Makefile` to set up dependencies, build the mod package, and run/install it for Rome II or Attila.

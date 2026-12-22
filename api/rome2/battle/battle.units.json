@@ -1,0 +1,81 @@
+{
+  "interface": "battle.units",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "The units of an army.",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of units. Artillery mounted on buildings is not counted.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c7fe0"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "A unit by its script name or 1-based index.",
+      "params": [
+        {
+          "name": "name_or_index",
+          "type": "string|integer",
+          "doc": "The script name, or a 1-based index."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.unit",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "An unknown name or index raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101c7da0"
+      }
+    },
+    {
+      "name": "kill_commander",
+      "summary": "Kills the general of the army.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Raises a Lua error if the commander is already dead. Check `is_commander_alive()` on the army first."
+      ],
+      "source": {
+        "address": "0x101c8030"
+      }
+    },
+    {
+      "name": "mountable_artillery_item",
+      "summary": "Artillery mounted on a building, by its script name or 1-based index.",
+      "params": [
+        {
+          "name": "name_or_index",
+          "type": "string|integer",
+          "doc": "The script name, or a 1-based index."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.unit",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "An unknown name or index raises a Lua error, and there is no method for the number of these units."
+      ],
+      "source": {
+        "address": "0x101c7ec0"
+      }
+    }
+  ]
+}

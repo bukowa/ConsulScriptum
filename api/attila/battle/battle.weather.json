@@ -1,0 +1,168 @@
+{
+  "interface": "battle.weather",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "Weather and lighting. Get it with empire_battle:weather().",
+  "methods": [
+    {
+      "name": "add_dust",
+      "summary": "Adds dust to the weather.",
+      "params": [
+        {
+          "name": "level",
+          "type": "number",
+          "doc": "How strong it is."
+        },
+        {
+          "name": "start_delta",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::add_dust",
+        "address": "0xcaf5a0"
+      }
+    },
+    {
+      "name": "add_rain",
+      "summary": "Adds rain to the weather.",
+      "params": [
+        {
+          "name": "level",
+          "type": "number",
+          "doc": "How strong it is."
+        },
+        {
+          "name": "start_delta",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::add_rain",
+        "address": "0xcaf4b0"
+      }
+    },
+    {
+      "name": "add_snow",
+      "summary": "Adds snow to the weather.",
+      "params": [
+        {
+          "name": "level",
+          "type": "number",
+          "doc": "How strong it is."
+        },
+        {
+          "name": "start_delta",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::add_snow",
+        "address": "0xcaf660"
+      }
+    },
+    {
+      "name": "change_lighting",
+      "summary": "Loads another lighting file.",
+      "params": [
+        {
+          "name": "filename",
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::change_lighting",
+        "address": "0xcaf720"
+      }
+    },
+    {
+      "name": "clear_weather",
+      "summary": "Clears the weather.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::clear_weather",
+        "address": "0xcaf450"
+      }
+    },
+    {
+      "name": "enable_random_lightning",
+      "summary": "Turns random lightning on or off.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::enable_random_lightning",
+        "address": "0xcaf7e0"
+      }
+    },
+    {
+      "name": "trigger_lightning_sheet",
+      "summary": "Triggers sheet lightning at a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::trigger_lightning_sheet",
+        "address": "0xcafa00"
+      }
+    },
+    {
+      "name": "trigger_lightning_strike",
+      "summary": "Triggers a lightning strike at a position.",
+      "params": [
+        {
+          "name": "position",
+          "type": "battle_vector|battle_location",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_WEATHER::trigger_lightning_strike",
+        "address": "0xcaf850"
+      }
+    }
+  ]
+}

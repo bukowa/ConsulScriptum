@@ -1,0 +1,125 @@
+{
+  "interface": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+  "game": "tob",
+  "mode": "campaign",
+  "summary": "A member of a faction's family tree, with links to the parents.",
+  "methods": [
+    {
+      "name": "come_of_age",
+      "summary": "Whether the family member has come of age.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10824d00"
+      }
+    },
+    {
+      "name": "father",
+      "summary": "The family member's father.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With no father the result is an empty object, not NULL_SCRIPT_INTERFACE, and its methods are unsafe to call. Check has_father() first."
+      ],
+      "source": {
+        "address": "0x1082eb10"
+      }
+    },
+    {
+      "name": "has_father",
+      "summary": "Whether the family member has a father.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833c20"
+      }
+    },
+    {
+      "name": "has_mother",
+      "summary": "Whether the family member has a mother.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10833e80"
+      }
+    },
+    {
+      "name": "has_trait",
+      "summary": "Whether the family member has the given trait.",
+      "params": [
+        {
+          "name": "trait_key",
+          "type": "string",
+          "doc": "Trait key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key or a wrong argument."
+      ],
+      "source": {
+        "address": "0x10834680"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1080aa40"
+      }
+    },
+    {
+      "name": "mother",
+      "summary": "The family member's mother.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FAMILY_MEMBER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With no mother the result is an empty object, not NULL_SCRIPT_INTERFACE, and its methods are unsafe to call. Check has_mother() first."
+      ],
+      "source": {
+        "address": "0x1083d710"
+      }
+    }
+  ]
+}

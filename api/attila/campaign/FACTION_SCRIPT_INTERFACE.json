@@ -1,0 +1,753 @@
+{
+  "interface": "FACTION_SCRIPT_INTERFACE",
+  "game": "attila",
+  "mode": "campaign",
+  "summary": "A faction on the campaign map: its identity, diplomacy, economy, trade, technology, and its characters, armies and regions.",
+  "methods": [
+    {
+      "name": "allied_with",
+      "summary": "Whether this faction is in a defensive or military alliance with another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The other faction (a faction object, not a key)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Takes a faction object, not a faction key: passing a key string returns false without an error.",
+        "Passing another kind of object (e.g. a character) raises a Lua error.",
+        "Always false when either faction is the rebel faction, or when both are the same faction."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::allied_with",
+        "address": "0x158bb80"
+      }
+    },
+    {
+      "name": "ancillary_exists",
+      "summary": "Whether the given ancillary already exists for this faction (used for unique ancillaries).",
+      "params": [
+        {
+          "name": "ancillary",
+          "type": "string",
+          "doc": "Ancillary key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; the check runs with an empty key."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::ancillary_exists",
+        "address": "0x158b8a0"
+      }
+    },
+    {
+      "name": "at_war",
+      "summary": "Whether the faction is at war with any faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::at_war",
+        "address": "0x158ba80"
+      }
+    },
+    {
+      "name": "at_war_with",
+      "summary": "Whether this faction is at war with another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The other faction (a faction object, not a key)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Takes a faction object, not a faction key: passing a key string returns false without an error.",
+        "Passing another kind of object (e.g. a character) raises a Lua error.",
+        "Always false when either faction is the rebel faction, or when both are the same faction."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::at_war_with",
+        "address": "0x158bce0"
+      }
+    },
+    {
+      "name": "character_list",
+      "summary": "All characters of the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_LIST_SCRIPT_INTERFACE",
+          "doc": "Every character of the faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::character_list",
+        "address": "0x158b2e0"
+      }
+    },
+    {
+      "name": "command_queue_index",
+      "summary": "The faction's index number, used to refer to it in campaign commands.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::command_queue_index",
+        "address": "0x158d3c0"
+      }
+    },
+    {
+      "name": "culture",
+      "summary": "The faction's culture key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Culture key; \"rebels\" for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::culture",
+        "address": "0x158d180"
+      }
+    },
+    {
+      "name": "ended_war_this_turn",
+      "summary": "Whether the faction ended a war this turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::ended_war_this_turn",
+        "address": "0x158b850"
+      }
+    },
+    {
+      "name": "faction_leader",
+      "summary": "The faction leader.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CHARACTER_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE for the rebel faction or a faction without a leader."
+        }
+      ],
+      "pitfalls": [
+        "Check has_faction_leader() or is_null_interface() before calling character methods on the result."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::faction_leader",
+        "address": "0x158b680"
+      }
+    },
+    {
+      "name": "has_faction_leader",
+      "summary": "Whether the faction has a leader.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always false for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::has_faction_leader",
+        "address": "0x158b750"
+      }
+    },
+    {
+      "name": "has_food_shortage",
+      "summary": "Whether the faction eats more food than it produces.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::has_food_shortage",
+        "address": "0x158d2c0"
+      }
+    },
+    {
+      "name": "has_home_region",
+      "summary": "Whether the faction has a home region (capital).",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::has_home_region",
+        "address": "0x158b7b0"
+      }
+    },
+    {
+      "name": "has_technology",
+      "summary": "Whether the faction has researched the given technology.",
+      "params": [
+        {
+          "name": "tech_key",
+          "type": "string",
+          "doc": "Technology key (technologies table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "true only if the technology is fully researched."
+        }
+      ],
+      "pitfalls": [
+        "Returns false, without an error, for an unknown key, a wrong argument, and for the rebel faction."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::has_technology",
+        "address": "0x158cea0"
+      }
+    },
+    {
+      "name": "home_region",
+      "summary": "The faction's home region (capital).",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE if the faction has no home region (e.g. a horde)."
+        }
+      ],
+      "pitfalls": [
+        "Check has_home_region() or is_null_interface() before using the result."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::home_region",
+        "address": "0x158b600"
+      }
+    },
+    {
+      "name": "imperium_level",
+      "summary": "The faction's imperium level.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::imperium_level",
+        "address": "0x158d320"
+      }
+    },
+    {
+      "name": "is_horde",
+      "summary": "Whether the faction is a horde.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::is_horde",
+        "address": "0x158d370"
+      }
+    },
+    {
+      "name": "is_human",
+      "summary": "Whether the faction is played by a human.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::is_human",
+        "address": "0x158b560"
+      }
+    },
+    {
+      "name": "is_null_interface",
+      "summary": "Always false: only NULL_SCRIPT_INTERFACE answers true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::BASE_SCRIPT_INTERFACE<EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE>::is_null_interface",
+        "address": "0x15b3460"
+      }
+    },
+    {
+      "name": "is_trading_with",
+      "summary": "Whether this faction has trade rights with another faction.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "FACTION_SCRIPT_INTERFACE",
+          "doc": "The other faction (a faction object, not a key)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Takes a faction object, not a faction key: passing a key string returns false without an error.",
+        "Passing another kind of object (e.g. a character) raises a Lua error.",
+        "Always false when either faction is the rebel faction, or when both are the same faction."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::is_trading_with",
+        "address": "0x158d410"
+      }
+    },
+    {
+      "name": "losing_money",
+      "summary": "Whether the faction spent more than it earned, according to the latest turn in its economy history.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Compares regular income with regular spending; one-off income and spending are not counted."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::losing_money",
+        "address": "0x158cb20"
+      }
+    },
+    {
+      "name": "military_force_list",
+      "summary": "All armies and navies of the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MILITARY_FORCE_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::military_force_list",
+        "address": "0x158b3d0"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::model",
+        "address": "0x158b4d0"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The faction's key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::name",
+        "address": "0x158b5b0"
+      }
+    },
+    {
+      "name": "num_allies",
+      "summary": "Number of factions this faction is in a defensive or military alliance with.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::num_allies",
+        "address": "0x158b960"
+      }
+    },
+    {
+      "name": "num_generals",
+      "summary": "Number of the faction's generals.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Counts characters whose agent type is a general."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::num_generals",
+        "address": "0x158d0e0"
+      }
+    },
+    {
+      "name": "region_list",
+      "summary": "All regions owned by the faction.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::region_list",
+        "address": "0x158b1f0"
+      }
+    },
+    {
+      "name": "research_queue_idle",
+      "summary": "Whether the faction is researching nothing while some technology is available to research.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction (it has no technology manager). Skip factions whose name() is \"rebels\"."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::research_queue_idle",
+        "address": "0x158ce40"
+      }
+    },
+    {
+      "name": "sea_trade_route_raided",
+      "summary": "Does nothing: always returns false.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Cannot be used to detect raided sea trade routes."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::sea_trade_route_raided",
+        "address": "0x158c860"
+      }
+    },
+    {
+      "name": "started_war_this_turn",
+      "summary": "Whether the faction started a war this turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::started_war_this_turn",
+        "address": "0x158b800"
+      }
+    },
+    {
+      "name": "state_religion",
+      "summary": "The faction's state religion key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Religion key, or \"\" if the faction has no state religion."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::state_religion",
+        "address": "0x158cfb0"
+      }
+    },
+    {
+      "name": "state_religion_percentage",
+      "summary": "How widespread the faction's state religion currently is.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 if the faction has no state religion."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::state_religion_percentage",
+        "address": "0x158d050"
+      }
+    },
+    {
+      "name": "subculture",
+      "summary": "The faction's subculture key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "Subculture key; \"rebels\" for the rebel faction."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::subculture",
+        "address": "0x158d220"
+      }
+    },
+    {
+      "name": "tax_level",
+      "summary": "The faction's average tax rate over its provinces.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Whole number; 0 for the rebel faction or a faction without provinces."
+        }
+      ],
+      "pitfalls": [
+        "Tax-exempt provinces count as 0% in the average, so they pull it down."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::tax_level",
+        "address": "0x158cc20"
+      }
+    },
+    {
+      "name": "trade_resource_exists",
+      "summary": "Whether the faction has a trade resource, by producing it or importing it over an international trade route.",
+      "params": [
+        {
+          "name": "resource_key",
+          "type": "string",
+          "doc": "Resource key (resources table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; the check runs with an empty key.",
+        "The key is not checked: an unknown key may give a wrong answer (not confirmed in game).",
+        "A trade route whose starting region has no owner is not handled; the result in that case is not confirmed in game."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::trade_resource_exists",
+        "address": "0x158bdc0"
+      }
+    },
+    {
+      "name": "trade_route_limit_reached",
+      "summary": "Whether the faction has no possible new trade partner.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if at least one faction (not rebels) is at peace with it, has no trade agreement with it yet, and can be reached by a trade route; true otherwise."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction (it has no diplomacy manager). Skip factions whose name() is \"rebels\".",
+        "Despite the name, it does not check a trade route limit; it only looks for a possible new partner."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::trade_route_limit_reached",
+        "address": "0x158c670"
+      }
+    },
+    {
+      "name": "trade_ship_not_in_trade_node",
+      "summary": "Whether the faction has an army or fleet that can trade but is not at a trade node.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::trade_ship_not_in_trade_node",
+        "address": "0x158c8a0"
+      }
+    },
+    {
+      "name": "trade_value",
+      "summary": "Total current value of the faction's international trade routes.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "A route counts as 0 while a region on it is under siege or one of its ports is blockaded. 0 if the faction has no routes."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::trade_value",
+        "address": "0x158c080"
+      }
+    },
+    {
+      "name": "trade_value_percent",
+      "summary": "Share (in %) of the faction's trade value that comes from routes starting in its own regions.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Raids, sieges and blockades are ignored. 0 if the faction has no routes."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::trade_value_percent",
+        "address": "0x158c290"
+      }
+    },
+    {
+      "name": "treasury",
+      "summary": "Money in the faction's treasury.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::treasury",
+        "address": "0x158c980"
+      }
+    },
+    {
+      "name": "treasury_percent",
+      "summary": "The faction's treasury as a percentage of all factions' money combined.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::treasury_percent",
+        "address": "0x158c9d0"
+      }
+    },
+    {
+      "name": "unused_international_trade_route",
+      "summary": "Whether the faction has a possible new trade partner. The opposite of trade_route_limit_reached().",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "true if at least one faction (not rebels) is at peace with it, has no trade agreement with it yet, and can be reached by a trade route."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when called on the rebel faction (it has no diplomacy manager). Skip factions whose name() is \"rebels\"."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::unused_international_trade_route",
+        "address": "0x158c480"
+      }
+    },
+    {
+      "name": "upkeep_expenditure_percent",
+      "summary": "Army and navy upkeep as a share of all spending, from the latest turn in the economy history.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "0 if there was no spending."
+        }
+      ],
+      "pitfalls": [
+        "Broken: the division is done on whole numbers, so the result is 0 unless upkeep is all of the spending (then 100). Do not use it as a percentage."
+      ],
+      "source": {
+        "cxx_name": "EMPIRECAMPAIGN::CAMPAIGN_SCRIPTING::FACTION_SCRIPT_INTERFACE::upkeep_expenditure_percent",
+        "address": "0x158cd20"
+      }
+    }
+  ]
+}

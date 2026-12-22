@@ -1,0 +1,48 @@
+{
+  "interface": "battle.armies",
+  "game": "attila",
+  "mode": "battle",
+  "summary": "The armies of an alliance.",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of armies.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMIES::count",
+        "address": "0xcbd530"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "The army at a 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.army",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "cxx_name": "EMPIREBATTLE::BATTLE_SCRIPT::BATTLE_SCRIPT_ARMIES::item",
+        "address": "0xcbd4a0"
+      }
+    }
+  ]
+}

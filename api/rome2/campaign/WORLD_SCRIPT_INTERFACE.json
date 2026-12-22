@@ -1,0 +1,123 @@
+{
+  "interface": "WORLD_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "The campaign world: factions, regions and created ancillaries.",
+  "methods": [
+    {
+      "name": "ancillary_exists",
+      "summary": "Whether an ancillary with this key has been created anywhere in the world.",
+      "params": [
+        {
+          "name": "ancillary_key",
+          "type": "string",
+          "doc": "Ancillary key; exact match."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; it is treated as an unknown key."
+      ],
+      "source": {
+        "address": "0x10a12910"
+      }
+    },
+    {
+      "name": "faction_by_key",
+      "summary": "The faction with the given key.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "FACTION_SCRIPT_INTERFACE|NULL_SCRIPT_INTERFACE",
+          "doc": "NULL_SCRIPT_INTERFACE when no faction has this key; check faction_exists() first."
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; it is treated as an unknown key.",
+        "An unknown key returns NULL_SCRIPT_INTERFACE. It has no methods; see NULL_SCRIPT_INTERFACE for how to recognise it."
+      ],
+      "source": {
+        "address": "0x10a16150"
+      }
+    },
+    {
+      "name": "faction_exists",
+      "summary": "Whether a faction with the given key exists in the world.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Faction key (factions table)."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument does not raise an error; it is treated as an unknown key."
+      ],
+      "source": {
+        "address": "0x10a16240"
+      }
+    },
+    {
+      "name": "faction_list",
+      "summary": "All factions in the world.",
+      "params": [],
+      "returns": [
+        {
+          "type": "FACTION_LIST_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a16410"
+      }
+    },
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a19b80"
+      }
+    },
+    {
+      "name": "region_manager",
+      "summary": "The region manager, for looking up regions, settlements and slots.",
+      "params": [],
+      "returns": [
+        {
+          "type": "REGION_MANAGER_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1e740"
+      }
+    }
+  ]
+}
