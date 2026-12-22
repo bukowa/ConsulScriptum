@@ -1,0 +1,51 @@
+{
+  "interface": "battle_location",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "A position that can be passed to unit orders instead of a battle_vector.",
+  "methods": [
+    {
+      "name": "get_position",
+      "summary": "The position.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c37a0"
+      }
+    },
+    {
+      "name": "set_position",
+      "summary": "Sets the position.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "z",
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Also accepts one battle_vector instead of three numbers. Any other number of arguments raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101c3630"
+      }
+    }
+  ]
+}

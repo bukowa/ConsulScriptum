@@ -1,0 +1,23 @@
+{
+  "interface": "battle.vehicle",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "A siege vehicle.",
+  "methods": [
+    {
+      "name": "position",
+      "summary": "The position of the vehicle.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10231ac0"
+      }
+    }
+  ]
+}

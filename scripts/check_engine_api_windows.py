@@ -95,7 +95,8 @@ def main():
     failed = 0
     # Interfaces with the same methods (the plain lists) need one table each.
     for methods, needed in Counter(api.values()).items():
-        if tables[methods] >= needed:
+        # An empty registration table cannot be told from other data.
+        if not methods or tables[methods] >= needed:
             continue
         failed += 1
         closest = max(tables, key=lambda t: len(t & methods) - len(t - methods))

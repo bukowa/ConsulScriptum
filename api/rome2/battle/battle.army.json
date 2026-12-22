@@ -1,0 +1,175 @@
+{
+  "interface": "battle.army",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "An army in the battle: its units and ships, its commander and its faction.",
+  "methods": [
+    {
+      "name": "army_handicap",
+      "summary": "The battle difficulty handicap of the army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8b00"
+      }
+    },
+    {
+      "name": "change_faction",
+      "summary": "Changes the faction of the army.",
+      "params": [
+        {
+          "name": "faction_key",
+          "type": "string",
+          "doc": "Key from the `factions` table."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8d20"
+      }
+    },
+    {
+      "name": "create_unit_controller",
+      "summary": "Creates an empty unit controller for this army. Add units to it, then give them orders.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.unit_controller|nil",
+          "doc": "nil if the army has no units."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8ab0"
+      }
+    },
+    {
+      "name": "enable_army_destruction_morale_effect",
+      "summary": "Sets whether the morale of the army can break as a whole.",
+      "params": [
+        {
+          "name": "enable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8e00"
+      }
+    },
+    {
+      "name": "get_reinforcement_ships",
+      "summary": "The ships of the army that reinforces this one.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ships",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "With several reinforcing armies you get the last one.",
+        "Without reinforcements the result is not nil but a meaningless value. Check get_reinforcement_units() first: it does return nil."
+      ],
+      "source": {
+        "address": "0x101c8c80"
+      }
+    },
+    {
+      "name": "get_reinforcement_units",
+      "summary": "The units of the army that reinforces this one.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.units|nil",
+          "doc": "nil without reinforcements."
+        }
+      ],
+      "pitfalls": [
+        "With several reinforcing armies you get only the first one."
+      ],
+      "source": {
+        "address": "0x101c8c00"
+      }
+    },
+    {
+      "name": "is_commander_alive",
+      "summary": "Whether the commander of the army is alive.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8b50"
+      }
+    },
+    {
+      "name": "is_commander_invincible",
+      "summary": "Whether the commander of the army was set up as invincible.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8ba0"
+      }
+    },
+    {
+      "name": "quit_battle",
+      "summary": "Makes the army leave the battle, as if its player quit.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8eb0"
+      }
+    },
+    {
+      "name": "ships",
+      "summary": "The ships of the army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ships",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8a70"
+      }
+    },
+    {
+      "name": "units",
+      "summary": "The land units of the army.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.units",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8a30"
+      }
+    }
+  ]
+}

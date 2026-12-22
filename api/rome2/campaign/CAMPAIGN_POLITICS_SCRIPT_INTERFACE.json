@@ -1,0 +1,74 @@
+{
+  "interface": "CAMPAIGN_POLITICS_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "A faction's politics: its parties and government. Obtained from faction:politics().",
+  "methods": [
+    {
+      "name": "get_current_politics_government_type",
+      "summary": "The current government type, as a number.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "1 is an empire."
+        }
+      ],
+      "pitfalls": [
+        "Only the meaning of 1 is known, from the game's own scripts. government_type_key() gives a readable key."
+      ],
+      "source": {
+        "address": "0x10a170c0"
+      }
+    },
+    {
+      "name": "get_parties",
+      "summary": "The faction's political parties.",
+      "params": [],
+      "returns": [
+        {
+          "type": "table",
+          "doc": "A list that counts from 1. Each item is a table with name (party key), power, loyalty and traits (a list of trait keys)."
+        }
+      ],
+      "pitfalls": [
+        "The game's own scripts treat the first party as the ruling one."
+      ],
+      "source": {
+        "address": "0x10a17280"
+      }
+    },
+    {
+      "name": "government_type_key",
+      "summary": "The key of the current government type.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a179f0"
+      }
+    },
+    {
+      "name": "state_changed",
+      "summary": "Always returns true.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Cannot be used to detect changes."
+      ],
+      "source": {
+        "address": "0x10a1f980"
+      }
+    }
+  ]
+}

@@ -244,7 +244,7 @@ The UIComponent methods in the ConsulScriptum API reference are **raw engine dum
 :::tabs key:game
 
 == Rome II
-- **Your game's methods**: [Rome II — UIComponent Reference](../reference/rome2-api#uicomponent)
+- **Your game's methods**: [Rome II — UIComponent Reference](../reference/rome2-campaign-api#uicomponent)
 - **Detailed docs (Troy)**: [Troy — UIComponent Documentation](https://chadvandy.github.io/tw_modding_resources/Troy/campaign/uicomponent.html#)
 
 == Attila

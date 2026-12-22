@@ -1,0 +1,46 @@
+{
+  "interface": "battle.armies",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "The armies of an alliance.",
+  "methods": [
+    {
+      "name": "count",
+      "summary": "Number of armies.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c62f0"
+      }
+    },
+    {
+      "name": "item",
+      "summary": "The army at a 1-based index.",
+      "params": [
+        {
+          "name": "index",
+          "type": "integer",
+          "doc": "From 1 to count()."
+        }
+      ],
+      "returns": [
+        {
+          "type": "battle.army",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Any other index raises a Lua error."
+      ],
+      "source": {
+        "address": "0x101c6270"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "interface": "CAMPAIGN_MISSION_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "A mission issued to a faction.",
+  "methods": [
+    {
+      "name": "model",
+      "summary": "The campaign model.",
+      "params": [],
+      "returns": [
+        {
+          "type": "MODEL_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Reached through the mission's faction, which is not checked first."
+      ],
+      "source": {
+        "address": "0x10a19800"
+      }
+    }
+  ]
+}

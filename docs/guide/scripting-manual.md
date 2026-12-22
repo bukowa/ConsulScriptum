@@ -75,7 +75,7 @@ While the next section explains how to **navigate** the hierarchy, below are a f
 | **Stability** | `game:disable_rebellions_worldwide(true)` | Prevents all rebellions from spawning globally. |
 
 > [!IMPORTANT]
-> **Understanding the API**: The <GameLink hash="game">**Game API Reference**</GameLink> lists every method you can call. For Attila and ToB it also gives arguments, return values and pitfalls; for Rome II it lists method names only.
+> **Understanding the API**: The <GameLink hash="game">**Game API Reference**</GameLink> lists every method you can call, with its arguments, return values and pitfalls.
 > 
 > *   **Parameter Discovery**: To find exact arguments (such as expected keys, IDs, or string values), consult the official **CA Wiki** links in [Section 7](#_7-further-reading-official-wikis).
 > *   **Total War Ecosystem**: While this manual supports both games, official engine documentation is only available for **Attila onwards**. However, the engine logic is 99% identical for **Rome II** and highly consistent across other titles discussed in [Section 7](#_7-further-reading-official-wikis).
@@ -132,14 +132,14 @@ graph TD
     R --> |".garrison_residence()"| GR[GARRISON_RESIDENCE_SCRIPT_INTERFACE]
     GR --> |".is_under_siege()"| B[BOOLEAN]
 
-    click G "../reference/rome2-api#game" "Open GAME API"
-    click M "../reference/rome2-api#model-script-interface" "Open MODEL API"
-    click W "../reference/rome2-api#world-script-interface" "Open WORLD API"
-    click F "../reference/rome2-api#faction-script-interface" "Open FACTION API"
-    click RM "../reference/rome2-api#region-manager-script-interface" "Open REGION_MANAGER API"
-    click R "../reference/rome2-api#region-script-interface" "Open REGION API"
-    click ML "../reference/rome2-api#military-force-list-script-interface" "Open MILITARY_FORCE_LIST API"
-    click GR "../reference/rome2-api#garrison-residence-script-interface" "Open GARRISON_RESIDENCE API"
+    click G "../reference/rome2-campaign-api#game" "Open GAME API"
+    click M "../reference/rome2-campaign-api#model-script-interface" "Open MODEL API"
+    click W "../reference/rome2-campaign-api#world-script-interface" "Open WORLD API"
+    click F "../reference/rome2-campaign-api#faction-script-interface" "Open FACTION API"
+    click RM "../reference/rome2-campaign-api#region-manager-script-interface" "Open REGION_MANAGER API"
+    click R "../reference/rome2-campaign-api#region-script-interface" "Open REGION API"
+    click ML "../reference/rome2-campaign-api#military-force-list-script-interface" "Open MILITARY_FORCE_LIST API"
+    click GR "../reference/rome2-campaign-api#garrison-residence-script-interface" "Open GARRISON_RESIDENCE API"
 ```
 
 </div>

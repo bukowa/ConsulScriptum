@@ -1,0 +1,180 @@
+{
+  "interface": "battle.ship",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "A ship and its crew.",
+  "methods": [
+    {
+      "name": "bearing",
+      "summary": "The direction the ship faces, in degrees from 0 to 360.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8330"
+      }
+    },
+    {
+      "name": "deploy_reinforcement",
+      "summary": "Sets whether a reinforcement ship deploys by itself or waits for manual deployment.",
+      "params": [
+        {
+          "name": "deploy",
+          "type": "boolean",
+          "doc": "`true` deploys by itself, `false` waits."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8750"
+      }
+    },
+    {
+      "name": "hull_damage",
+      "summary": "Damage to the hull: the average over its 8 parts.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8520"
+      }
+    },
+    {
+      "name": "is_routing",
+      "summary": "Whether the ship is routing.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8620"
+      }
+    },
+    {
+      "name": "is_surrendered",
+      "summary": "Whether the ship has surrendered.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8680"
+      }
+    },
+    {
+      "name": "name",
+      "summary": "The script name of the ship. A ship without one returns its 1-based index in the army as text.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8140"
+      }
+    },
+    {
+      "name": "number_of_men_alive",
+      "summary": "Number of men alive on the ship: marines, seamen, gunners and officers.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c86e0"
+      }
+    },
+    {
+      "name": "position",
+      "summary": "The position of the ship.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle_vector",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8290"
+      }
+    },
+    {
+      "name": "sail_damage",
+      "summary": "Damage to the sails.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c85c0"
+      }
+    },
+    {
+      "name": "ship_in_range",
+      "summary": "Whether this ship can shoot at another ship.",
+      "params": [
+        {
+          "name": "ship",
+          "type": "battle.ship",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c83f0"
+      }
+    },
+    {
+      "name": "type",
+      "summary": "The unit key.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c8230"
+      }
+    }
+  ]
+}

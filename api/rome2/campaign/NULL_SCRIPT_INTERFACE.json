@@ -1,0 +1,7 @@
+{
+  "interface": "NULL_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "What a method returns instead of an object when there is nothing to return, for example the general of an army that has none. It has no methods: calling any on it raises a Lua error. Check the matching has_...() method first. Where there is none, compare the text: `string.sub(tostring(x), 1, 21) == \"NULL_SCRIPT_INTERFACE\"`. The is_null_interface() method of the later games does not exist in Rome II.",
+  "methods": []
+}

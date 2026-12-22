@@ -1,0 +1,68 @@
+{
+  "interface": "battle.alliance",
+  "game": "rome2",
+  "mode": "battle",
+  "summary": "One side of the battle: its armies and orders for its AI.",
+  "methods": [
+    {
+      "name": "armies",
+      "summary": "The armies of the alliance.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.armies",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c6340"
+      }
+    },
+    {
+      "name": "create_ai_unit_planner",
+      "summary": "Creates a planner that lets the AI control chosen units towards an objective you set.",
+      "params": [],
+      "returns": [
+        {
+          "type": "battle.ai_unit_controller",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c65b0"
+      }
+    },
+    {
+      "name": "force_ai_plan_type_attack",
+      "summary": "Makes the AI of this alliance use an attack plan.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c63a0"
+      }
+    },
+    {
+      "name": "force_ai_plan_type_defend",
+      "summary": "Makes the AI of this alliance use a defence plan.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c6450"
+      }
+    },
+    {
+      "name": "force_snap_ai_to_hint_lines",
+      "summary": "Makes the AI of this alliance snap to the hint lines of the map.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x101c6500"
+      }
+    }
+  ]
+}

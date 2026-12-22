@@ -38,7 +38,7 @@ Battle mode does not work in custom or historical battles, because the game does
 
 ## Example Script
 
-In battle, the global `bm` (battle manager) gives you access to everything on the battlefield. For all methods see the Battle API of [Attila](../reference/attila-battle-api) and [Thrones of Britannia](../reference/tob-battle-api).
+In battle, the global `bm` (battle manager) gives you access to everything on the battlefield. For all methods see the Battle API of [Rome II](../reference/rome2-battle-api), [Attila](../reference/attila-battle-api) and [Thrones of Britannia](../reference/tob-battle-api).
 
 This script lists every alliance, army and unit. Run it from [Scriptum](./scriptum-manual):
 

@@ -1,0 +1,357 @@
+{
+  "interface": "MODEL_SCRIPT_INTERFACE",
+  "game": "rome2",
+  "mode": "campaign",
+  "summary": "The campaign model: calendar, campaign settings, random numbers and the world.",
+  "methods": [
+    {
+      "name": "campaign_ai",
+      "summary": "The campaign AI.",
+      "params": [],
+      "returns": [
+        {
+          "type": "CAMPAIGN_AI_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a13310"
+      }
+    },
+    {
+      "name": "campaign_name",
+      "summary": "Whether the current campaign's key is the given one. Despite the name, it does not return the name.",
+      "params": [
+        {
+          "name": "campaign_name",
+          "type": "string",
+          "doc": "Campaign key to compare with."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Returns a boolean, not a string. A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a13380"
+      }
+    },
+    {
+      "name": "campaign_type",
+      "summary": "The campaign type.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 single player, 1 single player short, 2 multiplayer versus, 3 multiplayer versus short, 4 multiplayer co-op, 5 multiplayer co-op short."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a13420"
+      }
+    },
+    {
+      "name": "character_can_reach_character",
+      "summary": "Whether the first character can reach the second with the movement points it has left this turn.",
+      "params": [
+        {
+          "name": "character",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": "The character that moves."
+        },
+        {
+          "name": "target",
+          "type": "CHARACTER_SCRIPT_INTERFACE",
+          "doc": "The character to reach."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument count or a non-object argument returns false without an error.",
+        "Passing another kind of object (e.g. a faction) raises a Lua error."
+      ],
+      "source": {
+        "address": "0x10a13540"
+      }
+    },
+    {
+      "name": "date_and_week_in_range",
+      "summary": "Whether the current date is between two dates given as week and year (both ends included).",
+      "params": [
+        {
+          "name": "start_week",
+          "type": "integer",
+          "doc": "Week of the start date."
+        },
+        {
+          "name": "start_year",
+          "type": "integer",
+          "doc": "Year of the start date."
+        },
+        {
+          "name": "end_week",
+          "type": "integer",
+          "doc": "Week of the end date."
+        },
+        {
+          "name": "end_year",
+          "type": "integer",
+          "doc": "Year of the end date."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Note the order: week, year, week, year.",
+        "A wrong argument does not raise an error: the missing values are taken as 0."
+      ],
+      "source": {
+        "address": "0x10a14100"
+      }
+    },
+    {
+      "name": "date_in_range",
+      "summary": "Whether the current year is between two years (both ends included).",
+      "params": [
+        {
+          "name": "start_year",
+          "type": "integer",
+          "doc": "First year."
+        },
+        {
+          "name": "end_year",
+          "type": "integer",
+          "doc": "Last year."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a14280"
+      }
+    },
+    {
+      "name": "difficulty_level",
+      "summary": "The campaign difficulty chosen by the local player.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 if the local faction is not found."
+        }
+      ],
+      "pitfalls": [
+        "Uses the Lua global LocalFaction (set by CA's campaign scripts) to find the local faction. If it is not set to a valid faction key, the default result is returned."
+      ],
+      "source": {
+        "address": "0x10a14720"
+      }
+    },
+    {
+      "name": "faction_is_local",
+      "summary": "Whether the given faction is the one played on this computer.",
+      "params": [
+        {
+          "name": "faction",
+          "type": "string",
+          "doc": "Faction key."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Uses the Lua global LocalFaction (set by CA's campaign scripts) to find the local faction. If it is not set to a valid faction key, the default result is returned.",
+        "A wrong argument returns false without an error."
+      ],
+      "source": {
+        "address": "0x10a162d0"
+      }
+    },
+    {
+      "name": "is_multiplayer",
+      "summary": "Whether this is a multiplayer campaign.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a18c40"
+      }
+    },
+    {
+      "name": "is_player_turn",
+      "summary": "Whether it is the local player's turn.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "false if the local faction is not found."
+        }
+      ],
+      "pitfalls": [
+        "Uses the Lua global LocalFaction (set by CA's campaign scripts) to find the local faction. If it is not set to a valid faction key, the default result is returned."
+      ],
+      "source": {
+        "address": "0x10a18d30"
+      }
+    },
+    {
+      "name": "pending_battle",
+      "summary": "The pending battle (the battle about to be fought or just fought).",
+      "params": [],
+      "returns": [
+        {
+          "type": "PENDING_BATTLE_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1b9a0"
+      }
+    },
+    {
+      "name": "player_steam_id_is_odd",
+      "summary": "A true/false value computed from the player's Steam ID. Whether it really means \"the ID is odd\" is not known.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1be90"
+      }
+    },
+    {
+      "name": "random_number",
+      "summary": "A random whole number between min and max, both included.",
+      "params": [
+        {
+          "name": "min?",
+          "type": "integer",
+          "doc": "Lowest number. Default 1."
+        },
+        {
+          "name": "max?",
+          "type": "integer",
+          "doc": "Highest number. Default 100. Must not be lower than min."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Give both arguments or none: with only one, the result is from 1 to 100."
+      ],
+      "source": {
+        "address": "0x10a1df00"
+      }
+    },
+    {
+      "name": "random_percent",
+      "summary": "Rolls a random chance: true with the given percent probability.",
+      "params": [
+        {
+          "name": "chance",
+          "type": "integer",
+          "doc": "Chance of true in percent. 0: never."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "A wrong argument returns false without an error (it is taken as 0%).",
+        "100 is not quite certain: it still gives false about once in 101 calls."
+      ],
+      "source": {
+        "address": "0x10a1dfe0"
+      }
+    },
+    {
+      "name": "season",
+      "summary": "The current season of the campaign calendar.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "0 spring, 1 summer, 2 autumn, 3 winter."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a1ee30"
+      }
+    },
+    {
+      "name": "turn_number",
+      "summary": "The current turn number; the first turn is 1.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a259e0"
+      }
+    },
+    {
+      "name": "world",
+      "summary": "The campaign world.",
+      "params": [],
+      "returns": [
+        {
+          "type": "WORLD_SCRIPT_INTERFACE",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x10a26040"
+      }
+    }
+  ]
+}
