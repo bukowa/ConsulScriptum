@@ -27,11 +27,11 @@ When you restore a command from history using the arrow buttons, the cursor rema
 ##### **No tab autocomplete.** 
 Standard Lua or console-style autocompletion (pressing Tab) is not supported by the game's internal text fields.
 
-##### **Input truncation (Character Limit).** 
-The game's input buffer silently truncates long strings, usually around 100-255 characters. If you paste a long script, the console may only receive the first few lines, leading to syntax errors like `unfinished string near '<eof>'`.
+##### **Input truncation (Character Limit).**
+The game cuts every paste to 100 characters and accepts about 150 characters in the whole field. If a paste does not fit next to the text already there, nothing is pasted, so clear the field first with **Ctrl+A** and **Backspace**.
 
 ::: tip Multi-line Scripts
-The console is best for one-liners or running predefined commands.<br>For anything longer or more complex, use [Scriptum](./scriptum-manual) to run files directly from your disk.
+Line breaks are fine, only the length matters.<br>For longer code, save it to a file in the game root folder and run `dofile("my_script.lua")` in the console, or use [Scriptum](./scriptum-manual).
 :::
 
 ## Console output
