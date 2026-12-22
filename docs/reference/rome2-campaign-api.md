@@ -8,9 +8,7 @@ outline: [2, 3]
 
 # Rome II Campaign API Reference {#top}
 
-The Lua API of the Rome II campaign, read from the game's own code: arguments, return values and the cases where a method does nothing or can crash the game. Use search (Ctrl+K) to jump to a method.
-
-The same page for other games: [Attila](./attila-campaign-api) · [Thrones of Britannia](./tob-campaign-api).
+Every Lua method of the Rome II campaign, with arguments, return values and pitfalls.
 
 ::: warning Reverse-engineered, not official
 These descriptions come from reading the game's compiled code, not from Creative Assembly documentation. They can be wrong. Test anything you depend on in game, especially the notes on crashes and edge cases.
@@ -63,7 +61,6 @@ These descriptions come from reading the game's compiled code, not from Creative
 <div class="api-index">
 <a href="#campaign-politics-script-interface"><span class="name">CAMPAIGN_POLITICS</span><span class="count">4</span><span class="text">A faction's politics: its parties and government.</span></a>
 <a href="#null-script-interface"><span class="name">NULL</span><span class="count">0</span><span class="text">What a method returns instead of an object when there is nothing to return, for example the general of an army that has none.</span></a>
-<a href="#uicomponent"><span class="name">UIComponent</span><span class="count">87</span><span class="text">Method names only, from the engine dump.</span></a>
 <a href="#cinematic-script"><span class="name">cinematic_script</span><span class="count">4</span><span class="text">Plays cinematic scenes on the campaign map.</span></a>
 </div>
 
@@ -5337,100 +5334,6 @@ A building slot of a region or settlement.
 <table class="api-fields"><tbody><tr><th>Return type</th><td><em>string</em></td></tr></tbody></table>
 </div>
 
-</div>
-
-## UIComponent {#uicomponent}
-
-<p class="api-meta"><code>UIComponent</code> · Method names only, from the engine dump; not yet read from the game's code. <a href="#top">back to index</a></p>
-
-<div class="api-methods names">
-<span>Address</span>
-<span>Adopt</span>
-<span>AttachCustomControl</span>
-<span>Bounds</span>
-<span>CallbackId</span>
-<span>ChildCount</span>
-<span>CurrentAnimationId</span>
-<span>CurrentState</span>
-<span>CurrentStateUI</span>
-<span>DestroyChildren</span>
-<span>Dimensions</span>
-<span>Divorce</span>
-<span>DockingPoint</span>
-<span>Find</span>
-<span>FindPositionIntoCurrentText</span>
-<span>FindTextSnapPosition</span>
-<span>ForceEvent</span>
-<span>GetProperty</span>
-<span>GetStateText</span>
-<span>GetStateTextDetails</span>
-<span>GetTooltipText</span>
-<span>GlobalExists</span>
-<span>HasInterface</span>
-<span>Height</span>
-<span>Highlight</span>
-<span>Id</span>
-<span>InterfaceFunction</span>
-<span>IsCharPrintable</span>
-<span>IsDragged</span>
-<span>IsInteractive</span>
-<span>IsMouseOverChildren</span>
-<span>IsMoveable</span>
-<span>Layout</span>
-<span>LockPriority</span>
-<span>LuaCall</span>
-<span>MoveTo</span>
-<span>Parent</span>
-<span>PopulateTextures</span>
-<span>Position</span>
-<span>Priority</span>
-<span>PropagateImageColour</span>
-<span>PropagateOpacity</span>
-<span>PropagatePriority</span>
-<span>PropagateVisibility</span>
-<span>ReorderChildren</span>
-<span>Resize</span>
-<span>RestoreUIHeirarchy</span>
-<span>RunScript</span>
-<span>SaveUIHeirarchy</span>
-<span>SequentialFind</span>
-<span>SetDisabled</span>
-<span>SetDockingPoint</span>
-<span>SetDragged</span>
-<span>SetEventCallback</span>
-<span>SetGlobal</span>
-<span>SetImageColour</span>
-<span>SetImageRotation</span>
-<span>SetInteractive</span>
-<span>SetMoveable</span>
-<span>SetOpacity</span>
-<span>SetProperty</span>
-<span>SetState</span>
-<span>SetStateColours</span>
-<span>SetStateText</span>
-<span>SetStateTextDetails</span>
-<span>SetStateTextXOffset</span>
-<span>SetTooltipText</span>
-<span>SetVisible</span>
-<span>ShaderTechniqueGet</span>
-<span>ShaderTechniqueSet</span>
-<span>ShaderVarsGet</span>
-<span>ShaderVarsSet</span>
-<span>SimulateClick</span>
-<span>SimulateKey</span>
-<span>StealInputFocus</span>
-<span>StealShortcutKey</span>
-<span>TextDimensions</span>
-<span>TextShaderTechniqueSet</span>
-<span>TextShaderVarsGet</span>
-<span>TextShaderVarsSet</span>
-<span>TriggerAnimation</span>
-<span>TriggerShortcut</span>
-<span>UnLockPriority</span>
-<span>Visible</span>
-<span>Width</span>
-<span>WidthOfTextLine</span>
-<span>new</span>
 </div>
 
 ## UNIT_LIST {#unit-list-script-interface}

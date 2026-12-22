@@ -3290,6 +3290,554 @@ function SLOT_SCRIPT_INTERFACE:region() end
 ---@return string
 function SLOT_SCRIPT_INTERFACE:type() end
 
+---An element of the game's interface: a button, a panel, a text. It is available in the campaign, in the main menu, and in battles that have a battle script.
+---@class UIComponent
+local UIComponent_methods = {}
+
+---@param address userdata What `Find()`, `Parent()` or `context.component` gave you.
+---@return UIComponent
+function UIComponent(address) end
+
+---The address of the component, for methods that take one, such as `Adopt()`.
+---@return userdata
+function UIComponent_methods:Address() end
+
+---Moves a component under this one. It leaves its old parent first.
+---
+---Can crash: Crashes the game when `child` is `nil` or an already wrapped component.
+---@param child userdata The address of the component: `child:Address()`.
+---@param index? integer Position among the children, from 0. By default it goes last.
+function UIComponent_methods:Adopt(child, index) end
+
+---Attaches an internal game object that draws the component.
+---
+---Note: No other method gives you such an object.
+---@param control userdata The internal object.
+function UIComponent_methods:AttachCustomControl(control) end
+
+---The size of the area taken by the component together with its direct children.
+---@return number Width, in pixels.
+---@return number Height, in pixels.
+function UIComponent_methods:Bounds() end
+
+---The name of the game code attached to the component.
+---@return string An empty string if there is none.
+function UIComponent_methods:CallbackId() end
+
+---How many direct children the component has.
+---@return integer
+function UIComponent_methods:ChildCount() end
+
+---Removes the sounds of the component, such as the click.
+function UIComponent_methods:ClearSound() end
+
+---Creates a component from a layout file, as a child of this one.
+---@param name string The name of the new component.
+---@param path string Path of the layout file, e.g. `ui/common ui/tab_completer`.
+---@return userdata|nil The address of the new component. Nothing if it could not be created. Wrap it in `UIComponent(...)` before you call methods on it.
+function UIComponent_methods:CreateComponent(name, path) end
+
+---The name of the last animation started on the component.
+---@return string An empty string if there was none.
+function UIComponent_methods:CurrentAnimationId() end
+
+---The name of the state the component is in, e.g. `active` or `inactive`.
+---@return string
+function UIComponent_methods:CurrentState() end
+
+---Does nothing.
+function UIComponent_methods:CurrentStateUI() end
+
+---Removes and destroys all children of the component.
+---
+---Can crash: Do not use objects of the removed components afterwards: that can crash the game.
+function UIComponent_methods:DestroyChildren() end
+
+---The size of the component.
+---@return number Width, in pixels.
+---@return number Height, in pixels.
+function UIComponent_methods:Dimensions() end
+
+---Takes a child away from this component. It is not destroyed, and another component can `Adopt()` it.
+---
+---Can crash: Crashes the game when `child` is `nil` or an already wrapped component.
+---@param child userdata The address of the child: `child:Address()`.
+---@return integer The position the child had, from 0.
+function UIComponent_methods:Divorce(child) end
+
+---The side or corner of the parent the component is attached to.
+---@return integer Horizontal: 1 left, 2 right, 3 centre, 0 not attached.
+---@return integer Vertical: 4 top, 3 centre, 5 bottom, 0 not attached.
+function UIComponent_methods:DockingPoint() end
+
+---Finds a component below this one, by name or by position.
+---
+---Can crash: A position outside the range is not checked and can crash the game.
+---@param target string|integer A name, searched at every depth, or the position of a direct child, from 0 to `ChildCount() - 1`.
+---@param assert_on_fail? boolean Read, but not used.
+---@return userdata|nil The address of the component, or `nil` if there is none with that name. Wrap it in `UIComponent(...)` before you call methods on it.
+function UIComponent_methods:Find(target, assert_on_fail) end
+
+---Which letter of a text is at a given place, e.g. under the mouse.
+---@param text string The text to measure.
+---@param x integer Distance from the left edge of the component, in pixels.
+---@return integer Position in the text.
+function UIComponent_methods:FindPositionIntoCurrentText(text, x) end
+
+---Where in the component a given letter of a text starts. The reverse of `FindPositionIntoCurrentText()`.
+---@param text string The text to measure.
+---@param position integer Position in the text.
+---@return integer Distance from the left edge of the component, in pixels.
+function UIComponent_methods:FindTextSnapPosition(text, position) end
+
+---Does nothing.
+function UIComponent_methods:ForceEvent() end
+
+---Reads a property set for the component in its layout file.
+---@param name string The name of the property.
+---@return string An empty string if there is no such property.
+function UIComponent_methods:GetProperty(name) end
+
+---The text of the component and its size.
+---
+---Note: Only the text is returned if the game cannot measure it.
+---@return string The text of the current state.
+---@return integer Width of the text, in pixels.
+---@return integer Height of the text, in pixels.
+---@return integer Number of lines.
+function UIComponent_methods:GetStateText() end
+
+---Does nothing.
+function UIComponent_methods:GetStateTextDetails() end
+
+---The tooltip of the component.
+---@return string The tooltip of the current state, or the one shared by all states.
+function UIComponent_methods:GetTooltipText() end
+
+---Does nothing.
+function UIComponent_methods:GlobalExists() end
+
+---Whether game code is attached to the component. `InterfaceFunction()` needs it.
+---@return boolean
+function UIComponent_methods:HasInterface() end
+
+---The height of the component.
+---@return number Pixels.
+function UIComponent_methods:Height() end
+
+---Turns the highlight of the component on or off.
+---@param highlight boolean
+function UIComponent_methods:Highlight(highlight) end
+
+---The name of the component.
+---@return string
+function UIComponent_methods:Id() end
+
+---Calls a function of the game code attached to the component.
+---
+---Note: Which functions exist depends on the component. Examples from the game scripts: `QuitForScript` on the root component, `set_objective` on the objectives panel.
+---
+---Note: Does nothing if no game code is attached.
+---@param name string The name of the function.
+---@param ... any Arguments for that function.
+---@return any Depends on the function.
+function UIComponent_methods:InterfaceFunction(name, ...) end
+
+---Whether the font of the component has a given character.
+---@param character string Only the first character is checked.
+---@return boolean
+function UIComponent_methods:IsCharPrintable(character) end
+
+---Whether the component is being dragged now.
+---@return boolean
+function UIComponent_methods:IsDragged() end
+
+---Whether the current state of the component reacts to the mouse.
+---@return boolean
+function UIComponent_methods:IsInteractive() end
+
+---Whether the mouse is over the component or anything below it.
+---@return boolean
+function UIComponent_methods:IsMouseOverChildren() end
+
+---Whether the player can drag the component.
+---@return boolean
+function UIComponent_methods:IsMoveable() end
+
+---Arranges the children again, e.g. after you added or hid some in a list.
+function UIComponent_methods:Layout() end
+
+---Blocks clicks on every component with a lower priority, as the game does behind a dialog.
+---
+---Note: Call `UnLockPriority()` on the same component when you are done.
+---@param priority? integer Default: the priority of this component.
+function UIComponent_methods:LockPriority(priority) end
+
+---Does nothing.
+function UIComponent_methods:LuaCall() end
+
+---Moves the component to a place on the screen.
+---@param x number Left edge, in pixels.
+---@param y number Top edge, in pixels.
+function UIComponent_methods:MoveTo(x, y) end
+
+---The opacity of the first image of the current state, or of the text if there is no image.
+---@return integer 0 (invisible) to 255.
+function UIComponent_methods:Opacity() end
+
+---The parent of the component, or one further up.
+---@param target? string|integer The name of the ancestor to look for, or how many levels to go up.
+---@param assert_on_fail? boolean Read, but not used.
+---@return userdata|nil The address of the component, or `nil` if there is none. Wrap it in `UIComponent(...)` before you call methods on it.
+function UIComponent_methods:Parent(target, assert_on_fail) end
+
+---Loads or releases the images of the component and everything below it.
+---
+---Note: The game does this itself when a component is shown or hidden.
+---@param load boolean `true` loads them, `false` releases them.
+function UIComponent_methods:PopulateTextures(load) end
+
+---Where the top left corner of the component is on the screen.
+---@return number x, in pixels.
+---@return number y, in pixels.
+function UIComponent_methods:Position() end
+
+---The priority of the component. It matters while a priority lock is on, see `LockPriority()`.
+---@return integer
+function UIComponent_methods:Priority() end
+
+---Tints all images of the component and of everything below it.
+---
+---Note: An image never becomes more opaque than its original opacity.
+---@param red integer 0 to 255.
+---@param green integer 0 to 255.
+---@param blue integer 0 to 255.
+---@param alpha integer 0 to 255.
+---@return boolean Always `true`.
+function UIComponent_methods:PropagateImageColour(red, green, blue, alpha) end
+
+---Changes the opacity of the component and everything below it.
+---
+---Note: The flag comes first: `PropagateOpacity(true, 120)`. After the other arguments it is a wrong type, see the note at the top of the page.
+---
+---Note: An image never becomes more opaque than its original opacity.
+---@param all_states? boolean `true` changes every state of the component, `false` only the current one. Default `false`.
+---@param opacity integer 0 (invisible) to 255.
+---@return boolean Always `true`.
+---@overload fun(self: UIComponent, opacity: integer): boolean
+function UIComponent_methods:PropagateOpacity(all_states, opacity) end
+
+---Changes the priority of the component and everything below it.
+---@param priority integer
+---@return integer The priority the component had before.
+function UIComponent_methods:PropagatePriority(priority) end
+
+---Shows or hides the component and everything below it.
+---
+---Note: Children that the game keeps hidden are shown as well.
+---@param visible boolean
+function UIComponent_methods:PropagateVisibility(visible) end
+
+---Changes the order of the children.
+---
+---Can crash: A position outside the range is not checked and can crash the game.
+---@param children table A list of child positions (from 0) or addresses, in the new order. Children you leave out follow at the end.
+---@return boolean `false` if the list has more entries than there are children; nothing changes then.
+function UIComponent_methods:ReorderChildren(children) end
+
+---Changes the size of the component.
+---
+---Note: The layout file can forbid resizing in one or both directions. That direction then stays as it was.
+---@param width number Pixels.
+---@param height number Pixels.
+---@param resize_children? boolean Also resize the children. Default `true`.
+---@param recalculate_text? boolean Lay the text out again. Default `true`.
+function UIComponent_methods:Resize(width, height, resize_children, recalculate_text) end
+
+---Puts the component and everything below it back into the states saved by `SaveUIHeirarchy()`. The name is misspelled in the game.
+---
+---Note: Components that are not in the saved table are disabled and taken away from their parent.
+---@param saved table What `SaveUIHeirarchy()` returned.
+---@return table The components that were taken away, by name: `Component`, `Parent` (addresses) and `Index`.
+function UIComponent_methods:RestoreUIHeirarchy(saved) end
+
+---Puts the component and everything below it back into the default state and runs their start-up code again.
+function UIComponent_methods:RunScript() end
+
+---Saves the names and states of the component and everything below it. The name is misspelled in the game.
+---@return table `Id`, `CurrentState` and `Children`, a table of the same kind for each child, by name.
+function UIComponent_methods:SaveUIHeirarchy() end
+
+---Walks down the tree: finds the first target below this component, the next one below that, and so on.
+---
+---Note: Raises a Lua error when a step finds nothing: "Sequential find failed at step 2". Use `Find()` when the component may be missing.
+---@param ... string|integer Names, or positions of direct children counted from 0.
+---@return UIComponent The last component found, already wrapped.
+function UIComponent_methods:SequentialFind(...) end
+
+---Disables or enables the component in all its states. A disabled component cannot be clicked.
+---@param disabled boolean
+function UIComponent_methods:SetDisabled(disabled) end
+
+---Attaches the component to a side or corner of its parent and moves it there.
+---
+---Note: Other values detach the component.
+---
+---Note: The offset from the docking point is reset to 0.
+---@param horizontal integer 1 left, 2 right, 3 centre.
+---@param vertical integer 4 top, 3 centre, 5 bottom.
+function UIComponent_methods:SetDockingPoint(horizontal, vertical) end
+
+---Does nothing: no change is made.
+function UIComponent_methods:SetDragged() end
+
+---Does nothing: no change is made.
+function UIComponent_methods:SetEventCallback() end
+
+---Does nothing: no change is made.
+function UIComponent_methods:SetGlobal() end
+
+---Tints an image of the component.
+---
+---Note: The flag comes first: `SetImageColour(true, 0, 255, 0, 0, 255)`. After the other arguments it is a wrong type, see the note at the top of the page.
+---
+---Note: An image never becomes more opaque than its original opacity.
+---@param all_images? boolean `true` tints every image and ignores `image`. Default `false`.
+---@param image integer Which image, from 0.
+---@param red integer 0 to 255.
+---@param green integer 0 to 255.
+---@param blue integer 0 to 255.
+---@param alpha integer 0 to 255.
+---@return boolean `false` if there is no such image.
+---@overload fun(self: UIComponent, image: integer, red: integer, green: integer, blue: integer, alpha: integer): boolean
+function UIComponent_methods:SetImageColour(all_images, image, red, green, blue, alpha) end
+
+---Rotates an image of the component.
+---
+---Note: Pass both pivot values or neither.
+---@param image integer Which image, from 0. A negative number rotates all of them.
+---@param angle number Radians.
+---@param pivot_x? number The point to rotate around.
+---@param pivot_y? number The point to rotate around.
+function UIComponent_methods:SetImageRotation(image, angle, pivot_x, pivot_y) end
+
+---Makes the component react to the mouse, or not, in all its states.
+---@param interactive boolean
+function UIComponent_methods:SetInteractive(interactive) end
+
+---Lets the player drag the component, or not.
+---@param moveable boolean
+function UIComponent_methods:SetMoveable(moveable) end
+
+---Changes the opacity of the images and text of the component.
+---
+---Note: The flag comes first: `SetOpacity(true, 120)`. After the other arguments it is a wrong type, see the note at the top of the page.
+---@param all_states? boolean `true` changes every state of the component, `false` only the current one. Default `false`.
+---@param opacity integer 0 (invisible) to 255.
+---@return boolean Always `true`.
+---@overload fun(self: UIComponent, opacity: integer): boolean
+function UIComponent_methods:SetOpacity(all_states, opacity) end
+
+---Does nothing: no change is made.
+function UIComponent_methods:SetProperty() end
+
+---Switches the component to another state.
+---@param state string The name of a state this component has.
+---@param allow_callback? boolean Read, but not used.
+---@return boolean `true` if the component is now in that state, `false` if it has no such state.
+function UIComponent_methods:SetState(state, allow_callback) end
+
+---Sets the colour of all images and text of the component, in all its states.
+---
+---Note: Alpha is the first argument here, not the last.
+---
+---Note: An image never becomes more opaque than its original opacity.
+---@param alpha integer 0 to 255.
+---@param red integer 0 to 255.
+---@param green integer 0 to 255.
+---@param blue integer 0 to 255.
+function UIComponent_methods:SetStateColours(alpha, red, green, blue) end
+
+---Changes the text of the component.
+---
+---Note: Changes the text in the current state only.
+---
+---Note: Pass one argument or all three. With two, the second is read as `max_lines`, which is an error.
+---@param text string The text to show.
+---@param shrink_to_fit? boolean `true` makes the font smaller until the text fits. `false` makes the component bigger, if `max_lines` is above 0.
+---@param max_lines? integer The most lines the text may take.
+---@return integer Width of the text, in pixels.
+---@return integer Height of the text, in pixels.
+---@return integer Number of lines.
+function UIComponent_methods:SetStateText(text, shrink_to_fit, max_lines) end
+
+---Does nothing: no change is made.
+function UIComponent_methods:SetStateTextDetails() end
+
+---Does nothing: no change is made.
+function UIComponent_methods:SetStateTextXOffset() end
+
+---Changes the tooltip of the component.
+---@param text string The text to show.
+---@param all_states? boolean `true` sets one tooltip for all states, `false` only for the current one. Default `false`.
+function UIComponent_methods:SetTooltipText(text, all_states) end
+
+---Changes the tooltip to a text from the `random_localisation_strings` table.
+---@param key string Key in `random_localisation_strings`.
+---@param all_states? boolean `true` sets one tooltip for all states, `false` only for the current one. Default `false`.
+function UIComponent_methods:SetTooltipTextWithRLSKey(key, all_states) end
+
+---Shows or hides the component.
+---
+---Note: The children keep their own setting. `PropagateVisibility()` changes them too.
+---@param visible boolean
+function UIComponent_methods:SetVisible(visible) end
+
+---The effect used by the current state of the component.
+---@return integer The number of the effect, not its name.
+function UIComponent_methods:ShaderTechniqueGet() end
+
+---Applies a graphical effect to the component, such as greyscale.
+---
+---Note: An unknown name removes the effect.
+---
+---Note: Given as a number, the effect is never applied to the text.
+---
+---Note: Some effects need values, see `ShaderVarsSet()`.
+---@param technique string|integer Name or number of the effect. Useful names: `normal_t0` (none), `set_greyscale_t0`, `brighten_t0`, `red_pulse_t0`, `red_and_alpha_t0`, `glow_pulse_t0`, `drop_shadow_t0`, `text_outline_t0`.
+---@param all_states? boolean `true` changes every state of the component, `false` only the current one. Default `false`.
+---@param include_text? boolean Also apply it to the text. Default `true`.
+function UIComponent_methods:ShaderTechniqueSet(technique, all_states, include_text) end
+
+---The values used by the effect of the component.
+---@return number Value 1.
+---@return number Value 2.
+---@return number Value 3.
+---@return number Value 4.
+function UIComponent_methods:ShaderVarsGet() end
+
+---Sets the values used by the effect of the component. What they mean depends on the effect.
+---
+---Note: `set_greyscale_t0` takes the amount of grey and the opacity, both 0 to 1. `brighten_t0` takes the brightness. `glow_pulse_t0` takes the lowest and highest brightness and the length of a pulse. `drop_shadow_t0` takes the x and y offset, the opacity from 0 to 1 and the colour (0 black, 1 white). `text_outline_t0` takes red, green, blue and alpha.
+---
+---Note: Always pass four values; `nil` leaves one as it is. With fewer, they are taken as the last ones.
+---@param value1 number
+---@param value2 number
+---@param value3 number
+---@param value4 number
+---@param all_states? boolean `true` changes every state of the component, `false` only the current one. Default `false`.
+---@param include_text? boolean Also set them for the text. Default `true`.
+function UIComponent_methods:ShaderVarsSet(value1, value2, value3, value4, all_states, include_text) end
+
+---The same as `SimulateLClick()`.
+---
+---Note: Pass both `x` and `y` or neither.
+---@param x? number Place to click, in pixels from the left edge of the component. Default: the middle.
+---@param y? number The same from the top edge.
+---@return boolean Whether the component, or one below it, took the click.
+function UIComponent_methods:SimulateClick(x, y) end
+
+---Presses and releases a key.
+---
+---Note: An unknown name does nothing.
+---@param key string The name of the key, e.g. `A`, `1`, `F1`, `ESCAPE`, `RETURN`, `SPACE`, `LSHIFT`, `NUMPAD1`, `PAGE_UP`.
+function UIComponent_methods:SimulateKey(key) end
+
+---Clicks the component with the left mouse button.
+---
+---Note: Pass both `x` and `y` or neither.
+---@param x? number Place to click, in pixels from the left edge of the component. Default: the middle.
+---@param y? number The same from the top edge.
+---@return boolean Whether the component, or one below it, took the click.
+function UIComponent_methods:SimulateLClick(x, y) end
+
+---Tells the interface that the mouse moved to a place on the screen. The real cursor stays where it is.
+---@param x number Pixels from the left edge of the screen.
+---@param y number Pixels from the top edge of the screen.
+function UIComponent_methods:SimulateMouseMove(x, y) end
+
+---Tells the component that the mouse left it.
+function UIComponent_methods:SimulateMouseOff() end
+
+---Makes the game treat this component as the one under the mouse.
+function UIComponent_methods:SimulateMouseOn() end
+
+---Clicks the component with the right mouse button.
+---
+---Note: Pass both `x` and `y` or neither.
+---@param x? number Place to click, in pixels from the left edge of the component. Default: the middle.
+---@param y? number The same from the top edge.
+---@return boolean Whether the component, or one below it, took the click.
+function UIComponent_methods:SimulateRClick(x, y) end
+
+---Sends all keyboard input to this component, or stops that.
+---@param steal? boolean `true` takes the keyboard, `false` or nothing gives it back.
+function UIComponent_methods:StealInputFocus(steal) end
+
+---Sends a key to this component instead of its usual shortcut.
+---@param steal? boolean `false` gives back all keys this component took. Default `true`.
+---@param key? string The name of the key, e.g. `A`, `1`, `F1`, `ESCAPE`, `RETURN`, `SPACE`, `LSHIFT`, `NUMPAD1`, `PAGE_UP`. Without it, all keys are taken.
+---@return boolean `false` if there is no such key.
+function UIComponent_methods:StealShortcutKey(steal, key) end
+
+---The size of the text the component shows.
+---@return integer Width, in pixels.
+---@return integer Height, in pixels.
+---@return integer Number of lines.
+function UIComponent_methods:TextDimensions() end
+
+---Applies a graphical effect to the text of the component only.
+---
+---Note: An unknown name removes the effect.
+---@param technique string|integer Name or number of the effect. Useful names: `normal_t0` (none), `set_greyscale_t0`, `brighten_t0`, `red_pulse_t0`, `red_and_alpha_t0`, `glow_pulse_t0`, `drop_shadow_t0`, `text_outline_t0`.
+---@param all_states? boolean `true` changes every state of the component, `false` only the current one. Default `false`.
+function UIComponent_methods:TextShaderTechniqueSet(technique, all_states) end
+
+---The values used by the effect of the text.
+---@return number Value 1.
+---@return number Value 2.
+---@return number Value 3.
+---@return number Value 4.
+function UIComponent_methods:TextShaderVarsGet() end
+
+---Sets the values used by the effect of the text. See `ShaderVarsSet()`.
+---
+---Note: Always pass four values; `nil` leaves one as it is. With fewer, they are taken as the last ones.
+---@param value1 number
+---@param value2 number
+---@param value3 number
+---@param value4 number
+---@param all_states? boolean `true` changes every state of the component, `false` only the current one. Default `false`.
+function UIComponent_methods:TextShaderVarsSet(value1, value2, value3, value4, all_states) end
+
+---Starts an animation of the component.
+---@param animation string The name of an animation this component has.
+---@return boolean `false` if it has no such animation or cannot play it now.
+function UIComponent_methods:TriggerAnimation(animation) end
+
+---Tells the component that a shortcut was pressed.
+---@param shortcut string The name of the shortcut, as in `default_keys.xml`.
+function UIComponent_methods:TriggerShortcut(shortcut) end
+
+---Removes the priority lock set on this component. An earlier lock, if any, applies again.
+function UIComponent_methods:UnLockPriority() end
+
+---Whether the component is set to be shown.
+---
+---Note: Without `recursive` it can be `true` for a component you do not see, because a parent is hidden.
+---@param recursive? boolean `true` also checks every parent. Default `false`.
+---@return boolean
+function UIComponent_methods:Visible(recursive) end
+
+---The width of the component.
+---@return number Pixels.
+function UIComponent_methods:Width() end
+
+---How wide a text would be in the font of this component.
+---@param text string One line of text.
+---@return integer Pixels.
+function UIComponent_methods:WidthOfTextLine(text) end
+
 ---A list of units (UNIT_SCRIPT_INTERFACE). Iterate with num_items() and item_at(0 .. num_items() - 1).
 ---@class UNIT_LIST_SCRIPT_INTERFACE
 local UNIT_LIST_SCRIPT_INTERFACE = {}

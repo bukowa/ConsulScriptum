@@ -12,7 +12,8 @@ const router = useRouter()
 onMounted(() => {
   const id = window.location.hash.slice(1)
   if (id && !document.getElementById(id)) {
-    router.go(`/reference/rome2-${/^(empire-)?battle-/.test(id) ? 'battle' : 'campaign'}-api#${id}`)
+    const page = id === 'uicomponent' ? id : /^(empire-)?battle-/.test(id) ? 'battle-api' : 'campaign-api'
+    router.go(`/reference/rome2-${page}#${id}`)
   }
 })
 </script>
@@ -24,10 +25,9 @@ Everything a Lua script can use in Total War: Rome II, with arguments, return va
 <div class="api-parts">
 <a href="./rome2-campaign-api"><strong>Campaign API</strong><span>Factions, characters, armies, regions and diplomacy: read their state and change the campaign.</span></a>
 <a href="./rome2-battle-api"><strong>Battle API</strong><span>Units and their orders, armies, buildings, camera, weather and timers on the battlefield.</span></a>
+<a href="./rome2-uicomponent"><strong>UIComponent</strong><span>Buttons, panels and texts: find them, change them, move them and click them.</span></a>
 <a href="./rome2-events"><strong>Events</strong><span>What the game reports to your script, such as the start of a turn, and the values it passes.</span></a>
 </div>
-
-The same page for other games: [Attila](./attila-api) · [Thrones of Britannia](./tob-api).
 
 ## How to use it
 

@@ -1,0 +1,1871 @@
+{
+  "interface": "UIComponent",
+  "game": "rome2",
+  "mode": "ui",
+  "summary": "An element of the game's interface: a button, a panel, a text. It is available in the campaign, in the main menu, and in battles that have a battle script.",
+  "example": "-- in the UICreated event, context.component is the root of the interface\nlocal root = UIComponent(context.component)\n\n-- Find() and Parent() return an address: wrap it\nlocal address = root:Find(\"menu_bar\")\nif address then\n    local menu = UIComponent(address)\n    menu:SetVisible(false)\nend",
+  "constructor": {
+    "params": [
+      {
+        "name": "address",
+        "type": "userdata",
+        "doc": "What `Find()`, `Parent()` or `context.component` gave you."
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "Finding components",
+      "methods": [
+        "Address",
+        "CallbackId",
+        "ChildCount",
+        "Find",
+        "Id",
+        "Parent",
+        "SequentialFind"
+      ]
+    },
+    {
+      "title": "State and visibility",
+      "methods": [
+        "CurrentState",
+        "Highlight",
+        "IsDragged",
+        "IsInteractive",
+        "IsMouseOverChildren",
+        "IsMoveable",
+        "PropagateVisibility",
+        "RestoreUIHeirarchy",
+        "SaveUIHeirarchy",
+        "SetDisabled",
+        "SetInteractive",
+        "SetMoveable",
+        "SetState",
+        "SetVisible",
+        "Visible"
+      ]
+    },
+    {
+      "title": "Text and tooltips",
+      "methods": [
+        "FindPositionIntoCurrentText",
+        "FindTextSnapPosition",
+        "GetStateText",
+        "GetTooltipText",
+        "IsCharPrintable",
+        "SetStateText",
+        "SetTooltipText",
+        "TextDimensions",
+        "WidthOfTextLine"
+      ]
+    },
+    {
+      "title": "Size and position",
+      "methods": [
+        "Bounds",
+        "Dimensions",
+        "DockingPoint",
+        "Height",
+        "Layout",
+        "MoveTo",
+        "Position",
+        "Resize",
+        "SetDockingPoint",
+        "Width"
+      ]
+    },
+    {
+      "title": "Colours, opacity and effects",
+      "methods": [
+        "CurrentAnimationId",
+        "PopulateTextures",
+        "PropagateImageColour",
+        "PropagateOpacity",
+        "SetImageColour",
+        "SetImageRotation",
+        "SetOpacity",
+        "SetStateColours",
+        "ShaderTechniqueGet",
+        "ShaderTechniqueSet",
+        "ShaderVarsGet",
+        "ShaderVarsSet",
+        "TextShaderTechniqueSet",
+        "TextShaderVarsGet",
+        "TextShaderVarsSet",
+        "TriggerAnimation"
+      ]
+    },
+    {
+      "title": "Clicks, keys and focus",
+      "methods": [
+        "LockPriority",
+        "Priority",
+        "PropagatePriority",
+        "SimulateClick",
+        "SimulateKey",
+        "StealInputFocus",
+        "StealShortcutKey",
+        "TriggerShortcut",
+        "UnLockPriority"
+      ]
+    },
+    {
+      "title": "Creating and moving components",
+      "methods": [
+        "Adopt",
+        "AttachCustomControl",
+        "DestroyChildren",
+        "Divorce",
+        "ReorderChildren"
+      ]
+    },
+    {
+      "title": "Game code of a component",
+      "methods": [
+        "HasInterface",
+        "InterfaceFunction",
+        "RunScript"
+      ]
+    },
+    {
+      "title": "Methods that do nothing",
+      "methods": [
+        "CurrentStateUI",
+        "ForceEvent",
+        "GetProperty",
+        "GetStateTextDetails",
+        "GlobalExists",
+        "LuaCall",
+        "SetDragged",
+        "SetEventCallback",
+        "SetGlobal",
+        "SetProperty",
+        "SetStateTextDetails",
+        "SetStateTextXOffset"
+      ]
+    }
+  ],
+  "methods": [
+    {
+      "name": "Address",
+      "summary": "The address of the component, for methods that take one, such as `Adopt()`.",
+      "params": [],
+      "returns": [
+        {
+          "type": "userdata",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021930"
+      }
+    },
+    {
+      "name": "Adopt",
+      "summary": "Moves a component under this one. It leaves its old parent first.",
+      "params": [
+        {
+          "name": "child",
+          "type": "userdata",
+          "doc": "The address of the component: `child:Address()`."
+        },
+        {
+          "name": "index?",
+          "type": "integer",
+          "doc": "Position among the children, from 0. By default it goes last."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Crashes the game when `child` is `nil` or an already wrapped component."
+      ],
+      "source": {
+        "address": "0x11021750"
+      }
+    },
+    {
+      "name": "AttachCustomControl",
+      "summary": "Attaches an internal game object that draws the component.",
+      "params": [
+        {
+          "name": "control",
+          "type": "userdata",
+          "doc": "The internal object."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "No other method gives you such an object."
+      ],
+      "source": {
+        "address": "0x110231f0"
+      }
+    },
+    {
+      "name": "Bounds",
+      "summary": "The size of the area taken by the component together with its direct children.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Width, in pixels."
+        },
+        {
+          "type": "number",
+          "doc": "Height, in pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11020c30"
+      }
+    },
+    {
+      "name": "CallbackId",
+      "summary": "The name of the game code attached to the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "An empty string if there is none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021a80"
+      }
+    },
+    {
+      "name": "ChildCount",
+      "summary": "How many direct children the component has.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021400"
+      }
+    },
+    {
+      "name": "CurrentAnimationId",
+      "summary": "The name of the last animation started on the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "An empty string if there was none."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110242f0"
+      }
+    },
+    {
+      "name": "CurrentState",
+      "summary": "The name of the state the component is in, e.g. `active` or `inactive`.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021440"
+      }
+    },
+    {
+      "name": "CurrentStateUI",
+      "summary": "Does nothing.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "DestroyChildren",
+      "summary": "Removes and destroys all children of the component.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [
+        "Do not use objects of the removed components afterwards: that can crash the game."
+      ],
+      "source": {
+        "address": "0x11021620"
+      }
+    },
+    {
+      "name": "Dimensions",
+      "summary": "The size of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Width, in pixels."
+        },
+        {
+          "type": "number",
+          "doc": "Height, in pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021e20"
+      }
+    },
+    {
+      "name": "Divorce",
+      "summary": "Takes a child away from this component. It is not destroyed, and another component can `Adopt()` it.",
+      "params": [
+        {
+          "name": "child",
+          "type": "userdata",
+          "doc": "The address of the child: `child:Address()`."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "The position the child had, from 0."
+        }
+      ],
+      "pitfalls": [
+        "Crashes the game when `child` is `nil` or an already wrapped component."
+      ],
+      "source": {
+        "address": "0x110217e0"
+      }
+    },
+    {
+      "name": "DockingPoint",
+      "summary": "The side or corner of the parent the component is attached to.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Horizontal: 1 left, 2 right, 3 centre, 0 not attached."
+        },
+        {
+          "type": "integer",
+          "doc": "Vertical: 4 top, 3 centre, 5 bottom, 0 not attached."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023810"
+      }
+    },
+    {
+      "name": "Find",
+      "summary": "Finds a component below this one, by name or by position.",
+      "params": [
+        {
+          "name": "target",
+          "type": "string|integer",
+          "doc": "A name, searched at every depth, or the position of a direct child, from 0 to `ChildCount() - 1`."
+        },
+        {
+          "name": "assert_on_fail?",
+          "type": "boolean",
+          "doc": "Read, but not used."
+        }
+      ],
+      "returns": [
+        {
+          "type": "userdata|nil",
+          "doc": "The address of the component, or `nil` if there is none with that name. Wrap it in `UIComponent(...)` before you call methods on it."
+        }
+      ],
+      "pitfalls": [
+        "A position outside the range is not checked and can crash the game."
+      ],
+      "source": {
+        "address": "0x11022990"
+      }
+    },
+    {
+      "name": "FindPositionIntoCurrentText",
+      "summary": "Which letter of a text is at a given place, e.g. under the mouse.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": "The text to measure."
+        },
+        {
+          "name": "x",
+          "type": "integer",
+          "doc": "Distance from the left edge of the component, in pixels."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Position in the text."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021160"
+      }
+    },
+    {
+      "name": "FindTextSnapPosition",
+      "summary": "Where in the component a given letter of a text starts. The reverse of `FindPositionIntoCurrentText()`.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": "The text to measure."
+        },
+        {
+          "name": "position",
+          "type": "integer",
+          "doc": "Position in the text."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Distance from the left edge of the component, in pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021200"
+      }
+    },
+    {
+      "name": "ForceEvent",
+      "summary": "Does nothing.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "GetProperty",
+      "summary": "Does nothing in Rome II: returns no value.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "GetStateText",
+      "summary": "The text of the component and its size.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The text of the current state."
+        },
+        {
+          "type": "integer",
+          "doc": "Width of the text, in pixels."
+        },
+        {
+          "type": "integer",
+          "doc": "Height of the text, in pixels."
+        },
+        {
+          "type": "integer",
+          "doc": "Number of lines."
+        }
+      ],
+      "pitfalls": [
+        "Only the text is returned if the game cannot measure it."
+      ],
+      "source": {
+        "address": "0x110212a0"
+      }
+    },
+    {
+      "name": "GetStateTextDetails",
+      "summary": "Does nothing.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "GetTooltipText",
+      "summary": "The tooltip of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": "The tooltip of the current state, or the one shared by all states."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110216e0"
+      }
+    },
+    {
+      "name": "GlobalExists",
+      "summary": "Does nothing.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "HasInterface",
+      "summary": "Whether game code is attached to the component. `InterfaceFunction()` needs it.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110240c0"
+      }
+    },
+    {
+      "name": "Height",
+      "summary": "The height of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11020be0"
+      }
+    },
+    {
+      "name": "Highlight",
+      "summary": "Turns the highlight of the component on or off.",
+      "params": [
+        {
+          "name": "highlight",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110235d0"
+      }
+    },
+    {
+      "name": "Id",
+      "summary": "The name of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "string",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021a50"
+      }
+    },
+    {
+      "name": "InterfaceFunction",
+      "summary": "Calls a function of the game code attached to the component.",
+      "params": [
+        {
+          "name": "name",
+          "type": "string",
+          "doc": "The name of the function."
+        },
+        {
+          "name": "...",
+          "type": "any",
+          "doc": "Arguments for that function."
+        }
+      ],
+      "returns": [
+        {
+          "type": "any",
+          "doc": "Depends on the function."
+        }
+      ],
+      "pitfalls": [
+        "Which functions exist depends on the component. Examples from the game scripts: `QuitForScript` on the root component, `set_objective` on the objectives panel.",
+        "Does nothing if no game code is attached."
+      ],
+      "source": {
+        "address": "0x11024050"
+      }
+    },
+    {
+      "name": "IsCharPrintable",
+      "summary": "Whether the font of the component has a given character.",
+      "params": [
+        {
+          "name": "character",
+          "type": "string",
+          "doc": "Only the first character is checked."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023610"
+      }
+    },
+    {
+      "name": "IsDragged",
+      "summary": "Whether the component is being dragged now.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021dc0"
+      }
+    },
+    {
+      "name": "IsInteractive",
+      "summary": "Whether the current state of the component reacts to the mouse.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023350"
+      }
+    },
+    {
+      "name": "IsMouseOverChildren",
+      "summary": "Whether the mouse is over the component or anything below it.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110239c0"
+      }
+    },
+    {
+      "name": "IsMoveable",
+      "summary": "Whether the player can drag the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110234d0"
+      }
+    },
+    {
+      "name": "Layout",
+      "summary": "Arranges the children again, e.g. after you added or hid some in a list.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11022b70"
+      }
+    },
+    {
+      "name": "LockPriority",
+      "summary": "Blocks clicks on every component with a lower priority, as the game does behind a dialog.",
+      "params": [
+        {
+          "name": "priority?",
+          "type": "integer",
+          "doc": "Default: the priority of this component."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Call `UnLockPriority()` on the same component when you are done."
+      ],
+      "source": {
+        "address": "0x11023a00"
+      }
+    },
+    {
+      "name": "LuaCall",
+      "summary": "Does nothing.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "MoveTo",
+      "summary": "Moves the component to a place on the screen.",
+      "params": [
+        {
+          "name": "x",
+          "type": "number",
+          "doc": "Left edge, in pixels."
+        },
+        {
+          "name": "y",
+          "type": "number",
+          "doc": "Top edge, in pixels."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110213a0"
+      }
+    },
+    {
+      "name": "Parent",
+      "summary": "The parent of the component, or one further up.",
+      "params": [
+        {
+          "name": "target?",
+          "type": "string|integer",
+          "doc": "The name of the ancestor to look for, or how many levels to go up."
+        },
+        {
+          "name": "assert_on_fail?",
+          "type": "boolean",
+          "doc": "Read, but not used."
+        }
+      ],
+      "returns": [
+        {
+          "type": "userdata|nil",
+          "doc": "The address of the component, or `nil` if there is none. Wrap it in `UIComponent(...)` before you call methods on it."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11022bc0"
+      }
+    },
+    {
+      "name": "PopulateTextures",
+      "summary": "Loads or releases the images of the component and everything below it.",
+      "params": [
+        {
+          "name": "load",
+          "type": "boolean",
+          "doc": "`true` loads them, `false` releases them."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The game does this itself when a component is shown or hidden."
+      ],
+      "source": {
+        "address": "0x11023570"
+      }
+    },
+    {
+      "name": "Position",
+      "summary": "Where the top left corner of the component is on the screen.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "x, in pixels."
+        },
+        {
+          "type": "number",
+          "doc": "y, in pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021350"
+      }
+    },
+    {
+      "name": "Priority",
+      "summary": "The priority of the component. It matters while a priority lock is on, see `LockPriority()`.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021850"
+      }
+    },
+    {
+      "name": "PropagateImageColour",
+      "summary": "Tints all images of the component and of everything below it.",
+      "params": [
+        {
+          "name": "red",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "green",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "blue",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "alpha",
+          "type": "integer",
+          "doc": "0 to 255."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always `true`."
+        }
+      ],
+      "pitfalls": [
+        "An image never becomes more opaque than its original opacity."
+      ],
+      "source": {
+        "address": "0x11023040"
+      }
+    },
+    {
+      "name": "PropagateOpacity",
+      "summary": "Changes the opacity of the component and everything below it.",
+      "params": [
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` changes every state of the component, `false` only the current one. Default `false`."
+        },
+        {
+          "name": "opacity",
+          "type": "integer",
+          "doc": "0 (invisible) to 255."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always `true`."
+        }
+      ],
+      "pitfalls": [
+        "The flag comes first: `PropagateOpacity(true, 120)`. After the other arguments it is a wrong type, see the note at the top of the page.",
+        "An image never becomes more opaque than its original opacity."
+      ],
+      "source": {
+        "address": "0x11023170"
+      }
+    },
+    {
+      "name": "PropagatePriority",
+      "summary": "Changes the priority of the component and everything below it.",
+      "params": [
+        {
+          "name": "priority",
+          "type": "integer",
+          "doc": ""
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "The priority the component had before."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110214d0"
+      }
+    },
+    {
+      "name": "PropagateVisibility",
+      "summary": "Shows or hides the component and everything below it.",
+      "params": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Children that the game keeps hidden are shown as well."
+      ],
+      "source": {
+        "address": "0x11021490"
+      }
+    },
+    {
+      "name": "ReorderChildren",
+      "summary": "Changes the order of the children.",
+      "params": [
+        {
+          "name": "children",
+          "type": "table",
+          "doc": "A list of child positions (from 0) or addresses, in the new order. Children you leave out follow at the end."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "`false` if the list has more entries than there are children; nothing changes then."
+        }
+      ],
+      "pitfalls": [
+        "A position outside the range is not checked and can crash the game."
+      ],
+      "source": {
+        "address": "0x11021ac0"
+      }
+    },
+    {
+      "name": "Resize",
+      "summary": "Changes the size of the component.",
+      "params": [
+        {
+          "name": "width",
+          "type": "number",
+          "doc": "Pixels."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "doc": "Pixels."
+        },
+        {
+          "name": "resize_children?",
+          "type": "boolean",
+          "doc": "Also resize the children. Default `true`."
+        },
+        {
+          "name": "recalculate_text?",
+          "type": "boolean",
+          "doc": "Lay the text out again. Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The layout file can forbid resizing in one or both directions. That direction then stays as it was."
+      ],
+      "source": {
+        "address": "0x11021990"
+      }
+    },
+    {
+      "name": "RestoreUIHeirarchy",
+      "summary": "Puts the component and everything below it back into the states saved by `SaveUIHeirarchy()`. The name is misspelled in the game.",
+      "params": [
+        {
+          "name": "saved",
+          "type": "table",
+          "doc": "What `SaveUIHeirarchy()` returned."
+        }
+      ],
+      "returns": [
+        {
+          "type": "table",
+          "doc": "The components that were taken away, by name: `Component`, `Parent` (addresses) and `Index`."
+        }
+      ],
+      "pitfalls": [
+        "Components that are not in the saved table are disabled and taken away from their parent."
+      ],
+      "source": {
+        "address": "0x11023b70"
+      }
+    },
+    {
+      "name": "RunScript",
+      "summary": "Puts the component and everything below it back into the default state and runs their start-up code again.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110235b0"
+      }
+    },
+    {
+      "name": "SaveUIHeirarchy",
+      "summary": "Saves the names and states of the component and everything below it. The name is misspelled in the game.",
+      "params": [],
+      "returns": [
+        {
+          "type": "table",
+          "doc": "`Id`, `CurrentState` and `Children`, a table of the same kind for each child, by name."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023b50"
+      }
+    },
+    {
+      "name": "SequentialFind",
+      "summary": "Walks down the tree: finds the first target below this component, the next one below that, and so on.",
+      "params": [
+        {
+          "name": "...",
+          "type": "string|integer",
+          "doc": "Names, or positions of direct children counted from 0."
+        }
+      ],
+      "returns": [
+        {
+          "type": "UIComponent",
+          "doc": "The last component found, already wrapped."
+        }
+      ],
+      "pitfalls": [
+        "Raises a Lua error when a step finds nothing: \"Sequential find failed at step 2\". Use `Find()` when the component may be missing."
+      ],
+      "source": {
+        "address": "0x11022710"
+      }
+    },
+    {
+      "name": "SetDisabled",
+      "summary": "Disables or enables the component in all its states. A disabled component cannot be clicked.",
+      "params": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023320"
+      }
+    },
+    {
+      "name": "SetDockingPoint",
+      "summary": "Attaches the component to a side or corner of its parent and moves it there.",
+      "params": [
+        {
+          "name": "horizontal",
+          "type": "integer",
+          "doc": "1 left, 2 right, 3 centre."
+        },
+        {
+          "name": "vertical",
+          "type": "integer",
+          "doc": "4 top, 3 centre, 5 bottom."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Other values detach the component.",
+        "The offset from the docking point is reset to 0."
+      ],
+      "source": {
+        "address": "0x110238c0"
+      }
+    },
+    {
+      "name": "SetDragged",
+      "summary": "Does nothing: no change is made.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "SetEventCallback",
+      "summary": "Does nothing: no change is made.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "SetGlobal",
+      "summary": "Does nothing: no change is made.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "SetImageColour",
+      "summary": "Tints an image of the component.",
+      "params": [
+        {
+          "name": "all_images?",
+          "type": "boolean",
+          "doc": "`true` tints every image and ignores `image`. Default `false`."
+        },
+        {
+          "name": "image",
+          "type": "integer",
+          "doc": "Which image, from 0."
+        },
+        {
+          "name": "red",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "green",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "blue",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "alpha",
+          "type": "integer",
+          "doc": "0 to 255."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "`false` if there is no such image."
+        }
+      ],
+      "pitfalls": [
+        "The flag comes first: `SetImageColour(true, 0, 255, 0, 0, 255)`. After the other arguments it is a wrong type, see the note at the top of the page.",
+        "An image never becomes more opaque than its original opacity."
+      ],
+      "source": {
+        "address": "0x11022e60"
+      }
+    },
+    {
+      "name": "SetImageRotation",
+      "summary": "Rotates an image of the component.",
+      "params": [
+        {
+          "name": "image",
+          "type": "integer",
+          "doc": "Which image, from 0. A negative number rotates all of them."
+        },
+        {
+          "name": "angle",
+          "type": "number",
+          "doc": "Radians."
+        },
+        {
+          "name": "pivot_x?",
+          "type": "number",
+          "doc": "The point to rotate around."
+        },
+        {
+          "name": "pivot_y?",
+          "type": "number",
+          "doc": "The point to rotate around."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Pass both pivot values or neither."
+      ],
+      "source": {
+        "address": "0x11022d00"
+      }
+    },
+    {
+      "name": "SetInteractive",
+      "summary": "Makes the component react to the mouse, or not, in all its states.",
+      "params": [
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110232f0"
+      }
+    },
+    {
+      "name": "SetMoveable",
+      "summary": "Lets the player drag the component, or not.",
+      "params": [
+        {
+          "name": "moveable",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023490"
+      }
+    },
+    {
+      "name": "SetOpacity",
+      "summary": "Changes the opacity of the images and text of the component.",
+      "params": [
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` changes every state of the component, `false` only the current one. Default `false`."
+        },
+        {
+          "name": "opacity",
+          "type": "integer",
+          "doc": "0 (invisible) to 255."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Always `true`."
+        }
+      ],
+      "pitfalls": [
+        "The flag comes first: `SetOpacity(true, 120)`. After the other arguments it is a wrong type, see the note at the top of the page."
+      ],
+      "source": {
+        "address": "0x110230f0"
+      }
+    },
+    {
+      "name": "SetProperty",
+      "summary": "Does nothing: no change is made.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "SetState",
+      "summary": "Switches the component to another state.",
+      "params": [
+        {
+          "name": "state",
+          "type": "string",
+          "doc": "The name of a state this component has."
+        },
+        {
+          "name": "allow_callback?",
+          "type": "boolean",
+          "doc": "Read, but not used."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "`true` if the component is now in that state, `false` if it has no such state."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11020d80"
+      }
+    },
+    {
+      "name": "SetStateColours",
+      "summary": "Sets the colour of all images and text of the component, in all its states.",
+      "params": [
+        {
+          "name": "alpha",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "red",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "green",
+          "type": "integer",
+          "doc": "0 to 255."
+        },
+        {
+          "name": "blue",
+          "type": "integer",
+          "doc": "0 to 255."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Alpha is the first argument here, not the last.",
+        "An image never becomes more opaque than its original opacity."
+      ],
+      "source": {
+        "address": "0x11022fb0"
+      }
+    },
+    {
+      "name": "SetStateText",
+      "summary": "Changes the text of the component.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": "The text to show."
+        },
+        {
+          "name": "shrink_to_fit?",
+          "type": "boolean",
+          "doc": "`true` makes the font smaller until the text fits."
+        },
+        {
+          "name": "max_lines?",
+          "type": "integer",
+          "doc": "The most lines the text may take. Above 0, the component is also made bigger to fit the text."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Width of the text, in pixels."
+        },
+        {
+          "type": "integer",
+          "doc": "Height of the text, in pixels."
+        },
+        {
+          "type": "integer",
+          "doc": "Number of lines."
+        }
+      ],
+      "pitfalls": [
+        "Changes the text in the current state only.",
+        "Pass one argument or all three. With two, the second is read as `max_lines`, which is an error."
+      ],
+      "source": {
+        "address": "0x11020e30"
+      }
+    },
+    {
+      "name": "SetStateTextDetails",
+      "summary": "Does nothing: no change is made.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "SetStateTextXOffset",
+      "summary": "Does nothing: no change is made.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x1012f330"
+      }
+    },
+    {
+      "name": "SetTooltipText",
+      "summary": "Changes the tooltip of the component.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": "The text to show."
+        },
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` sets one tooltip for all states, `false` only for the current one. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021650"
+      }
+    },
+    {
+      "name": "SetVisible",
+      "summary": "Shows or hides the component.",
+      "params": [
+        {
+          "name": "visible",
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "The children keep their own setting. `PropagateVisibility()` changes them too."
+      ],
+      "source": {
+        "address": "0x110215d0"
+      }
+    },
+    {
+      "name": "ShaderTechniqueGet",
+      "summary": "The effect used by the current state of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "The number of the effect, not its name."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110222f0"
+      }
+    },
+    {
+      "name": "ShaderTechniqueSet",
+      "summary": "Applies a graphical effect to the component, such as greyscale.",
+      "params": [
+        {
+          "name": "technique",
+          "type": "string|integer",
+          "doc": "Name or number of the effect. Useful names: `normal_t0` (none), `set_greyscale_t0`, `brighten_t0`, `red_pulse_t0`, `red_and_alpha_t0`, `glow_pulse_t0`, `drop_shadow_t0`."
+        },
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` changes every state of the component, `false` only the current one. Default `false`."
+        },
+        {
+          "name": "include_text?",
+          "type": "boolean",
+          "doc": "Also apply it to the text. Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name removes the effect.",
+        "Given as a number, the effect is never applied to the text.",
+        "Some effects need values, see `ShaderVarsSet()`."
+      ],
+      "source": {
+        "address": "0x11022190"
+      }
+    },
+    {
+      "name": "ShaderVarsGet",
+      "summary": "The values used by the effect of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Value 1."
+        },
+        {
+          "type": "number",
+          "doc": "Value 2."
+        },
+        {
+          "type": "number",
+          "doc": "Value 3."
+        },
+        {
+          "type": "number",
+          "doc": "Value 4."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11021e90"
+      }
+    },
+    {
+      "name": "ShaderVarsSet",
+      "summary": "Sets the values used by the effect of the component. What they mean depends on the effect.",
+      "params": [
+        {
+          "name": "value1",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "value2",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "value3",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "value4",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` changes every state of the component, `false` only the current one. Default `false`."
+        },
+        {
+          "name": "include_text?",
+          "type": "boolean",
+          "doc": "Also set them for the text. Default `true`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "`set_greyscale_t0` takes the amount of grey and the opacity, both 0 to 1. `brighten_t0` takes the brightness. `glow_pulse_t0` takes the lowest and highest brightness and the length of a pulse. `drop_shadow_t0` takes the x and y offset, the opacity from 0 to 1 and the colour (0 black, 1 white).",
+        "Always pass four values; `nil` leaves one as it is. With fewer, they are taken as the last ones."
+      ],
+      "source": {
+        "address": "0x11021f50"
+      }
+    },
+    {
+      "name": "SimulateClick",
+      "summary": "Clicks the component with the left mouse button.",
+      "params": [],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "Whether the component, or one below it, took the click."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11024100"
+      }
+    },
+    {
+      "name": "SimulateKey",
+      "summary": "Presses and releases a key.",
+      "params": [
+        {
+          "name": "key",
+          "type": "string",
+          "doc": "The name of the key, e.g. `A`, `1`, `F1`, `ESCAPE`, `RETURN`, `SPACE`, `LSHIFT`, `NUMPAD1`, `PAGE_UP`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name does nothing."
+      ],
+      "source": {
+        "address": "0x110241d0"
+      }
+    },
+    {
+      "name": "StealInputFocus",
+      "summary": "Sends all keyboard input to this component, or stops that.",
+      "params": [
+        {
+          "name": "steal?",
+          "type": "boolean",
+          "doc": "`true` takes the keyboard, `false` or nothing gives it back."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023510"
+      }
+    },
+    {
+      "name": "StealShortcutKey",
+      "summary": "Sends a key to this component instead of its usual shortcut.",
+      "params": [
+        {
+          "name": "steal?",
+          "type": "boolean",
+          "doc": "`false` gives back all keys this component took. Default `true`."
+        },
+        {
+          "name": "key?",
+          "type": "string",
+          "doc": "The name of the key, e.g. `A`, `1`, `F1`, `ESCAPE`, `RETURN`, `SPACE`, `LSHIFT`, `NUMPAD1`, `PAGE_UP`. Without it, all keys are taken."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "`false` if there is no such key."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110233a0"
+      }
+    },
+    {
+      "name": "TextDimensions",
+      "summary": "The size of the text the component shows.",
+      "params": [],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Width, in pixels."
+        },
+        {
+          "type": "integer",
+          "doc": "Height, in pixels."
+        },
+        {
+          "type": "integer",
+          "doc": "Number of lines."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023ae0"
+      }
+    },
+    {
+      "name": "TextShaderTechniqueSet",
+      "summary": "Applies a graphical effect to the text of the component only.",
+      "params": [
+        {
+          "name": "technique",
+          "type": "string|integer",
+          "doc": "Name or number of the effect. Useful names: `normal_t0` (none), `set_greyscale_t0`, `brighten_t0`, `red_pulse_t0`, `red_and_alpha_t0`, `glow_pulse_t0`, `drop_shadow_t0`."
+        },
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` changes every state of the component, `false` only the current one. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "An unknown name removes the effect."
+      ],
+      "source": {
+        "address": "0x11022550"
+      }
+    },
+    {
+      "name": "TextShaderVarsGet",
+      "summary": "The values used by the effect of the text.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Value 1."
+        },
+        {
+          "type": "number",
+          "doc": "Value 2."
+        },
+        {
+          "type": "number",
+          "doc": "Value 3."
+        },
+        {
+          "type": "number",
+          "doc": "Value 4."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11022360"
+      }
+    },
+    {
+      "name": "TextShaderVarsSet",
+      "summary": "Sets the values used by the effect of the text. See `ShaderVarsSet()`.",
+      "params": [
+        {
+          "name": "value1",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "value2",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "value3",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "value4",
+          "type": "number",
+          "doc": ""
+        },
+        {
+          "name": "all_states?",
+          "type": "boolean",
+          "doc": "`true` changes every state of the component, `false` only the current one. Default `false`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [
+        "Always pass four values; `nil` leaves one as it is. With fewer, they are taken as the last ones."
+      ],
+      "source": {
+        "address": "0x11022470"
+      }
+    },
+    {
+      "name": "TriggerAnimation",
+      "summary": "Starts an animation of the component.",
+      "params": [
+        {
+          "name": "animation",
+          "type": "string",
+          "doc": "The name of an animation this component has."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": "`false` if it has no such animation or cannot play it now."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023950"
+      }
+    },
+    {
+      "name": "TriggerShortcut",
+      "summary": "Tells the component that a shortcut was pressed.",
+      "params": [
+        {
+          "name": "shortcut",
+          "type": "string",
+          "doc": "The name of the shortcut, as in `default_keys.xml`."
+        }
+      ],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11024290"
+      }
+    },
+    {
+      "name": "UnLockPriority",
+      "summary": "Removes the priority lock set on this component. An earlier lock, if any, applies again.",
+      "params": [],
+      "returns": [],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11023ac0"
+      }
+    },
+    {
+      "name": "Visible",
+      "summary": "Whether the component is set to be shown.",
+      "params": [
+        {
+          "name": "recursive?",
+          "type": "boolean",
+          "doc": "`true` also checks every parent. Default `false`."
+        }
+      ],
+      "returns": [
+        {
+          "type": "boolean",
+          "doc": ""
+        }
+      ],
+      "pitfalls": [
+        "Without `recursive` it can be `true` for a component you do not see, because a parent is hidden."
+      ],
+      "source": {
+        "address": "0x11021890"
+      }
+    },
+    {
+      "name": "Width",
+      "summary": "The width of the component.",
+      "params": [],
+      "returns": [
+        {
+          "type": "number",
+          "doc": "Pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x11020b90"
+      }
+    },
+    {
+      "name": "WidthOfTextLine",
+      "summary": "How wide a text would be in the font of this component.",
+      "params": [
+        {
+          "name": "text",
+          "type": "string",
+          "doc": "One line of text."
+        }
+      ],
+      "returns": [
+        {
+          "type": "integer",
+          "doc": "Pixels."
+        }
+      ],
+      "pitfalls": [],
+      "source": {
+        "address": "0x110236e0"
+      }
+    }
+  ],
+  "notes": [
+    "Pass arguments of the right type. After one wrong argument, e.g. `Find(nil)` or `SetVisible(\"yes\")`, the game stops reading arguments, and later `UIComponent` calls fail too.",
+    "Wrap an address only once. `UIComponent(UIComponent(address))` can crash the game.",
+    "Do not keep these objects for long. Using one after the game has destroyed the component can crash the game.",
+    "`UIComponent(nil)` gives an empty object: most of its methods do nothing and return nothing."
+  ]
+}

@@ -8,9 +8,7 @@ outline: [2, 3]
 
 # Rome II Battle API Reference {#top}
 
-The Lua API of the Rome II battle, read from the game's own code: arguments, return values and the cases where a method does nothing or can crash the game. Use search (Ctrl+K) to jump to a method.
-
-The same page for other games: [Attila](./attila-battle-api) · [Thrones of Britannia](./tob-battle-api).
+Every Lua method of the Rome II battle, with arguments, return values and pitfalls.
 
 To run code in a battle, see [Custom battle scripts](../guide/custom-battle-scripts).
 

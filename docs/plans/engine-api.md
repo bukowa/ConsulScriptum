@@ -52,3 +52,6 @@ scripts/generate_api_reference.py     # api/*.json -> docs/reference/<game>-api.
    - [x] ToB: 889 methods. 856 are shared with Attila; 7 of them take other arguments or behave differently, 33 are new.
    - [x] Rome II: 784 methods. 749 are shared with Attila; 9 of them take other arguments or behave differently, 35 are new.
      It has no `is_null_interface()`.
+6. [x] `UIComponent`: Attila and ToB 95 methods, Rome II 86, on a page of its own (`<game>-uicomponent`). Order and types of the arguments compared with the code of
+   Rome II and ToB; the order differs from CA's Troy page in places (`SetOpacity`, `SetImageColour`).
+   - [ ] The Attila entries have no `evidence` quotes yet, so `check_engine_api.py` does not cover them.

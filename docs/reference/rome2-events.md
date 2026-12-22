@@ -8,8 +8,6 @@ outline: [2, 3]
 
 # Rome II Event Reference {#top}
 
-The same page for other games: [Attila](./attila-events) · [Thrones of Britannia](./tob-events).
-
 The events the game can report to your script, and what it hands to your function in `context`.
 
 ::: warning Reverse-engineered, not official
@@ -31,7 +29,7 @@ The first line creates the table if the game's scripts did not.
 
 `context.string` and `context.component` are plain values: read them with a dot and no brackets.
 
-Hover over an underlined type for a short explanation. Dimmed names below probably never fire.
+Dimmed names below probably never fire.
 
 <p class="api-group">Campaign and turns</p>
 <div class="api-methods names">
@@ -2347,7 +2345,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Events fired from Historic battle, will send the name of next battle to be played.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the battle.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the battle.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2469,7 +2467,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggered when a user clicks on any component.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2480,7 +2478,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggered when a user mouses over any component.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2491,7 +2489,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggered when a user releases the left button after dragging an item.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI component.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2535,7 +2533,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when we change screens in the frontend.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the screen.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the screen.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2601,7 +2599,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is closed by the user in battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2612,7 +2610,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is closed by the user in the campaign game.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2623,7 +2621,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is opened by the user in battle.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2634,7 +2632,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Triggers when a UI panel is opened by the user in the campaign game.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the panel.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>
@@ -2689,7 +2687,7 @@ Hover over an underlined type for a short explanation. Dimmed names below probab
 
 <div class="api-body">
 <p>Fires when the UI is first created.</p>
-<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI.<br><a href="./rome2-campaign-api#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
+<table class="api-fields"><tbody><tr><th>Context</th><td><strong>context.string</strong> (<em>string</em>) – The name of the UI.<br><a href="./rome2-uicomponent#uicomponent"><strong>context.component</strong> (<em>UIComponent</em>)</a></td></tr></tbody></table>
 </div>
 
 </div>

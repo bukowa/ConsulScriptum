@@ -34,6 +34,14 @@ MAX_CODE = 5000
 REVIEWED = {
     "GAME.load_named_value": "one function per type of the default value",
     "GAME.save_named_value": "one function per type of the value",
+    "UIComponent.Find": "name or position",
+    "UIComponent.Parent": "name or number of levels",
+    "UIComponent.RestoreUIHeirarchy": "the pushes fill the returned table",
+    "UIComponent.SaveUIHeirarchy": "the pushes fill the returned table",
+    "UIComponent.ShaderTechniqueSet": "name or number, after optional flags",
+    "UIComponent.ShaderVarsSet": "the values are read in a loop, after optional flags",
+    "UIComponent.TextShaderTechniqueSet": "name or number, after an optional flag",
+    "UIComponent.TextShaderVarsSet": "the values are read in a loop, after an optional flag",
 }
 
 

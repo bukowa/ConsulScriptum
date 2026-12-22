@@ -160,6 +160,7 @@ export default withMermaid(defineConfig({
                         items: [
                             {text: 'Campaign', link: '/reference/rome2-campaign-api', docFooterText: 'Rome II Campaign API'},
                             {text: 'Battle', link: '/reference/rome2-battle-api', docFooterText: 'Rome II Battle API'},
+                            {text: 'UIComponent', link: '/reference/rome2-uicomponent', docFooterText: 'Rome II UIComponent'},
                             {text: 'Events', link: '/reference/rome2-events', docFooterText: 'Rome II Events'},
                         ]
                     },
@@ -171,6 +172,7 @@ export default withMermaid(defineConfig({
                         items: [
                             {text: 'Campaign', link: '/reference/attila-campaign-api', docFooterText: 'Attila Campaign API'},
                             {text: 'Battle', link: '/reference/attila-battle-api', docFooterText: 'Attila Battle API'},
+                            {text: 'UIComponent', link: '/reference/attila-uicomponent', docFooterText: 'Attila UIComponent'},
                             {text: 'Events', link: '/reference/attila-events', docFooterText: 'Attila Events'},
                         ]
                     },
@@ -182,6 +184,7 @@ export default withMermaid(defineConfig({
                         items: [
                             {text: 'Campaign', link: '/reference/tob-campaign-api', docFooterText: 'Thrones of Britannia Campaign API'},
                             {text: 'Battle', link: '/reference/tob-battle-api', docFooterText: 'Thrones of Britannia Battle API'},
+                            {text: 'UIComponent', link: '/reference/tob-uicomponent', docFooterText: 'Thrones of Britannia UIComponent'},
                             {text: 'Events', link: '/reference/tob-events', docFooterText: 'Thrones of Britannia Events'},
                         ]
                     },

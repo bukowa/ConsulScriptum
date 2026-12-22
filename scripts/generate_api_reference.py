@@ -2,6 +2,7 @@
 
 With an api dir, <output_md> is a short overview and the reference goes next to it, one page per mode
 (<game>-campaign-api.md, <game>-battle-api.md): an index of interfaces, then each interface with its methods.
+UIComponent, which works in every mode, has a page of its own (<game>-uicomponent.md), grouped by topic.
 Interfaces annotated in api/<game>/<mode>/<INTERFACE>.json (docs/plans/engine-api.md) get arguments,
 return values, pitfalls and their evidence; the others list the method names from the engine dump. Without an api dir, writes the single names-only page.
 
@@ -75,13 +76,24 @@ def param_name(param):
     return param["name"].rstrip("?")
 
 
+def optional(param):
+    return param["name"].endswith("?")
+
+
+def optional_first(params):
+    """UIComponent methods such as SetOpacity([all_states, ]opacity) take the optional flag before the rest."""
+    return len(params) > 1 and optional(params[0]) and not optional(params[-1])
+
+
 def signature(params):
-    """Sphinx notation: optional arguments, always last, in brackets."""
-    required = ", ".join(param_name(p) for p in params if not p["name"].endswith("?"))
-    optional = ", ".join(param_name(p) for p in params if p["name"].endswith("?"))
-    if not optional:
+    """Sphinx notation: optional arguments, last except for optional_first(), in brackets."""
+    required = ", ".join(param_name(p) for p in params if not optional(p))
+    rest = ", ".join(param_name(p) for p in params if optional(p))
+    if not rest:
         return required
-    return f"{required}[, {optional}]" if required else f"[{optional}]"
+    if optional_first(params):
+        return f"[{rest}, ]{required}"
+    return f"{required}[, {rest}]" if required else f"[{rest}]"
 
 
 def type_html(type_text, known):
@@ -114,8 +126,13 @@ def render_method(f, interface, method, known):
         rows.append(("Return type", " | ".join(type_html(r["type"], known) for r in method["returns"])))
     if rows:
         f.write('<table class="api-fields"><tbody>' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</tbody></table>\n")
-    dangers = [p for p in method["pitfalls"] if crashes(p)]
-    notes = [p for p in method["pitfalls"] if not crashes(p)]
+    render_pitfalls(f, method["pitfalls"])
+    f.write("</div>\n\n</div>\n\n")
+
+
+def render_pitfalls(f, pitfalls):
+    dangers = [p for p in pitfalls if crashes(p)]
+    notes = [p for p in pitfalls if not crashes(p)]
     if notes:
         f.write('<div class="api-note"><p class="title">Note</p><ul>'
                 + "".join(f"<li>{inline_html(p)}</li>" for p in notes) + "</ul></div>\n")
@@ -123,7 +140,15 @@ def render_method(f, interface, method, known):
         head, _, rest = p.partition(". ")
         rest = f" {inline_html(rest)}" if rest else ""
         f.write(f'<div class="api-crash"><p><strong>{inline_html(head.rstrip("."))}.</strong>{rest}</p></div>\n')
-    f.write("</div>\n\n</div>\n\n")
+
+
+def render_example(f, data):
+    if data.get("example"):
+        f.write(f"```lua\n{data['example']}\n```\n\n")
+    if data.get("notes"):
+        f.write('<div class="api-body">\n')
+        render_pitfalls(f, data["notes"])
+        f.write("</div>\n\n")
 
 
 def render_interface(f, data, known):
@@ -132,6 +157,7 @@ def render_interface(f, data, known):
     f.write(f'<p class="api-meta"><code>{name}</code> · {len(data["methods"])} methods · '
             f'<a href="#top">back to index</a></p>\n\n')
     f.write(f"{prose(data['summary'])}\n\n")
+    render_example(f, data)
     for method in data["methods"]:
         render_method(f, name, method, known)
 
@@ -168,11 +194,6 @@ def full_name(game_name):
     return f"{'Total War Saga' if game_name == 'Thrones of Britannia' else 'Total War'}: {game_name}"
 
 
-def other_games(game_name, page):
-    links = " · ".join(f"[{name}](./{slug}-{page})" for name, slug in SLUGS.items() if name != game_name)
-    return f"The same page for other games: {links}.\n\n"
-
-
 def front_matter(title, description, extra=""):
     return f'---\ntitle: "{title}"\ntitleTemplate: false\ndescription: "{description}"\n{extra}---\n\n'
 
@@ -190,9 +211,7 @@ def generate_page(tables, annotated, game_name, mode, output_file):
             "pageClass: engine-api\noutline: [2, 3]\n"))
         f.write(f"# {game_name} {mode.capitalize()} API Reference {{#top}}\n\n")
         f.write(
-            f"The Lua API of the {game_name} {mode}, read from the game's own code: arguments, return values "
-            "and the cases where a method does nothing or can crash the game. "
-            "Use search (Ctrl+K) to jump to a method.\n\n" + other_games(game_name, f"{mode}-api") + INTRO[mode] + WARNING
+            f"Every Lua method of the {game_name} {mode}, with arguments, return values and pitfalls.\n\n" + INTRO[mode] + WARNING
         )
         for title, members in group_interfaces(names, mode):
             f.write(f'<p class="api-group">{title}</p>\n<div class="api-index">\n')
@@ -204,6 +223,37 @@ def generate_page(tables, annotated, game_name, mode, output_file):
                 render_interface(f, annotated[name], known)
             else:
                 render_names(f, name, tables[name])
+
+
+def generate_component_page(data, game_name, output_file):
+    """UIComponent: the methods by topic, with an index of names."""
+    name = data["interface"]
+    methods = {m["name"]: m for m in data["methods"]}
+    grouped = [m for group in data["groups"] for m in group["methods"]]
+    if sorted(grouped) != sorted(methods):
+        sys.exit(f"[ERROR] {name}: groups and methods differ: {sorted(set(grouped) ^ set(methods))}")
+    with open(output_file, "w", encoding="utf-8", newline="\n") as f:
+        f.write(front_matter(
+            f"{SEARCH_NAMES[game_name]} {name} Lua API Reference",
+            f"{full_name(game_name)} UI scripting for modders: every {name} method, such as Find, SetState and "
+            "SetStateText, with arguments, return values and pitfalls.",
+            "pageClass: engine-api\noutline: [2, 3]\n"))
+        f.write(f"# {game_name} {name} Reference {{#{anchor(name)}}}\n\n{prose(data['summary'])}\n\n")
+        f.write(WARNING)
+        f.write("To find the name of a component, see [Debugging The UI](../guide/debugging-the-ui).\n\n")
+        render_example(f, data)
+        for group in data["groups"]:
+            f.write(f'<p class="api-group">{group["title"]}</p>\n<div class="api-methods names">\n')
+            for member in group["methods"]:
+                label = re.sub(r"(?<=[a-z])(?=[A-Z])", "<wbr>", member)
+                f.write(f'<a href="#{method_id(name, methods[member])}">{label}</a>\n')
+            f.write("</div>\n\n")
+        for group in data["groups"]:
+            title = group["title"]
+            f.write(f"## {title} {{#{re.sub('[^a-z]+', '-', title.lower())}}}\n\n")
+            f.write(f'<p class="api-meta">{len(group["methods"])} methods · <a href="#{anchor(name)}">back to index</a></p>\n\n')
+            for member in group["methods"]:
+                render_method(f, name, methods[member], {name})
 
 
 def generate_hub(game_name, output_file):
@@ -222,7 +272,8 @@ const router = useRouter()
 onMounted(() => {{
   const id = window.location.hash.slice(1)
   if (id && !document.getElementById(id)) {{
-    router.go(`/reference/{slug}-${{/^(empire-)?battle-/.test(id) ? 'battle' : 'campaign'}}-api#${{id}}`)
+    const page = id === 'uicomponent' ? id : /^(empire-)?battle-/.test(id) ? 'battle-api' : 'campaign-api'
+    router.go(`/reference/{slug}-${{page}}#${{id}}`)
   }}
 }})
 </script>
@@ -234,10 +285,11 @@ Everything a Lua script can use in {full_name(game_name)}, with arguments, retur
 <div class="api-parts">
 <a href="./{slug}-campaign-api"><strong>Campaign API</strong><span>Factions, characters, armies, regions and diplomacy: read their state and change the campaign.</span></a>
 <a href="./{slug}-battle-api"><strong>Battle API</strong><span>Units and their orders, armies, buildings, camera, weather and timers on the battlefield.</span></a>
+<a href="./{slug}-uicomponent"><strong>UIComponent</strong><span>Buttons, panels and texts: find them, change them, move them and click them.</span></a>
 <a href="./{slug}-events"><strong>Events</strong><span>What the game reports to your script, such as the start of a turn, and the values it passes.</span></a>
 </div>
 
-{other_games(game_name, "api")}## How to use it
+## How to use it
 
 Write your code in a `.lua` file and run it with a click in [Scriptum](../guide/scriptum-manual), without restarting the game.
 New to scripting? Read the [Scripting Manual](../guide/scripting-manual) first.
@@ -338,8 +390,13 @@ def generate_stubs(annotated, output_file):
         f.write("-- Generated by scripts/generate_api_reference.py from api/*/*.json. Do not edit.\n")
         for name in sorted(annotated):
             data = annotated[name]
-            local = name.replace(".", "_")
+            constructor = data.get("constructor")
+            local = name.replace(".", "_") + ("_methods" if constructor else "")
             f.write(f"\n{lua_comment(data['summary'])}\n---@class {name}\nlocal {local} = {{}}\n")
+            if constructor:
+                for p in constructor["params"]:
+                    f.write(f"\n---@param {p['name']} {p['type']} {p['doc']}\n")
+                f.write(f"---@return {name}\nfunction {name}({signature(constructor['params'])}) end\n")
             for method in data["methods"]:
                 f.write(f"\n{lua_comment(method['summary'])}\n")
                 for pitfall in method["pitfalls"]:
@@ -348,6 +405,10 @@ def generate_stubs(annotated, output_file):
                     f.write(f"---@param {p['name']} {p['type']} {p['doc']}".rstrip() + "\n")
                 for r in method["returns"]:
                     f.write(f"---@return {r['type']} {r['doc']}".rstrip() + "\n")
+                if optional_first(method["params"]):
+                    required = ", ".join(f"{p['name']}: {p['type']}" for p in method["params"] if not optional(p))
+                    returns = ", ".join(r["type"] for r in method["returns"])
+                    f.write(f"---@overload fun(self: {name}, {required})" + (f": {returns}" if returns else "") + "\n")
                 params = ", ".join(param_name(p) for p in method["params"])
                 f.write(f"function {local}:{method['name']}({params}) end\n")
 
@@ -363,10 +424,13 @@ if __name__ == "__main__":
     tables = parse_dump(input_log)
     if len(sys.argv) == 6:
         annotated = load_annotated(sys.argv[4])
+        component = annotated["UIComponent"]
+        tables.pop("UIComponent", None)
         generate_hub(game_name, output_md)
         for mode in ("campaign", "battle"):
             generate_page(tables if mode == "campaign" else {}, {n: d for n, d in annotated.items() if d["mode"] == mode},
                           game_name, mode, output_md.replace("-api.md", f"-{mode}-api.md"))
+        generate_component_page(component, game_name, output_md.replace("-api.md", "-uicomponent.md"))
         generate_stubs(annotated, sys.argv[5])
         print(f"Successfully generated {output_md} and {sys.argv[5]}")
     else:

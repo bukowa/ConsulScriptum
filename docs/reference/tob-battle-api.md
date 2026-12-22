@@ -8,9 +8,7 @@ outline: [2, 3]
 
 # Thrones of Britannia Battle API Reference {#top}
 
-The Lua API of the Thrones of Britannia battle, read from the game's own code: arguments, return values and the cases where a method does nothing or can crash the game. Use search (Ctrl+K) to jump to a method.
-
-The same page for other games: [Rome II](./rome2-battle-api) · [Attila](./attila-battle-api).
+Every Lua method of the Thrones of Britannia battle, with arguments, return values and pitfalls.
 
 To run code in a battle, see [Custom battle scripts](../guide/custom-battle-scripts).
 

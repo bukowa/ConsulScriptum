@@ -7,7 +7,7 @@ import os
 import re
 import sys
 
-from generate_api_reference import SEARCH_NAMES, anchor, front_matter, full_name, inline_html, other_games, short_name
+from generate_api_reference import SEARCH_NAMES, anchor, front_matter, full_name, inline_html, short_name
 
 GROUPS = ["Campaign and turns", "Characters", "Factions and diplomacy", "Regions and buildings", "Armies and units",
           "Missions and dilemmas", "Battle", "Interface"]
@@ -67,6 +67,8 @@ def context_line(value, page):
     call = f"context.{name}" if name in FIELDS else f"context:{name}()"
     doc = f" – {inline_html(value['doc'])}" if value["doc"] else ""
     kind = value["type"]
+    if kind == "UIComponent":
+        page = page.replace("-campaign-api", "-uicomponent")
     if kind == "UIComponent" or kind.endswith("_SCRIPT_INTERFACE"):
         return f'<a href="./{page}#{anchor(kind)}"><strong>{call}</strong> (<em>{short_name(kind)}</em>)</a>{doc}'
     return f"<strong>{call}</strong> (<em>{kind}</em>){doc}"
@@ -103,9 +105,9 @@ def generate_page(data, game_name, output_file):
         f.write(front_matter(f"{SEARCH_NAMES[game_name]} Lua Events List",
                              f"All script events of {full_name(game_name)} and the values each one passes to your Lua function.",
                              "pageClass: engine-api\noutline: [2, 3]\n"))
-        f.write(f"# {game_name} Event Reference {{#top}}\n\n{other_games(game_name, 'events')}{INTRO}")
+        f.write(f"# {game_name} Event Reference {{#top}}\n\n{INTRO}")
         f.write(f"{NO_TABLE.get(game, NO_TABLE_DEFAULT)}\n\n{FIELD_NOTE}\n\n")
-        f.write("Hover over an underlined type for a short explanation. Dimmed names below probably never fire.\n\n")
+        f.write("Dimmed names below probably never fire.\n\n")
         for title, members in groups:
             f.write(f'<p class="api-group">{title}</p>\n<div class="api-methods names">\n')
             f.writelines(index_link(e) for e in members)
