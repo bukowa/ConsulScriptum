@@ -1,3 +1,11 @@
+## Unreleased
+**Common:**
+- Fixed: /log_game_event now logs the chosen event.
+- Fixed: /profiler_stop now saves the report to the given file.
+- Fixed: /debug, /debug_onclick and /debug_mouseover no longer slow down each time they are turned on again.
+
+---
+
 ## v1.1.1
 **Rome II specific:**
 - Fixed: Aedificatio (1-turn construction) now covers all Rome II DLC/base building sets and Divide et Impera buildings (including temples, foreign quarters, wonders, resource buildings, and regional chains).
