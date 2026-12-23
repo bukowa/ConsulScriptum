@@ -1,5 +1,5 @@
 ---
-title: "Total War: Attila Lua Events List"
+title: "Total War: Attila Script Events - Lua Event List"
 titleTemplate: false
 description: "All script events of Total War: Attila and the values each one passes to your Lua function."
 pageClass: engine-api

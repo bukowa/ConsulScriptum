@@ -1,7 +1,7 @@
 ---
-layout: home
+layout: landing
 title: "Consul Scriptum"
-titleTemplate: "Scripting Console for Total War Games"
+titleTemplate: "Console for Total War Rome 2, Attila & ToB"
 description: "Open-source scripting console for Rome II, Attila, and ToB. Kill characters, transfer settlements, run Lua scripts — all live in your campaign."
 
 hero:

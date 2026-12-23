@@ -1,5 +1,5 @@
 ---
-title: "Total War: Rome 2 Lua Events List"
+title: "Total War: Rome 2 Script Events - Lua Event List"
 titleTemplate: false
 description: "All script events of Total War: Rome II and the values each one passes to your Lua function."
 pageClass: engine-api

@@ -183,6 +183,18 @@ const jumpToGame = (gameName: string) => {
   box-shadow: 0 0 15px var(--cs-crimson-glow);
 }
 
+@media (max-width: 639px) {
+  .hero-demo-tabs {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .hero-demo-tab {
+    padding: 8px 14px;
+    white-space: nowrap;
+  }
+}
+
 .hero-demo-display {
   background: #000;
   border: 1px solid var(--cs-border-strong);

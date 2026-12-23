@@ -8,6 +8,7 @@ import HeroDemo from './components/HeroDemo.vue'
 import MediaModal from './components/MediaModal.vue'
 import GameSwitcher from './components/GameSwitcher.vue'
 import GameLink from './components/GameLink.vue'
+import Landing from './components/Landing.vue'
 import { installApiPopup } from './api-popup'
 
 // Home page playlist for the hero section
@@ -105,6 +106,7 @@ export default {
   enhanceApp({ app }: { app: App }) {
     app.config.globalProperties.$withBase = withBase
     app.component('GameLink', GameLink)
+    app.component('landing', Landing)
     enhanceAppWithTabs(app)
 
     if (typeof window !== 'undefined') {

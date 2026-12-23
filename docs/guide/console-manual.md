@@ -1,6 +1,7 @@
 ---
 outline: deep
-title: "Total War Lua Console Guide (Rome 2, Attila, ToB)"
+title: "Total War Rome 2, Attila & ToB Lua Console"
+titleTemplate: ":title | Consul Scriptum"
 description: "Total War Lua console. Learn how to execute raw Lua scripts, trigger events, and interact with the game model in real-time within Rome II, Attila, and ToB."
 ---
 

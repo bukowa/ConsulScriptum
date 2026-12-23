@@ -1,5 +1,5 @@
 ---
-title: "Total War: Thrones of Britannia Battle Lua API Reference"
+title: "Total War: Thrones of Britannia Battle Scripting - Lua API Reference"
 titleTemplate: false
 description: "Total War Saga: Thrones of Britannia battle scripting for modders: every Lua method of empire_battle, battle.unit, battle.camera and more, with arguments, return values and pitfalls."
 pageClass: engine-api

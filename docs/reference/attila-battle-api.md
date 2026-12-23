@@ -1,5 +1,5 @@
 ---
-title: "Total War: Attila Battle Lua API Reference"
+title: "Total War: Attila Battle Scripting - Lua API Reference"
 titleTemplate: false
 description: "Total War: Attila battle scripting for modders: every Lua method of empire_battle, battle.unit, battle.camera and more, with arguments, return values and pitfalls."
 pageClass: engine-api

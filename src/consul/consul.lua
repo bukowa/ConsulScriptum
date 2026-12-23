@@ -28,13 +28,9 @@ consul = {
 		table.insert(events.UICreated, consul.compat.setup)
 		table.insert(events.ComponentMoved, consul.ui.OnComponentMoved)
 		if consul_build == "Attila" then
-			table.insert(events.ComponentMoved, consul.ui.attila.OnComponentMoved)
-			table.insert(events.TimeTrigger, consul.ui.attila.TimeTrigger)
 			table.insert(events.UICreated, consul.ui.attila.OnUICreated)
 		end
 		if consul_build == "TOB" then
-			table.insert(events.ComponentMoved, consul.ui.tob.OnComponentMoved)
-			table.insert(events.TimeTrigger, consul.ui.tob.TimeTrigger)
 			table.insert(events.UICreated, consul.ui.tob.OnUICreated)
 		end
 		table.insert(events.ComponentLClickUp, consul.ui.OnComponentLClickUp)
@@ -1228,12 +1224,6 @@ consul = {
 		end,
 
 		attila = {
-
-			xx = 0,
-			yy = 0,
-			should_move = false,
-			visible = false,
-
 			-- to avoid creating consul multiple times in battle, as the UI is recreated multiple times
 			-- this is strange behavior because the UICreated event is not "called"; it is called but does not
 			-- appear in the log of the events... if that makes sense lol
@@ -1253,7 +1243,9 @@ consul = {
 				menu:CreateComponent(ui.button_toggle, ui.template_attila_toggle)
 				ui._UIRoot:CreateComponent(ui.root, ui.template_attila)
 
-				ui.MoveToConfigPosition()
+				-- ResizeDragHandle in consul.xml stops the game from putting the dropped window back,
+				-- but it also turns on the unit card dragging; this turns the normal one back on
+				ui.MoveToConfigPosition():SetMoveable(true)
 				--ui.find(ui.consul):TriggerAnimation('move_up')
 				--ui.find(ui.scriptum):TriggerAnimation("move_up")
 				--ui.find(ui.consul_minimize):SimulateLClick()
@@ -1261,60 +1253,6 @@ consul = {
 
 				consul.ui.attila.created = true
 				log:trace("Attila specific OnUICreated end")
-			end,
-
-			OnComponentMoved = function(context)
-				local log = consul.new_log("ui.attila:OnComponentMoved")
-				log:trace("Attila specific OnComponentMoved start")
-
-				if context.string ~= consul.ui.root then
-					return
-				end
-				local ui, attila = consul.ui, consul.ui.attila
-
-				if not attila.visible then
-					return
-				end
-
-				-- in campaign
-				if consul._game() ~= nil then
-					consul._game():add_time_trigger("consul_move_trigger", 0)
-					-- in battle
-				elseif consul_build == "Attila" and consul.is_in_battle_script then
-					function __consul_attila_ui_battle_single_shot_timer()
-						consul.ui.attila.TimeTrigger()
-					end
-
-					consul.bm:register_singleshot_timer("__consul_attila_ui_battle_single_shot_timer", 0)
-				end
-				local c = ui.find(consul.ui.root)
-				attila.xx, attila.yy = c:Position()
-				attila.should_move = true
-				c:SetVisible(false)
-
-				log:trace("Attila specific OnComponentMoved end")
-			end,
-
-			TimeTrigger = function()
-				local log = consul.new_log("ui.attila:TimeTrigger")
-				log:trace("Attila specific TimeTrigger start")
-
-				local ui, attila = consul.ui, consul.ui.attila
-				local c = ui.find(ui.root)
-				local x, y = c:Position()
-				local xx, yy = attila.xx, attila.yy
-
-				-- always set visible, the component may be moved without changing position
-				if not attila.visible then
-					return
-				end
-				c:SetVisible(true)
-				if (x ~= xx or y ~= yy) and attila.should_move == true then
-					c:MoveTo(xx, yy)
-					attila.should_move = false
-				end
-
-				log:trace("Attila specific TimeTrigger end")
 			end,
 		},
 
@@ -1394,8 +1332,6 @@ consul = {
 
 				-- toggle visibility
 				r:SetVisible(not r:Visible())
-				consul.ui.attila.visible = r:Visible()
-				consul.ui.tob.visible = r:Visible()
 
 				-- save to config
 				consul.config.process(function(_cfg)
@@ -1467,11 +1403,6 @@ consul = {
 		end,
 
 		tob = {
-			xx = 0,
-			yy = 0,
-			should_move = false,
-			visible = false,
-
 			-- to avoid creating consul multiple times in battle, as the UI is recreated multiple times
 			-- this is strange behavior because the UICreated event is not "called"; it is called but does not
 			-- appear in the log of the events... if that makes sense lol
@@ -1491,63 +1422,11 @@ consul = {
 				menu:CreateComponent(ui.button_toggle, ui.template_attila_toggle)
 				ui._UIRoot:CreateComponent(ui.root, ui.template_attila)
 
-				ui.MoveToConfigPosition()
+				-- ResizeDragHandle in consul.xml stops the game from putting the dropped window back,
+				-- but it also turns on the unit card dragging; this turns the normal one back on
+				ui.MoveToConfigPosition():SetMoveable(true)
 				ui.tob.created = true
 				log:trace("TOB specific OnUICreated end")
-			end,
-
-			OnComponentMoved = function(context)
-				local log = consul.new_log("ui.tob:OnComponentMoved")
-				log:trace("TOB specific OnComponentMoved start")
-
-				if context.string ~= consul.ui.root then
-					return
-				end
-
-				local ui, tob = consul.ui, consul.ui.tob
-
-				if not tob.visible then
-					return
-				end
-
-				-- in campaign
-				if consul._game() ~= nil then
-					consul._game():add_time_trigger("consul_move_trigger", 0)
-				elseif consul.is_in_battle_script then
-					function __consul_tob_ui_battle_single_shot_timer()
-						consul.ui.tob.TimeTrigger()
-					end
-
-					consul.bm:register_singleshot_timer("__consul_tob_ui_battle_single_shot_timer", 0)
-				end
-				local c = ui.find(consul.ui.root)
-				tob.xx, tob.yy = c:Position()
-				tob.should_move = true
-				c:SetVisible(false)
-
-				log:trace("TOB specific OnComponentMoved end")
-			end,
-
-			TimeTrigger = function()
-				local log = consul.new_log("ui.tob:TimeTrigger")
-				log:trace("TOB specific TimeTrigger start")
-
-				local ui, tob = consul.ui, consul.ui.tob
-				local c = ui.find(ui.root)
-				local x, y = c:Position()
-				local xx, yy = tob.xx, tob.yy
-
-				-- always set visible, the component may be moved without changing position
-				if not tob.visible then
-					return
-				end
-				c:SetVisible(true)
-				if (x ~= xx or y ~= yy) and tob.should_move == true then
-					c:MoveTo(xx, yy)
-					tob.should_move = false
-				end
-
-				log:trace("TOB specific TimeTrigger end")
 			end,
 		},
 	},

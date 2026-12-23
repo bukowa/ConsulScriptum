@@ -1,5 +1,5 @@
 ---
-title: "Total War: Attila UIComponent Lua API Reference"
+title: "Total War: Attila UI Modding - UIComponent Lua API"
 titleTemplate: false
 description: "Total War: Attila UI scripting for modders: every UIComponent method, such as Find, SetState and SetStateText, with arguments, return values and pitfalls."
 pageClass: engine-api

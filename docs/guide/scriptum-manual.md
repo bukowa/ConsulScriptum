@@ -1,5 +1,5 @@
 ---
-title: "Total War Script Runner (Scriptum)"
+title: "Run Lua Scripts In-Game (Scriptum)"
 description: "File-based scripting for Total War. Execute complex .lua files live in Rome II, Attila, and ToB without restarting the game. Perfect for mod development."
 next:
   text: Local Files and Logs

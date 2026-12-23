@@ -5,6 +5,8 @@ local changelog = {
             common = "Fixed: /log_game_event now logs the chosen event."..
             "\nFixed: /profiler_stop now saves the report to the given file."..
             "\nFixed: /debug, /debug_onclick and /debug_mouseover no longer slow down each time they are turned on again.",
+            Attila = "Fixed: The Consul window stays where you drop it and no longer blinks after being moved.",
+            TOB = "Fixed: The Consul window stays where you drop it and no longer blinks after being moved.",
         },
         ["1.1.1"] = {
             Rome2 = "Fixed: Aedificatio (1-turn construction) now covers all Rome II DLC/base building sets and Divide et Impera buildings (including temples, foreign quarters, wonders, resource buildings, and regional chains).",

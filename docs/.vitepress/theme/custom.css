@@ -373,6 +373,12 @@ pre code {
   filter: drop-shadow(0 0 40px var(--cs-crimson-glow));
 }
 
+@media (max-width: 959px) {
+  .VPHero .image-container {
+    height: auto;
+  }
+}
+
 @media (min-width: 960px) {
   .VPHero .container {
     flex-wrap: nowrap;
@@ -515,6 +521,29 @@ body::before {
 
   .VPNavBarSearch .DocSearch-Button:hover {
     border-color: var(--cs-border-strong) !important;
+  }
+}
+
+/* ── Navbar on narrow screens ─────────────────────────────── */
+
+/* The full menu needs about 1310px. Both links are also in the sidebar. */
+@media (min-width: 768px) and (max-width: 1339px) {
+  .VPNavBarMenu > .VPNavBarMenuLink {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 959px) {
+  .VPNavBarExtra.extra,
+  .VPNavBarSearch .DocSearch-Button-Placeholder,
+  .VPNavBarSearch .DocSearch-Button-Keys {
+    display: none;
+  }
+
+  /* Hidden only visually, it names the game list for screen readers. */
+  .VPNavBar .cs-game-label {
+    position: absolute;
+    clip-path: inset(50%);
   }
 }
 

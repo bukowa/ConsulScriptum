@@ -1,5 +1,5 @@
 ---
-title: "Total War: Attila Lua API Reference"
+title: "Total War: Attila Lua API - Modding & Scripting Reference"
 titleTemplate: false
 description: "Lua API reference for Total War: Attila mods: every campaign and battle method and every event, with arguments, return values and pitfalls."
 ---
