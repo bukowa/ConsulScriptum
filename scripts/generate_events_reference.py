@@ -102,7 +102,7 @@ def generate_page(data, game_name, output_file):
         sys.exit(f"[ERROR] unknown groups: {sorted(unknown)}")
     groups = [(g, [e for e in events if e["group"] == g]) for g in GROUPS]
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
-        f.write(front_matter(f"{SEARCH_NAMES[game_name]} Lua Events List",
+        f.write(front_matter(f"{SEARCH_NAMES[game_name]} Script Events - Lua Event List",
                              f"All script events of {full_name(game_name)} and the values each one passes to your Lua function.",
                              "pageClass: engine-api\noutline: [2, 3]\n"))
         f.write(f"# {game_name} Event Reference {{#top}}\n\n{INTRO}")

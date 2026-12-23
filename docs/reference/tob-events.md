@@ -1,5 +1,5 @@
 ---
-title: "Total War: Thrones of Britannia Lua Events List"
+title: "Total War: Thrones of Britannia Script Events - Lua Event List"
 titleTemplate: false
 description: "All script events of Total War Saga: Thrones of Britannia and the values each one passes to your Lua function."
 pageClass: engine-api

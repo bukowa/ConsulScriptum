@@ -22,7 +22,7 @@ export default withMermaid(defineConfig({
     },
 
     title: 'Consul Scriptum',
-    titleTemplate: 'Total War Console - Consul Scriptum',
+    titleTemplate: 'Total War Rome 2, Attila, ToB - Consul Scriptum',
     description: 'An in-game Lua console and script runner for Total War: Rome II, Attila, and ToB.',
     base: '/',
     appearance: 'force-dark',

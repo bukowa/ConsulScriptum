@@ -1,5 +1,5 @@
 ---
-title: "Tips & Tricks"
+title: "Lua Scripting Tips & Tricks"
 description: "Advanced techniques, snippets, and creative ways to use Consul Scriptum."
 ---
 

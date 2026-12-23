@@ -1,5 +1,5 @@
 ---
-title: "Total War: Rome 2 Lua API Reference"
+title: "Total War: Rome 2 Lua API - Modding & Scripting Reference"
 titleTemplate: false
 description: "Lua API reference for Total War: Rome II mods: every campaign and battle method and every event, with arguments, return values and pitfalls."
 ---

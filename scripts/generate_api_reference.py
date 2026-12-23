@@ -205,7 +205,7 @@ def generate_page(tables, annotated, game_name, mode, output_file):
     examples = ", ".join(short_name(n) for n in PAGE_EXAMPLES[mode])
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
-            f"{SEARCH_NAMES[game_name]} {mode.capitalize()} Lua API Reference",
+            f"{SEARCH_NAMES[game_name]} {mode.capitalize()} Scripting - Lua API Reference",
             f"{full_name(game_name)} {mode} scripting for modders: every Lua method of {examples} and more, "
             "with arguments, return values and pitfalls.",
             "pageClass: engine-api\noutline: [2, 3]\n"))
@@ -234,7 +234,7 @@ def generate_component_page(data, game_name, output_file):
         sys.exit(f"[ERROR] {name}: groups and methods differ: {sorted(set(grouped) ^ set(methods))}")
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
-            f"{SEARCH_NAMES[game_name]} {name} Lua API Reference",
+            f"{SEARCH_NAMES[game_name]} UI Modding - {name} Lua API",
             f"{full_name(game_name)} UI scripting for modders: every {name} method, such as Find, SetState and "
             "SetStateText, with arguments, return values and pitfalls.",
             "pageClass: engine-api\noutline: [2, 3]\n"))
@@ -261,7 +261,7 @@ def generate_hub(game_name, output_file):
     slug = SLUGS[game_name]
     with open(output_file, "w", encoding="utf-8", newline="\n") as f:
         f.write(front_matter(
-            f"{SEARCH_NAMES[game_name]} Lua API Reference",
+            f"{SEARCH_NAMES[game_name]} Lua API - Modding & Scripting Reference",
             f"Lua API reference for {full_name(game_name)} mods: every campaign and battle method and every event, "
             "with arguments, return values and pitfalls."))
         f.write(f"""<script setup>

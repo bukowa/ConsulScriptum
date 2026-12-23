@@ -1,7 +1,8 @@
 ---
 outline: deep
-title: "Total War Console Commands (Rome 2 & Attila)"
-description: "Total War console commands for Rome II and Attila. Learn how to use slash commands and Lua snippets for modding and campaign automation."
+title: "Total War Rome 2 Console Commands (Attila, ToB)"
+titleTemplate: ":title | Consul Scriptum"
+description: "Total War console commands for Rome II, Attila and Thrones of Britannia. Learn how to use slash commands and Lua snippets for modding and campaign automation."
 ---
 
 # Console Commands Reference
