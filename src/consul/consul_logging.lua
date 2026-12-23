@@ -223,9 +223,6 @@ end
 -- Internal method to create a callback for an event
 function Logger:_get_event_callback(event, is_caught)
     return function(context)
-        -- Guard against logging if it's disabled globally
-        if not (self._is_logging_all_events or self._is_logging_game_events) then return end
-
         local ok, err = pcall(function()
             -- build a better looking context table
             local context_log = {

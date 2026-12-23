@@ -2,6 +2,9 @@ local changelog = {
     header = "--------------------------------------------------------------------------------\n>> To mark as read and hide, type: /changelog_read\n>> To read again, type: /changelog\n>> To read documentation visit https://consulscriptum.com\n --------------------------------------------------------------------------------\n\n",
     notes = {
         ["unreleased"] = {
+            common = "Fixed: /log_game_event now logs the chosen event."..
+            "\nFixed: /profiler_stop now saves the report to the given file."..
+            "\nFixed: /debug, /debug_onclick and /debug_mouseover no longer slow down each time they are turned on again.",
             Attila = "Fixed: The Consul window stays where you drop it and no longer blinks after being moved.",
             TOB = "Fixed: The Consul window stays where you drop it and no longer blinks after being moved.",
         },

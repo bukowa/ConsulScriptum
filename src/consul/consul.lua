@@ -1826,6 +1826,7 @@ consul = {
 						consul.log:log_events({ event }, function()
 							return true
 						end)
+						return "Logging event to consul.log: " .. event
 					end,
 					exec = false,
 					returns = true,
@@ -1853,7 +1854,7 @@ consul = {
 						if #_cmd <= 14 or arg == "" then
 							return "Error: No filename provided. Usage: /profiler_stop <filename>"
 						end
-						return consul.debug.profile.stop(10, arg)
+						return consul.debug.profile.stop(arg)
 					end,
 					exec = false,
 					returns = true,
@@ -2073,8 +2074,14 @@ consul = {
 
 						if command._is_running then
 							command._is_running = false
-							return
+							return "Stopped."
 						end
+
+						command._is_running = true
+						if command._is_registered then
+							return "Started."
+						end
+						command._is_registered = true
 
 						table.insert(events.ComponentLClickUp, function(context)
 							if consul.ui.is_consul(context.string) then
@@ -2089,7 +2096,7 @@ consul = {
 							end
 						end)
 
-						command._is_running = true
+						return "Started."
 					end,
 					exec = false,
 					returns = true,
@@ -2105,8 +2112,14 @@ consul = {
 
 						if command._is_running then
 							command._is_running = false
-							return
+							return "Stopped."
 						end
+
+						command._is_running = true
+						if command._is_registered then
+							return "Started."
+						end
+						command._is_registered = true
 
 						table.insert(events.ComponentMouseOn, function(context)
 							if consul.ui.is_consul(context.string) then
@@ -2121,7 +2134,7 @@ consul = {
 							end
 						end)
 
-						command._is_running = true
+						return "Started."
 					end,
 					exec = false,
 					returns = true,
@@ -2250,6 +2263,12 @@ consul = {
 							command._is_running = false
 							return
 						end
+
+						command._is_running = true
+						if command._is_registered then
+							return
+						end
+						command._is_registered = true
 
 						-- wrap common actions
 						local wrap = function(opts, f)
@@ -2454,9 +2473,6 @@ consul = {
 						table.insert(events.CharacterSelected, command._debug_character_unit_list.OnCharacterSelected)
 						table.insert(events.ComponentMouseOn, command._debug_character_unit_list.ComponentMouseOn)
 						table.insert(events.ComponentLClickUp, command._debug_character_unit_list.ComponentMouseOn)
-
-						-- mark as running
-						command._is_running = true
 					end,
 					exec = false,
 					returns = false,
