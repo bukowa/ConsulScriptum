@@ -373,6 +373,12 @@ pre code {
   filter: drop-shadow(0 0 40px var(--cs-crimson-glow));
 }
 
+@media (max-width: 959px) {
+  .VPHero .image-container {
+    height: auto;
+  }
+}
+
 @media (min-width: 960px) {
   .VPHero .container {
     flex-wrap: nowrap;
