@@ -271,8 +271,21 @@ function Logger:_get_event_callback(event, is_caught)
     end
 end
 
+function Logger:is_known_event(event)
+    if type(rawget(events, event)) == "table" then
+        return true
+    end
+    for _, name in ipairs(self:get_all_events()) do
+        if name == event then
+            return true
+        end
+    end
+    return false
+end
+
 -- Log events based on a filter function, with always-filtered events
-function Logger:log_events(_events, filter_func)
+-- is_enabled is optional and is checked each time an event fires
+function Logger:log_events(_events, filter_func, is_enabled)
 
     -- Define events to always filter out
     local always_filtered = {
@@ -294,7 +307,12 @@ function Logger:log_events(_events, filter_func)
                     events[event] = {}
                 end
 
-                table.insert(events[event], self:_get_event_callback(event))
+                local callback = self:_get_event_callback(event)
+                table.insert(events[event], function(context)
+                    if not is_enabled or is_enabled() then
+                        callback(context)
+                    end
+                end)
 
             end)
 

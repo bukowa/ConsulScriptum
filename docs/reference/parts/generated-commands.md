@@ -55,7 +55,7 @@ Log all game events to the consul.log file
 Log game events (excluding component and time trigger)
 
 #### `/log_game_event `
-Logs event Example: /log_game_event CharacterCreated
+Starts or stops logging an event to consul.log. Example: /log_game_event CharacterSelected
 
 #### `/logregistry`
 Logs all Lua registries and environments to consul.log.

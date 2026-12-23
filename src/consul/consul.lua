@@ -1815,18 +1815,34 @@ consul = {
 					end,
 				},
 				["/log_game_event "] = {
+					_is_logging = {},
+
 					help = function()
-						return "Logs event Example: /log_game_event CharacterCreated"
+						return "Starts or stops logging an event to consul.log. Example: /log_game_event CharacterSelected"
 					end,
 					func = function(_cmd)
-						local event = string.sub(_cmd, 17)
+						local command = consul.console.commands.starts_with["/log_game_event "]
+						local event = string.match(string.sub(_cmd, 17), "^%s*(.-)%s*$")
 						if event == "" then
 							return "No event specified"
 						end
-						consul.log:log_events({ event }, function()
-							return true
-						end)
-						return "Logging event to consul.log: " .. event
+
+						if command._is_logging[event] == nil then
+							if not consul.log:is_known_event(event) then
+								return "Unknown event: " .. event
+							end
+							consul.log:log_events({ event }, function()
+								return true
+							end, function()
+								return command._is_logging[event]
+							end)
+						end
+
+						command._is_logging[event] = not command._is_logging[event]
+						if command._is_logging[event] then
+							return "Started logging " .. event .. " to consul.log. Run the command again to stop."
+						end
+						return "Stopped logging " .. event .. "."
 					end,
 					exec = false,
 					returns = true,

@@ -620,7 +620,7 @@ If you don't know which event to listen for, you can use Consul's built-in conso
 | :--- | :--- |
 | `/log_events_game` | Logs world events (skips UI components, timers, and shortcuts). |
 | `/log_events_all` | Logs **every** engine event (CAUTION: extremely spammy!). |
-| `/log_game_event [Name]` | Starts logging a specific engine event by name. |
+| `/log_game_event [Name]` | Starts logging one event by name. Run it again to stop. |
 | `/consul_debug_events` | Toggles persistent event logging (starts at game boot). |
 
 #### Example Output

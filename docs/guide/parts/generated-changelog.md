@@ -1,6 +1,6 @@
 ## Unreleased
 **Common:**
-- Fixed: /log_game_event now logs the chosen event.
+- Fixed: /log_game_event now logs the chosen event. Run it again to stop.
 - Fixed: /profiler_stop now saves the report to the given file.
 - Fixed: /debug, /debug_onclick and /debug_mouseover no longer slow down each time they are turned on again.
 
