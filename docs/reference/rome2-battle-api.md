@@ -1,5 +1,5 @@
 ---
-title: "Total War: Rome 2 Battle Lua API Reference"
+title: "Total War: Rome 2 Battle Scripting - Lua API Reference"
 titleTemplate: false
 description: "Total War: Rome II battle scripting for modders: every Lua method of empire_battle, battle.unit, battle.camera and more, with arguments, return values and pitfalls."
 pageClass: engine-api

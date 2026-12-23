@@ -1,5 +1,5 @@
 ---
-title: "Total War: Thrones of Britannia Campaign Lua API Reference"
+title: "Total War: Thrones of Britannia Campaign Scripting - Lua API Reference"
 titleTemplate: false
 description: "Total War Saga: Thrones of Britannia campaign scripting for modders: every Lua method of GAME, FACTION, CHARACTER, REGION and more, with arguments, return values and pitfalls."
 pageClass: engine-api

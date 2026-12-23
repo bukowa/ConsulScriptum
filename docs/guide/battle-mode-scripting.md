@@ -1,5 +1,5 @@
 ---
-title: "Battle Mode"
+title: "Lua Console in Battles"
 description: "Open the Consul console in Total War battles in Rome II, Attila and ToB, and run Lua on the battlefield."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Total War: Attila Campaign Lua API Reference"
+title: "Total War: Attila Campaign Scripting - Lua API Reference"
 titleTemplate: false
 description: "Total War: Attila campaign scripting for modders: every Lua method of GAME, FACTION, CHARACTER, REGION and more, with arguments, return values and pitfalls."
 pageClass: engine-api

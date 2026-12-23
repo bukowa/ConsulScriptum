@@ -1,5 +1,5 @@
 ---
-title: "Scripting Manual"
+title: "Lua Scripting and Modding Guide"
 description: "A beginner-friendly guide to scripting with ConsulScriptum. Learn about the game engine hierarchy, iteration patterns, and how to manipulate Rome II, Attila, and ToB."
 outline: deep
 ---

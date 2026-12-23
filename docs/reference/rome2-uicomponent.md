@@ -1,5 +1,5 @@
 ---
-title: "Total War: Rome 2 UIComponent Lua API Reference"
+title: "Total War: Rome 2 UI Modding - UIComponent Lua API"
 titleTemplate: false
 description: "Total War: Rome II UI scripting for modders: every UIComponent method, such as Find, SetState and SetStateText, with arguments, return values and pitfalls."
 pageClass: engine-api

@@ -1,5 +1,5 @@
 ---
-title: "Total War: Thrones of Britannia UIComponent Lua API Reference"
+title: "Total War: Thrones of Britannia UI Modding - UIComponent Lua API"
 titleTemplate: false
 description: "Total War Saga: Thrones of Britannia UI scripting for modders: every UIComponent method, such as Find, SetState and SetStateText, with arguments, return values and pitfalls."
 pageClass: engine-api
