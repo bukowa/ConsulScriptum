@@ -133,7 +133,7 @@
       <uientry>
         <u>509490176</u><!-- ID (00 34 5e 1e) -->
         <s>consul_scriptum</s><!-- title -->
-        <s>ChatBar</s><!-- title2 -->
+        <s>ResizeDragHandle</s><!-- title2 -->
         <i>0</i><!-- x offset -->
         <i>0</i><!-- y offset -->
         <no /><!-- uientry flag 1 -->
@@ -216,7 +216,15 @@
             </mouse_states>
           </state>
         </states>
-        <properties count="0">
+        <properties count="2">
+          <property>
+            <s>min_scale</s><!-- key -->
+            <s>1</s><!-- value -->
+          </property>
+          <property>
+            <s>max_scale</s><!-- key -->
+            <s>1</s><!-- value -->
+          </property>
         </properties>
         <i>300000</i><!-- priority? -->
         <funcs count="0">
