@@ -1,4 +1,4 @@
-## Unreleased
+## v1.2.0
 **Common:**
 - Fixed: /log_game_event now logs the chosen event. Run it again to stop.
 - Fixed: /profiler_stop now saves the report to the given file.
